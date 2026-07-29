@@ -1,0 +1,185 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
+import { ArrowUpRight, Check } from "lucide-react";
+import { PageHero, Section } from "@/components/ui-bits";
+import { contactChannels } from "@/lib/site-config";
+
+export const Route = createFileRoute("/contact")({
+  head: () => ({
+    meta: [
+      { title: "Contact Ifeoma Ossai Tochukwu — Automation Consulting" },
+      {
+        name: "description",
+        content:
+          "Start a conversation about automating your workflows. Reach out by email, LinkedIn or Upwork, or book a call to talk through your process.",
+      },
+      { property: "og:title", content: "Contact Ifeoma Ossai Tochukwu" },
+      {
+        property: "og:description",
+        content:
+          "Tell me which process is costing your team the most time and I'll tell you honestly whether automation is the right fix.",
+      },
+    ],
+  }),
+  component: Contact,
+});
+
+function Contact() {
+  const [sent, setSent] = useState(false);
+
+  return (
+    <>
+      <PageHero
+        eyebrow="Contact"
+        title="Tell me what's taking too long"
+        intro="A short description of the process is enough to start. I reply personally, usually within one business day."
+      />
+
+      <Section>
+        <div className="grid gap-14 lg:grid-cols-[1.05fr_0.95fr]">
+          {/* Form */}
+          <div className="card-premium p-8 md:p-10">
+            {sent ? (
+              <div className="flex min-h-[380px] flex-col items-start justify-center">
+                <Check className="size-8 text-primary" strokeWidth={1.5} />
+                <h2 className="mt-6 text-3xl">Thank you — that's come through.</h2>
+                <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">
+                  I'll read it properly and come back to you with initial thoughts, usually within
+                  one business day.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setSent(false)}
+                  className="mt-8 text-sm text-primary underline-offset-4 hover:underline"
+                >
+                  Send another message
+                </button>
+              </div>
+            ) : (
+              <form
+                className="space-y-6"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  setSent(true);
+                }}
+              >
+                <h2 className="text-3xl">Start a conversation</h2>
+                <div className="grid gap-6 sm:grid-cols-2">
+                  <Field label="Your name" name="name" placeholder="Ifeoma Ossai" required />
+                  <Field
+                    label="Email"
+                    name="email"
+                    type="email"
+                    placeholder="you@company.com"
+                    required
+                  />
+                </div>
+                <div className="grid gap-6 sm:grid-cols-2">
+                  <Field label="Company" name="company" placeholder="Company name" />
+                  <div className="flex flex-col gap-2">
+                    <label
+                      htmlFor="budget"
+                      className="text-xs uppercase tracking-[0.14em] text-muted-foreground"
+                    >
+                      Budget range
+                    </label>
+                    <select
+                      id="budget"
+                      name="budget"
+                      defaultValue=""
+                      className="rounded-xl border border-input bg-background px-4 py-3 text-sm outline-none transition-colors focus:border-primary"
+                    >
+                      <option value="">Not sure yet</option>
+                      <option>Under $1,000</option>
+                      <option>$1,000 – $3,000</option>
+                      <option>$3,000 – $8,000</option>
+                      <option>$8,000+</option>
+                    </select>
+                  </div>
+                </div>
+                <div className="flex flex-col gap-2">
+                  <label
+                    htmlFor="message"
+                    className="text-xs uppercase tracking-[0.14em] text-muted-foreground"
+                  >
+                    What would you like to automate?
+                  </label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    required
+                    rows={6}
+                    placeholder="Describe the process, roughly how often it happens, and who's doing it today."
+                    className="resize-none rounded-xl border border-input bg-background px-4 py-3 text-sm outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-primary"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-8 py-4 text-sm text-primary-foreground transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)] sm:w-auto"
+                >
+                  Send message
+                  <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </button>
+                <p className="text-xs text-muted-foreground">
+                  Your details stay between us and are only used to reply to this enquiry.
+                </p>
+              </form>
+            )}
+          </div>
+
+          {/* Channels */}
+          <div className="space-y-6">
+            {contactChannels.map((c) => (
+              <a
+                key={c.label}
+                href={c.href}
+                className="card-premium flex items-center justify-between gap-6 p-7"
+              >
+                <div>
+                  <p className="eyebrow">{c.label}</p>
+                  <p className="mt-2 text-lg">{c.handle}</p>
+                </div>
+                <ArrowUpRight className="size-5 shrink-0 text-primary" />
+              </a>
+            ))}
+            <div className="rounded-2xl border border-dashed border-border p-6 text-xs leading-relaxed text-muted-foreground">
+              These links are placeholders. Update them in{" "}
+              <code className="text-clay">src/lib/site-config.ts</code> to point at your LinkedIn,
+              Upwork, email and Calendly.
+            </div>
+          </div>
+        </div>
+      </Section>
+    </>
+  );
+}
+
+function Field({
+  label,
+  name,
+  type = "text",
+  placeholder,
+  required,
+}: {
+  label: string;
+  name: string;
+  type?: string;
+  placeholder?: string;
+  required?: boolean;
+}) {
+  return (
+    <div className="flex flex-col gap-2">
+      <label htmlFor={name} className="text-xs uppercase tracking-[0.14em] text-muted-foreground">
+        {label}
+      </label>
+      <input
+        id={name}
+        name={name}
+        type={type}
+        required={required}
+        placeholder={placeholder}
+        className="rounded-xl border border-input bg-background px-4 py-3 text-sm outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-primary"
+      />
+    </div>
+  );
+}

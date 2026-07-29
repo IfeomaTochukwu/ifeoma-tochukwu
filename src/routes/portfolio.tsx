@@ -1,0 +1,289 @@
+import { createFileRoute } from "@tanstack/react-router";
+import {
+  ClosingCTA,
+  ImagePlaceholder,
+  PageHero,
+  Section,
+} from "@/components/ui-bits";
+
+export const Route = createFileRoute("/portfolio")({
+  head: () => ({
+    meta: [
+      { title: "Automation Case Studies — Ifeoma Ossai Tochukwu" },
+      {
+        name: "description",
+        content:
+          "In-depth automation case studies: the business challenge, the workflow design, the tools used and the measured impact on hours, accuracy and response time.",
+      },
+      { property: "og:title", content: "Automation Case Studies — Ifeoma Ossai Tochukwu" },
+      {
+        property: "og:description",
+        content:
+          "Client onboarding, lead routing and operations reporting rebuilt as automated workflows — with the results.",
+      },
+    ],
+  }),
+  component: Portfolio,
+});
+
+type CaseStudy = {
+  id: string;
+  client: string;
+  title: string;
+  summary: string;
+  challenge: string;
+  solution: string;
+  overview: string[];
+  tools: string[];
+  impact: { value: string; label: string }[];
+  features: string[];
+  results: string[];
+  lessons: string;
+};
+
+const caseStudies: CaseStudy[] = [
+  {
+    id: "onboarding",
+    client: "Creative agency · 18 people",
+    title: "Client onboarding that completes itself",
+    summary:
+      "A signed proposal used to trigger two days of coordination across four people. Now it triggers a workflow.",
+    challenge:
+      "Every new client meant the same sequence of manual steps: create the drive folder, copy the template docs, add the record to the CRM, send the welcome email, schedule kickoff, brief the delivery team. Steps were skipped under pressure, and the account manager became the bottleneck for anything that moved.",
+    solution:
+      "I mapped the full onboarding path with the team, agreed a single source of truth in Airtable, and built a Make.com scenario that fires the moment a proposal is marked signed. Documents, records, emails and internal briefs are generated from one client record, so nothing is retyped and nothing is guessed.",
+    overview: [
+      "Proposal marked signed in the CRM emits a webhook",
+      "Client record created and validated in Airtable",
+      "Drive folder structure and templated documents generated",
+      "Welcome email and kickoff scheduling link sent automatically",
+      "Internal brief posted to the delivery channel with the account context",
+      "Failures alert the operations lead with the exact failing step",
+    ],
+    tools: ["Make.com", "Airtable", "Google Drive", "Gmail", "Slack", "Webhooks"],
+    impact: [
+      { value: "6 hrs", label: "Admin removed per client" },
+      { value: "0", label: "Missed onboarding steps since launch" },
+      { value: "2 days → 20 min", label: "Time to kickoff-ready" },
+    ],
+    features: [
+      "Single client record drives every downstream document",
+      "Templated docs with merged client details",
+      "Conditional branches for retainer vs project clients",
+      "Retry logic and human alerts on any failed step",
+    ],
+    results: [
+      "Account managers stopped being the coordination bottleneck",
+      "New clients receive materials the same day they sign",
+      "Delivery teams start with a complete brief instead of a Slack thread",
+    ],
+    lessons:
+      "The first version tried to automate exceptions too. It was fragile. Handling the standard path perfectly and routing exceptions to a person turned out to be far more reliable — and the team trusted it immediately.",
+  },
+  {
+    id: "lead-routing",
+    client: "B2B services company",
+    title: "Inbound leads answered in minutes, not days",
+    summary:
+      "Enquiries landed in a shared inbox and waited. The workflow now reads, enriches, scores and routes each one.",
+    challenge:
+      "Leads arrived through three separate forms plus a general inbox. Nobody owned triage, so genuinely good enquiries sat overnight while low-fit ones consumed sales time. There was no reliable record of what had been answered.",
+    solution:
+      "An n8n workflow consolidates every inbound source into one pipeline. OpenAI summarises the enquiry and classifies intent and fit, the record is enriched and written to the CRM, and the lead is routed to the right owner in Slack with a suggested reply already drafted.",
+    overview: [
+      "All inbound sources normalised into a single payload",
+      "Enquiry summarised and classified for intent and fit",
+      "Company details enriched and deduplicated against the CRM",
+      "Owner assigned by territory and availability",
+      "Draft reply posted to Slack for one-click approval",
+      "Unanswered leads escalate automatically after two hours",
+    ],
+    tools: ["n8n", "OpenAI", "Slack", "CRM", "REST APIs", "JSON"],
+    impact: [
+      { value: "9 hrs → 4 min", label: "Median first response" },
+      { value: "100%", label: "Enquiries logged and owned" },
+      { value: "+31%", label: "Qualified conversations booked" },
+    ],
+    features: [
+      "Intent and fit scoring with transparent, editable rules",
+      "Deduplication against existing CRM records",
+      "Escalation timer for unanswered leads",
+      "Weekly summary of source quality",
+    ],
+    results: [
+      "Sales opens the day with a prioritised, contextual queue",
+      "No enquiry is lost between forms and inbox",
+      "Marketing can finally see which sources produce real conversations",
+    ],
+    lessons:
+      "Letting AI draft rather than send was the right call. Approval kept quality high while still removing almost all of the typing, and the team's confidence in the system grew quickly.",
+  },
+  {
+    id: "reporting",
+    client: "Operations team · e-commerce",
+    title: "One weekly report instead of five spreadsheets",
+    summary:
+      "Monday mornings were spent assembling numbers. Now the report arrives before anyone logs in.",
+    challenge:
+      "Performance data lived across four systems. Every Monday someone exported, pasted, reconciled and formatted it, which took most of a morning and still produced disagreements about which figure was correct.",
+    solution:
+      "A scheduled Zapier and Google Sheets pipeline pulls each source through its API, reconciles against agreed definitions, writes a versioned snapshot, and delivers a formatted summary with plain-language commentary on what changed.",
+    overview: [
+      "Scheduled pulls from four source systems via API",
+      "Validation against agreed metric definitions",
+      "Versioned snapshot written for auditability",
+      "Formatted report and narrative summary generated",
+      "Delivered to leadership every Monday at 7am",
+    ],
+    tools: ["Zapier", "Google Sheets", "REST APIs", "HTTP Requests", "OpenAI"],
+    impact: [
+      { value: "4 hrs", label: "Returned every week" },
+      { value: "1", label: "Agreed set of definitions" },
+      { value: "7:00am", label: "Report ready, unattended" },
+    ],
+    features: [
+      "Metric definitions documented alongside the data",
+      "Anomaly flags when a figure moves beyond expected range",
+      "Historical snapshots retained for comparison",
+      "Read-only distribution to prevent accidental edits",
+    ],
+    results: [
+      "Leadership meetings start with agreement instead of reconciliation",
+      "Data disputes essentially disappeared",
+      "The operations lead got their Monday morning back",
+    ],
+    lessons:
+      "Most of the value came from agreeing definitions before writing a single automation. The technical part took two days; the alignment took a week and was worth every hour.",
+  },
+];
+
+function Portfolio() {
+  return (
+    <>
+      <PageHero
+        eyebrow="Portfolio"
+        title="Case studies, not screenshots"
+        intro="Each project below walks through the situation before the build, the workflow that replaced it, and what changed afterwards. Image slots are left in place for the workflow captures and diagrams."
+      />
+
+      {caseStudies.map((cs, i) => (
+        <Section key={cs.id} id={cs.id} className={i % 2 === 1 ? "bg-sand/60" : ""}>
+          <div className="reveal">
+            <div className="flex flex-wrap items-baseline gap-4">
+              <span className="font-display text-sm text-primary">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span className="text-xs uppercase tracking-[0.16em] text-muted-foreground">
+                {cs.client}
+              </span>
+            </div>
+            <h2 className="mt-5 max-w-3xl text-3xl leading-tight md:text-5xl">{cs.title}</h2>
+            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+              {cs.summary}
+            </p>
+
+            <div className="mt-12 overflow-hidden rounded-3xl border border-border bg-card p-3 shadow-[var(--shadow-soft)]">
+              <ImagePlaceholder label="Project cover image" className="aspect-[21/9]" />
+            </div>
+
+            <div className="mt-12 grid gap-6 md:grid-cols-2">
+              <div className="card-premium p-8">
+                <p className="eyebrow">Business challenge</p>
+                <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+                  {cs.challenge}
+                </p>
+              </div>
+              <div className="card-premium p-8">
+                <p className="eyebrow">Solution</p>
+                <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{cs.solution}</p>
+              </div>
+            </div>
+
+            <div className="mt-6 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+              <div className="card-premium p-8">
+                <p className="eyebrow">Workflow overview</p>
+                <ol className="mt-6 space-y-4">
+                  {cs.overview.map((s, idx) => (
+                    <li key={s} className="flex gap-4 text-sm leading-relaxed">
+                      <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-accent text-[0.7rem] text-accent-foreground">
+                        {idx + 1}
+                      </span>
+                      <span className="text-muted-foreground">{s}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+              <div className="space-y-6">
+                <ImagePlaceholder label="Workflow screenshot" className="aspect-[4/3]" />
+                <ImagePlaceholder label="Workflow diagram" className="aspect-[4/3]" />
+              </div>
+            </div>
+
+            <div className="mt-6 grid gap-6 md:grid-cols-3">
+              {cs.impact.map((m) => (
+                <div key={m.label} className="card-premium p-8">
+                  <p className="font-display text-4xl text-clay">{m.value}</p>
+                  <p className="mt-3 text-xs uppercase tracking-[0.12em] text-muted-foreground">
+                    {m.label}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-6 grid gap-6 md:grid-cols-3">
+              <div className="card-premium p-8">
+                <p className="eyebrow">Key features</p>
+                <ul className="mt-5 space-y-3 text-sm text-muted-foreground">
+                  {cs.features.map((f) => (
+                    <li key={f} className="border-l-2 border-primary/40 pl-4 leading-relaxed">
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="card-premium p-8">
+                <p className="eyebrow">Results</p>
+                <ul className="mt-5 space-y-3 text-sm text-muted-foreground">
+                  {cs.results.map((r) => (
+                    <li key={r} className="border-l-2 border-primary/40 pl-4 leading-relaxed">
+                      {r}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="card-premium p-8">
+                <p className="eyebrow">Tools used</p>
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {cs.tools.map((t) => (
+                    <span
+                      key={t}
+                      className="rounded-full border border-border px-3.5 py-1.5 text-xs text-muted-foreground"
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
+                <p className="eyebrow mt-8">Lessons learned</p>
+                <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{cs.lessons}</p>
+              </div>
+            </div>
+
+            <div className="mt-6">
+              <p className="eyebrow">Gallery</p>
+              <div className="mt-5 grid gap-4 sm:grid-cols-3">
+                <ImagePlaceholder label="Gallery image 1" className="aspect-[4/3]" />
+                <ImagePlaceholder label="Gallery image 2" className="aspect-[4/3]" />
+                <ImagePlaceholder label="Gallery image 3" className="aspect-[4/3]" />
+              </div>
+            </div>
+          </div>
+        </Section>
+      ))}
+
+      <ClosingCTA
+        title="Curious what this would look like for your process?"
+        body="Bring me the workflow that frustrates you most. I'll sketch how it could run automatically and what it would realistically save."
+      />
+    </>
+  );
+}
