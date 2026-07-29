@@ -18,7 +18,7 @@ export const Route = createFileRoute("/tech-stack")({
       },
     ],
   }),
-  component: TechStack;
+  component: TechStack,
 });
 
 const groups = [
