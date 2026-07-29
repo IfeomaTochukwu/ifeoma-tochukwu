@@ -65,8 +65,7 @@ function Contact() {
             ) : (
               <form
                 className="space-y-6"
-              <form
-                className="space-y-6"
+
                 onSubmit={async (e) => {
                   e.preventDefault();
                   const form = e.currentTarget;
