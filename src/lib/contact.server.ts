@@ -1,0 +1,29 @@
+import { z } from "zod";
+
+export const contactSchema = z.object({
+  name: z.string().trim().min(1, "Name is required").max(100),
+  email: z.string().trim().email("Enter a valid email").max(255),
+  company: z.string().trim().max(120).optional().or(z.literal("")),
+  budget: z.string().trim().max(60).optional().or(z.literal("")),
+  message: z.string().trim().min(1, "Message is required").max(3000),
+});
+
+export type ContactInput = z.infer<typeof contactSchema>;
+
+export async function storeContactSubmission(input: ContactInput) {
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const { data, error } = await supabaseAdmin
+    .from("contact_submissions")
+    .insert({
+      name: input.name,
+      email: input.email,
+      company: input.company || null,
+      budget: input.budget || null,
+      message: input.message,
+    })
+    .select("id")
+    .single();
+
+  if (error) throw new Error(error.message);
+  return data.id as string;
+}

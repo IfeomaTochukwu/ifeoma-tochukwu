@@ -1,8 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowUpRight, Check } from "lucide-react";
+import { useServerFn } from "@tanstack/react-start";
+import { ArrowUpRight, Check, Loader2 } from "lucide-react";
 import { PageHero, Section } from "@/components/ui-bits";
+import { submitContactForm } from "@/lib/contact.functions";
 import { contactChannels } from "@/lib/site-config";
+
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -26,6 +29,10 @@ export const Route = createFileRoute("/contact")({
 
 function Contact() {
   const [sent, setSent] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const submit = useServerFn(submitContactForm);
+
 
   return (
     <>
@@ -58,11 +65,37 @@ function Contact() {
             ) : (
               <form
                 className="space-y-6"
-                onSubmit={(e) => {
+
+                onSubmit={async (e) => {
                   e.preventDefault();
-                  setSent(true);
+                  const form = e.currentTarget;
+                  const fd = new FormData(form);
+                  setSubmitting(true);
+                  setError(null);
+                  try {
+                    await submit({
+                      data: {
+                        name: String(fd.get("name") ?? ""),
+                        email: String(fd.get("email") ?? ""),
+                        company: String(fd.get("company") ?? ""),
+                        budget: String(fd.get("budget") ?? ""),
+                        message: String(fd.get("message") ?? ""),
+                      },
+                    });
+                    form.reset();
+                    setSent(true);
+                  } catch (err) {
+                    setError(
+                      err instanceof Error
+                        ? "Something went wrong sending your message. Please email me directly."
+                        : "Something went wrong. Please try again.",
+                    );
+                  } finally {
+                    setSubmitting(false);
+                  }
                 }}
               >
+
                 <h2 className="text-3xl">Start a conversation</h2>
                 <div className="grid gap-6 sm:grid-cols-2">
                   <Field label="Your name" name="name" placeholder="Ifeoma Ossai" required />
@@ -113,16 +146,27 @@ function Contact() {
                     className="resize-none rounded-xl border border-input bg-background px-4 py-3 text-sm outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-primary"
                   />
                 </div>
+                {error && (
+                  <p className="rounded-xl border border-destructive/30 bg-destructive/5 px-4 py-3 text-sm text-destructive">
+                    {error}
+                  </p>
+                )}
                 <button
                   type="submit"
-                  className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-8 py-4 text-sm text-primary-foreground transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)] sm:w-auto"
+                  disabled={submitting}
+                  className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-8 py-4 text-sm text-primary-foreground transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)] disabled:pointer-events-none disabled:opacity-60 sm:w-auto"
                 >
-                  Send message
-                  <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  {submitting ? "Sending…" : "Send message"}
+                  {submitting ? (
+                    <Loader2 className="size-4 animate-spin" />
+                  ) : (
+                    <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  )}
                 </button>
                 <p className="text-xs text-muted-foreground">
                   Your details stay between us and are only used to reply to this enquiry.
                 </p>
+
               </form>
             )}
           </div>
