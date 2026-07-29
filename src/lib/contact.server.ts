@@ -32,8 +32,10 @@ export async function storeContactSubmission(input: ContactInput) {
 // so a notification can be delivered without owning a sender domain.
 // Never blocks or fails the user's submission.
 export async function notifyContactWebhook(input: ContactInput, id: string) {
-  const url = process.env.CONTACT_WEBHOOK_URL;
-  if (!url) return;
+  // TEMPORARY: using the n8n webhook-test URL for safe verification.
+  // Switch back to the production URL in the CONTACT_WEBHOOK_URL secret after testing.
+  const url = "https://ifeoma-automates.app.n8n.cloud/webhook-test/6badabac-cfcc-4216-b9a2-ae9bc50e7aaf";
+
 
   try {
     const response = await fetch(url, {
