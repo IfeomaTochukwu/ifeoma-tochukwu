@@ -172,8 +172,7 @@ function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden">
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-[520px] bg-sand/70" />
+      <section className="relative overflow-hidden bg-sand/60">
         <div className="shell relative grid items-center gap-16 py-20 md:py-28 lg:grid-cols-[1.05fr_0.95fr]">
           <div>
             <p className="eyebrow">AI Automation Specialist · Workflow Consultant</p>
