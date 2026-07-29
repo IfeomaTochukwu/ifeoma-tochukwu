@@ -143,9 +143,7 @@ function Contact() {
               </a>
             ))}
             <div className="rounded-2xl border border-dashed border-border p-6 text-xs leading-relaxed text-muted-foreground">
-              These links are placeholders. Update them in{" "}
-              <code className="text-clay">src/lib/site-config.ts</code> to point at your LinkedIn,
-              Upwork, email and Calendly.
+              Prefer email? Send a quick note and I will reply within one business day.
             </div>
           </div>
         </div>
