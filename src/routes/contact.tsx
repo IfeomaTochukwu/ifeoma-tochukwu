@@ -65,11 +65,38 @@ function Contact() {
             ) : (
               <form
                 className="space-y-6"
-                onSubmit={(e) => {
+              <form
+                className="space-y-6"
+                onSubmit={async (e) => {
                   e.preventDefault();
-                  setSent(true);
+                  const form = e.currentTarget;
+                  const fd = new FormData(form);
+                  setSubmitting(true);
+                  setError(null);
+                  try {
+                    await submit({
+                      data: {
+                        name: String(fd.get("name") ?? ""),
+                        email: String(fd.get("email") ?? ""),
+                        company: String(fd.get("company") ?? ""),
+                        budget: String(fd.get("budget") ?? ""),
+                        message: String(fd.get("message") ?? ""),
+                      },
+                    });
+                    form.reset();
+                    setSent(true);
+                  } catch (err) {
+                    setError(
+                      err instanceof Error
+                        ? "Something went wrong sending your message. Please email me directly."
+                        : "Something went wrong. Please try again.",
+                    );
+                  } finally {
+                    setSubmitting(false);
+                  }
                 }}
               >
+
                 <h2 className="text-3xl">Start a conversation</h2>
                 <div className="grid gap-6 sm:grid-cols-2">
                   <Field label="Your name" name="name" placeholder="Ifeoma Ossai" required />
