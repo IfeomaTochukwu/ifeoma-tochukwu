@@ -1,8 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowUpRight, Check } from "lucide-react";
+import { useServerFn } from "@tanstack/react-start";
+import { ArrowUpRight, Check, Loader2 } from "lucide-react";
 import { PageHero, Section } from "@/components/ui-bits";
+import { submitContactForm } from "@/lib/contact.functions";
 import { contactChannels } from "@/lib/site-config";
+
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
