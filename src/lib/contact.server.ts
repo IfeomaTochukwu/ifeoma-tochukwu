@@ -27,3 +27,32 @@ export async function storeContactSubmission(input: ContactInput) {
   if (error) throw new Error(error.message);
   return data.id as string;
 }
+
+// Forwards the submission to an automation webhook (Make.com / n8n / Zapier)
+// so a notification can be delivered without owning a sender domain.
+// Never blocks or fails the user's submission.
+export async function notifyContactWebhook(input: ContactInput, id: string) {
+  const url = process.env.CONTACT_WEBHOOK_URL;
+  if (!url) return;
+
+  try {
+    const response = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        id,
+        name: input.name,
+        email: input.email,
+        company: input.company || null,
+        budget: input.budget || null,
+        message: input.message,
+        submitted_at: new Date().toISOString(),
+      }),
+    });
+    if (!response.ok) {
+      console.error(`Contact webhook failed [${response.status}]: ${await response.text()}`);
+    }
+  } catch (error) {
+    console.error("Contact webhook error:", error);
+  }
+}
