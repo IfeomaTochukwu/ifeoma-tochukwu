@@ -36,8 +36,8 @@ export async function notifyContactWebhook(input: ContactInput, id: string) {
   // Switch back to the production URL in the CONTACT_WEBHOOK_URL secret after testing.
   const url = "https://ifeoma-automates.app.n8n.cloud/webhook-test/6badabac-cfcc-4216-b9a2-ae9bc50e7aaf";
 
-
   try {
+
     const response = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
