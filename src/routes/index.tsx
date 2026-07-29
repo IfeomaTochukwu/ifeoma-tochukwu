@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowUpRight,
-  Boxes,
   Compass,
   GitBranch,
   Handshake,
@@ -393,9 +392,6 @@ function Home() {
       </section>
 
       <ClosingCTA />
-      <div className="hidden">
-        <Boxes />
-      </div>
     </>
   );
 }
