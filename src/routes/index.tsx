@@ -209,19 +209,24 @@ function Home() {
           </div>
 
           <div className="relative">
-            <div className="overflow-hidden rounded-3xl border border-border bg-card p-4 shadow-[var(--shadow-lift)]">
-              <img
-                src={workflowShot.url}
-                alt="Live n8n lead capture workflow: website enquiry webhook, saved to Google Sheets, CRM record created, Gmail confirmations, AI drafted reply, record updated and routed"
-                width={1256}
-                height={291}
-                className="w-full rounded-2xl object-cover"
-              />
-              <p className="mt-4 px-1 text-xs text-muted-foreground">
+            <div className="overflow-hidden rounded-3xl border border-border bg-card p-5 shadow-[var(--shadow-lift)] sm:p-7">
+              <div className="flex items-center justify-center overflow-hidden rounded-2xl bg-white p-2 sm:p-3">
+                <img
+                  src={workflowShot.url}
+                  alt="Live n8n lead capture workflow: website enquiry webhook, saved to Google Sheets, CRM record created, Gmail confirmations, AI drafted reply, record updated and routed"
+                  width={1256}
+                  height={291}
+                  className="w-full rounded-xl object-contain"
+                />
+              </div>
+              <p className="mt-5 px-1 text-sm font-medium text-foreground">
                 The live n8n workflow behind this website's enquiry form.
               </p>
+              <p className="mt-1.5 px-1 text-xs text-muted-foreground">
+                Webhook → Google Sheets → Airtable → Gmail → AI reply → Routed. No manual steps.
+              </p>
             </div>
-            <div className="card-premium absolute -bottom-16 -left-4 hidden w-[20rem] p-6 sm:block">
+            <div className="card-premium absolute -bottom-16 -left-4 hidden w-[22rem] p-6 sm:block">
               <div className="flex items-center gap-2 text-xs uppercase tracking-[0.14em] text-muted-foreground">
                 <Timer className="size-3.5 text-primary" /> Lead capture automation
               </div>
