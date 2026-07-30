@@ -12,7 +12,7 @@ import {
   Timer,
   Workflow,
 } from "lucide-react";
-import workflowShot from "@/assets/lead-capture-workflow.png.asset.json";
+import workflowShot from "@/assets/customer-enquiry-workflow.jpg.asset.json";
 import dashboardArt from "@/assets/dashboard-abstract.jpg";
 import { CTAButton, ClosingCTA, Section, SectionHeading } from "@/components/ui-bits";
 
@@ -216,25 +216,24 @@ function Home() {
               <div className="flex items-center justify-center overflow-hidden rounded-2xl bg-white p-2 sm:p-3">
                 <img
                   src={workflowShot.url}
-                  alt="Live n8n lead capture workflow: website enquiry webhook, saved to Google Sheets, CRM record created, Gmail confirmations, AI drafted reply, record updated and routed"
+                  alt="Live n8n workflow: Google Sheets trigger starts the flow, Gemini AI drafts a reply, Airtable logs the record, and Gmail sends it automatically"
                   width={1256}
                   height={291}
                   className="w-full rounded-xl object-contain"
                 />
               </div>
-              <div className="mt-5 flex flex-col justify-between gap-4 px-1 sm:mt-6 sm:flex-row sm:items-center">
+              <div className="mt-5 flex flex-col justify-between gap-4 px-1 sm:mt-6 sm:flex-row sm:items-start">
                 <div>
                   <p className="text-sm font-medium text-foreground">
-                    The live n8n workflow behind this website's enquiry form.
+                    AI-Powered Customer Enquiry Response System
                   </p>
                   <p className="mt-1 text-xs text-muted-foreground">
-                    Webhook → Google Sheets → Airtable → Gmail → AI reply → Routed. No manual
-                    steps.
+                    Google Sheets trigger → Gemini AI drafts a reply → Airtable logs it → Gmail sends it. Responds to enquiries in minutes, even when the owner is unavailable.
                   </p>
                 </div>
-                <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
+                <span className="inline-flex shrink-0 items-center gap-1.5 text-xs text-muted-foreground">
                   <Timer className="size-3.5 text-primary" />
-                  Lead capture automation
+                  Customer enquiry automation
                 </span>
               </div>
             </div>
