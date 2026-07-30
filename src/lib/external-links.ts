@@ -9,23 +9,21 @@ export function openExternalLink(event: MouseEvent<HTMLAnchorElement>, href: str
 
   event.preventDefault();
 
-  let openedWindow: Window | null = null;
-
-  try {
-    openedWindow = window.open(href, "_blank", "noopener,noreferrer");
-  } catch {
-    openedWindow = null;
-  }
-
-  if (openedWindow) {
-    openedWindow.opener = null;
-    openedWindow.focus();
-    return;
-  }
-
   try {
     if (window.top && window.top !== window.self) {
       window.top.location.href = href;
+      return;
+    }
+  } catch {
+    // Fall back to same-window navigation below.
+  }
+
+  try {
+    const openedWindow = window.open(href, "_blank", "noopener,noreferrer");
+
+    if (openedWindow) {
+      openedWindow.opener = null;
+      openedWindow.focus();
       return;
     }
   } catch {
