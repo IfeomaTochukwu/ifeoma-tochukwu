@@ -96,7 +96,7 @@ function Contact() {
                 }}
               >
 
-                <h2 className="text-3xl">Let's build a smarter workflow</h2>
+                <h2 className="text-3xl">Start a conversation</h2>
                 <div className="grid gap-6 sm:grid-cols-2">
                   <Field label="Your name" name="name" placeholder="Ifeoma Ossai" required />
                   <Field
