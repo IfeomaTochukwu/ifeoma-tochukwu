@@ -38,8 +38,8 @@ function Contact() {
     <>
       <PageHero
         eyebrow="Contact"
-        title="Tell me what's taking too long"
-        intro="A short description of the process is enough to start. I reply personally, usually within one business day."
+        title="Let's build a smarter workflow"
+        intro="Share a few details about what you'd like to automate, and I'll be in touch within one business day."
       />
 
       <Section>
