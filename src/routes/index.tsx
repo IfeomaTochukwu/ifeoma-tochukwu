@@ -173,13 +173,13 @@ function Home() {
     <>
       {/* Hero */}
       <section className="relative overflow-hidden bg-sand/60">
-        <div className="shell relative grid items-center gap-16 py-20 md:py-28 lg:grid-cols-[1.05fr_0.95fr]">
-          <div>
+        <div className="shell relative pb-16 pt-20 md:pt-28">
+          <div className="max-w-3xl">
             <p className="eyebrow">AI Automation Specialist · Workflow Consultant</p>
             <h1 className="mt-6 text-4xl leading-[1.03] md:text-6xl lg:text-[4.2rem]">
               Helping Businesses Work Smarter Through AI-Powered Automation
             </h1>
-            <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground">
+            <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted-foreground">
               I'm Ifeoma Ossai Tochukwu, an AI Automation Specialist. I work with businesses to
               simplify the way they operate by replacing repetitive processes with intelligent
               automation. Whether it's capturing leads, managing client onboarding, or connecting
@@ -192,24 +192,27 @@ function Home() {
                 See how I help
               </CTAButton>
             </div>
-            <dl className="mt-14 grid max-w-xl grid-cols-3 gap-px overflow-hidden rounded-2xl border border-border bg-border">
-              {[
-                ["15+", "Workflows Built"],
-                ["10+", "Business Systems Integrated"],
-                ["100%", "Custom Solutions"],
-              ].map(([n, l]) => (
-                <div key={l} className="bg-background px-5 py-6">
-                  <dt className="font-display text-3xl leading-none text-clay md:text-4xl">{n}</dt>
-                  <dd className="mt-3 text-[0.7rem] uppercase leading-relaxed tracking-[0.12em] text-muted-foreground">
-                    {l}
-                  </dd>
-                </div>
-              ))}
-            </dl>
           </div>
 
-          <div className="relative">
-            <div className="overflow-hidden rounded-3xl border border-border bg-card p-5 shadow-[var(--shadow-lift)] sm:p-7">
+          <dl className="mt-14 grid max-w-2xl grid-cols-3 gap-px overflow-hidden rounded-2xl border border-border bg-border">
+            {[
+              ["15+", "Workflows Built"],
+              ["10+", "Business Systems Integrated"],
+              ["100%", "Custom Solutions"],
+            ].map(([n, l]) => (
+              <div key={l} className="bg-background px-5 py-6 sm:px-7 sm:py-7">
+                <dt className="font-display text-3xl leading-none text-clay md:text-4xl lg:text-5xl">
+                  {n}
+                </dt>
+                <dd className="mt-3 text-[0.7rem] uppercase leading-relaxed tracking-[0.12em] text-muted-foreground">
+                  {l}
+                </dd>
+              </div>
+            ))}
+          </dl>
+
+          <div className="mt-14 lg:mt-20">
+            <div className="overflow-hidden rounded-3xl border border-border bg-card p-5 shadow-[var(--shadow-lift)] sm:p-7 lg:p-8">
               <div className="flex items-center justify-center overflow-hidden rounded-2xl bg-white p-2 sm:p-3">
                 <img
                   src={workflowShot.url}
@@ -219,39 +222,23 @@ function Home() {
                   className="w-full rounded-xl object-contain"
                 />
               </div>
-              <p className="mt-5 px-1 text-sm font-medium text-foreground">
-                The live n8n workflow behind this website's enquiry form.
-              </p>
-              <p className="mt-1.5 px-1 text-xs text-muted-foreground">
-                Webhook → Google Sheets → Airtable → Gmail → AI reply → Routed. No manual steps.
-              </p>
-            </div>
-            <div className="card-premium absolute -bottom-16 -left-4 hidden w-[22rem] p-6 sm:block">
-              <div className="flex items-center gap-2 text-xs uppercase tracking-[0.14em] text-muted-foreground">
-                <Timer className="size-3.5 text-primary" /> Lead capture automation
+              <div className="mt-5 flex flex-col justify-between gap-4 px-1 sm:mt-6 sm:flex-row sm:items-center">
+                <div>
+                  <p className="text-sm font-medium text-foreground">
+                    The live n8n workflow behind this website's enquiry form.
+                  </p>
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    Webhook → Google Sheets → Airtable → Gmail → AI reply → Routed. No manual
+                    steps.
+                  </p>
+                </div>
+                <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
+                  <Timer className="size-3.5 text-primary" />
+                  Lead capture automation
+                </span>
               </div>
-              <ol className="mt-4 space-y-2.5 text-sm">
-                {[
-                  "Website enquiry received by webhook",
-                  "Lead appended to Google Sheets",
-                  "CRM record created in Airtable",
-                  "Confirmation and alert sent by Gmail",
-                  "AI drafts the reply, record updated and routed",
-                ].map((s, i) => (
-                  <li key={s} className="flex gap-3">
-                    <span className="mt-0.5 font-display text-xs text-primary">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <span className="leading-snug text-muted-foreground">{s}</span>
-                  </li>
-                ))}
-              </ol>
-              <p className="mt-5 border-t border-border pt-4 text-xs text-muted-foreground">
-                Webhook · Google Sheets · Airtable · Gmail · AI — no manual steps.
-              </p>
             </div>
           </div>
-
         </div>
       </section>
 
