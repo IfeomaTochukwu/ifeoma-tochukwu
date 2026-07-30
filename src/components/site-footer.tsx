@@ -45,6 +45,8 @@ export function SiteFooter() {
               <a
                 key={c.label}
                 href={c.href}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-fit text-secondary-foreground/75 transition-colors hover:text-primary"
               >
                 {c.label}
