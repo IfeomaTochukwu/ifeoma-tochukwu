@@ -4,6 +4,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { ArrowUpRight, Check, Loader2 } from "lucide-react";
 import { PageHero, Section } from "@/components/ui-bits";
 import { submitContactForm } from "@/lib/contact.functions";
+import { openExternalLink } from "@/lib/external-links";
 import { contactChannels } from "@/lib/site-config";
 
 
@@ -178,6 +179,7 @@ function Contact() {
                 href={c.href}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={(event) => openExternalLink(event, c.href)}
                 className="card-premium flex items-center justify-between gap-6 p-7"
               >
                 <div>
