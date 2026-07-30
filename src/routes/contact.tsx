@@ -177,7 +177,7 @@ function Contact() {
               <a
                 key={c.label}
                 href={c.href}
-                target="_blank"
+                target={c.target}
                 rel="noopener noreferrer"
                 onClick={(event) => openExternalLink(event, c.href)}
                 className="card-premium flex items-center justify-between gap-6 p-7"

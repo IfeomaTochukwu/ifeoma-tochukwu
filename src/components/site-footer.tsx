@@ -46,7 +46,7 @@ export function SiteFooter() {
               <a
                 key={c.label}
                 href={c.href}
-                target="_blank"
+                target={c.target}
                 rel="noopener noreferrer"
                 onClick={(event) => openExternalLink(event, c.href)}
                 className="w-fit text-secondary-foreground/75 transition-colors hover:text-primary"
