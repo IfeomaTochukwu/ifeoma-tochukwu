@@ -48,6 +48,13 @@ const projects = [
     tools: "Make.com · Airtable · Google Workspace",
   },
   {
+    name: "AI-powered customer enquiry response",
+    result: "Replies to customers in minutes, even when unavailable",
+    summary:
+      "Google Form submission triggers an n8n workflow: Gemini drafts a personalized reply, Airtable logs the enquiry and response, and Gmail sends it automatically — no manual delays.",
+    tools: "n8n · Google Gemini · Google Sheets · Airtable · Gmail",
+  },
+  {
     name: "Inbound lead routing",
     result: "Response time down from 9 hours to 4 minutes",
     summary:
