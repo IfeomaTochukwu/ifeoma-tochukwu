@@ -12,7 +12,7 @@ import {
   Timer,
   Workflow,
 } from "lucide-react";
-import heroArt from "@/assets/hero-abstract.jpg";
+import heroArt from "@/assets/hero-workflow.jpg";
 import dashboardArt from "@/assets/dashboard-abstract.jpg";
 import { CTAButton, ClosingCTA, Section, SectionHeading } from "@/components/ui-bits";
 
@@ -180,10 +180,11 @@ function Home() {
               Helping Businesses Work Smarter Through AI-Powered Automation
             </h1>
             <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground">
-              I'm Ifeoma Ossai Tochukwu. I build the systems that handle the repetitive parts of
-              your business — the copying between tools, the follow-ups, the weekly reports, the
-              small admin tasks that quietly consume entire afternoons. Your team keeps the
-              judgement work. The rest runs on its own.
+              I'm Ifeoma Ossai Tochukwu, an AI Automation Specialist. I work with businesses to
+              simplify the way they operate by replacing repetitive processes with intelligent
+              automation. Whether it's capturing leads, managing client onboarding, or connecting
+              everyday business tools, I build reliable systems that save time and keep operations
+              running smoothly.
             </p>
             <div className="mt-10 flex flex-wrap items-center gap-4">
               <CTAButton to="/portfolio">Explore my work</CTAButton>
@@ -191,15 +192,15 @@ function Home() {
                 See how I help
               </CTAButton>
             </div>
-            <dl className="mt-14 grid max-w-lg grid-cols-3 gap-6 border-t border-border pt-8">
+            <dl className="mt-14 grid max-w-xl grid-cols-3 gap-px overflow-hidden rounded-2xl border border-border bg-border">
               {[
-                ["40+", "Workflows shipped"],
-                ["12k+", "Manual hours removed"],
-                ["4", "Years automating"],
+                ["15+", "Workflows Built"],
+                ["10+", "Business Systems Integrated"],
+                ["100%", "Custom Solutions"],
               ].map(([n, l]) => (
-                <div key={l}>
-                  <dt className="font-display text-3xl text-clay">{n}</dt>
-                  <dd className="mt-1 text-xs uppercase tracking-[0.12em] text-muted-foreground">
+                <div key={l} className="bg-background px-5 py-6">
+                  <dt className="font-display text-3xl leading-none text-clay md:text-4xl">{n}</dt>
+                  <dd className="mt-3 text-[0.7rem] uppercase leading-relaxed tracking-[0.12em] text-muted-foreground">
                     {l}
                   </dd>
                 </div>
@@ -211,18 +212,33 @@ function Home() {
             <div className="overflow-hidden rounded-3xl border border-border shadow-[var(--shadow-lift)]">
               <img
                 src={heroArt}
-                alt="Abstract illustration of connected automation nodes"
-                width={1200}
-                height={1200}
+                alt="Workflow diagram connecting email, spreadsheets, databases, chat, AI, drive and calendar tools"
+                width={1024}
+                height={1024}
                 className="h-full w-full object-cover"
               />
             </div>
-            <div className="card-premium absolute -bottom-8 -left-4 hidden w-64 p-5 sm:block">
+            <div className="card-premium absolute -bottom-10 -left-4 hidden w-[19rem] p-6 sm:block">
               <div className="flex items-center gap-2 text-xs uppercase tracking-[0.14em] text-muted-foreground">
-                <Timer className="size-3.5 text-primary" /> Live workflow
+                <Timer className="size-3.5 text-primary" /> Lead capture automation
               </div>
-              <p className="mt-3 text-sm leading-relaxed">
-                New enquiry → enriched → routed → replied in under 5 minutes.
+              <ol className="mt-4 space-y-2.5 text-sm">
+                {[
+                  "Enquiry arrives from form or inbox",
+                  "Details cleaned, enriched and logged",
+                  "Owner notified with full context",
+                  "Reply sent and follow-up scheduled",
+                ].map((s, i) => (
+                  <li key={s} className="flex gap-3">
+                    <span className="mt-0.5 font-display text-xs text-primary">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className="leading-snug text-muted-foreground">{s}</span>
+                  </li>
+                ))}
+              </ol>
+              <p className="mt-5 border-t border-border pt-4 text-xs text-muted-foreground">
+                Runs end to end in under 5 minutes — no manual steps.
               </p>
             </div>
           </div>
