@@ -176,6 +176,8 @@ function Contact() {
               <a
                 key={c.label}
                 href={c.href}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="card-premium flex items-center justify-between gap-6 p-7"
               >
                 <div>
