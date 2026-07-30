@@ -49,10 +49,9 @@ function Contact() {
             {sent ? (
               <div className="flex min-h-[380px] flex-col items-start justify-center">
                 <Check className="size-8 text-primary" strokeWidth={1.5} />
-                <h2 className="mt-6 text-3xl">Thank you — that's come through.</h2>
+                <h2 className="mt-6 text-3xl">Thank you!</h2>
                 <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">
-                  I'll read it properly and come back to you with initial thoughts, usually within
-                  one business day.
+                  Your enquiry has been submitted successfully. I'll review it and be in touch soon.
                 </p>
                 <button
                   type="button"
