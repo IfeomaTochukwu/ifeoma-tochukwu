@@ -7,13 +7,13 @@ export const contactChannels = [
     label: "LinkedIn",
     handle: "Connect on LinkedIn",
     href: "https://www.linkedin.com/in/ifeoma-ossai",
-    target: "_top",
+    target: "_blank",
   },
   {
     label: "Upwork",
     handle: "Hire me on Upwork",
     href: "https://www.upwork.com/freelancers/~01874046ed11a95a09",
-    target: "_top",
+    target: "_blank",
   },
   {
     label: "Email",
@@ -25,6 +25,6 @@ export const contactChannels = [
     label: "Calendly",
     handle: "Book a 30-minute call",
     href: "https://calendly.com/ifeomaossai01/free-ai-automation-discovery-call",
-    target: "_top",
+    target: "_blank",
   },
 ] as const;
