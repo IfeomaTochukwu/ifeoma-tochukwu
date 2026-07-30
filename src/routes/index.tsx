@@ -12,7 +12,7 @@ import {
   Timer,
   Workflow,
 } from "lucide-react";
-import heroArt from "@/assets/hero-workflow.jpg";
+import workflowShot from "@/assets/lead-capture-workflow.png.asset.json";
 import dashboardArt from "@/assets/dashboard-abstract.jpg";
 import { CTAButton, ClosingCTA, Section, SectionHeading } from "@/components/ui-bits";
 
@@ -209,25 +209,29 @@ function Home() {
           </div>
 
           <div className="relative">
-            <div className="overflow-hidden rounded-3xl border border-border shadow-[var(--shadow-lift)]">
+            <div className="overflow-hidden rounded-3xl border border-border bg-card p-4 shadow-[var(--shadow-lift)]">
               <img
-                src={heroArt}
-                alt="Workflow diagram connecting email, spreadsheets, databases, chat, AI, drive and calendar tools"
-                width={1024}
-                height={1024}
-                className="h-full w-full object-cover"
+                src={workflowShot.url}
+                alt="Live n8n lead capture workflow: website enquiry webhook, saved to Google Sheets, CRM record created, Gmail confirmations, AI drafted reply, record updated and routed"
+                width={1256}
+                height={291}
+                className="w-full rounded-2xl object-cover"
               />
+              <p className="mt-4 px-1 text-xs text-muted-foreground">
+                The live n8n workflow behind this website's enquiry form.
+              </p>
             </div>
-            <div className="card-premium absolute -bottom-10 -left-4 hidden w-[19rem] p-6 sm:block">
+            <div className="card-premium absolute -bottom-16 -left-4 hidden w-[20rem] p-6 sm:block">
               <div className="flex items-center gap-2 text-xs uppercase tracking-[0.14em] text-muted-foreground">
                 <Timer className="size-3.5 text-primary" /> Lead capture automation
               </div>
               <ol className="mt-4 space-y-2.5 text-sm">
                 {[
-                  "Enquiry arrives from form or inbox",
-                  "Details cleaned, enriched and logged",
-                  "Owner notified with full context",
-                  "Reply sent and follow-up scheduled",
+                  "Website enquiry received by webhook",
+                  "Lead appended to Google Sheets",
+                  "CRM record created in Airtable",
+                  "Confirmation and alert sent by Gmail",
+                  "AI drafts the reply, record updated and routed",
                 ].map((s, i) => (
                   <li key={s} className="flex gap-3">
                     <span className="mt-0.5 font-display text-xs text-primary">
@@ -238,10 +242,11 @@ function Home() {
                 ))}
               </ol>
               <p className="mt-5 border-t border-border pt-4 text-xs text-muted-foreground">
-                Runs end to end in under 5 minutes — no manual steps.
+                Webhook · Google Sheets · Airtable · Gmail · AI — no manual steps.
               </p>
             </div>
           </div>
+
         </div>
       </section>
 
