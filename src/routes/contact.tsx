@@ -121,12 +121,13 @@ function Contact() {
                       defaultValue=""
                       className="rounded-xl border border-input bg-background px-4 py-3 text-sm outline-none transition-colors focus:border-primary"
                     >
-                      <option value="">Not sure yet</option>
                       <option>Under $1,000</option>
-                      <option>$1,000 – $3,000</option>
-                      <option>$3,000 – $8,000</option>
+                      <option>$1,000 - $3,000</option>
+                      <option>$3,000 - $8,000</option>
                       <option>$8,000+</option>
+                      <option value="">Not sure yet</option>
                     </select>
+
                   </div>
                 </div>
                 <div className="flex flex-col gap-2">
