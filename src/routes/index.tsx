@@ -39,7 +39,14 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-const projects = [
+const projects: {
+  name: string;
+  result: string;
+  summary: string;
+  tools: string;
+  image?: string;
+  imageAlt?: string;
+}[] = [
   {
     name: "Agency client onboarding",
     result: "6 hours of admin removed per new client",
@@ -53,6 +60,9 @@ const projects = [
     summary:
       "Google Form submission triggers an n8n workflow: Gemini drafts a personalized reply, Airtable logs the enquiry and response, and Gmail sends it automatically — no manual delays.",
     tools: "n8n · Google Gemini · Google Sheets · Airtable · Gmail",
+    image: workflowShot.url,
+    imageAlt:
+      "n8n workflow canvas: Google Sheets trigger, Gemini AI reply, Airtable logging and Gmail send",
   },
   {
     name: "Inbound lead routing",
@@ -268,9 +278,20 @@ function Home() {
         <div className="mt-14 grid gap-6 md:grid-cols-3">
           {projects.map((p) => (
             <article key={p.name} className="card-premium reveal flex flex-col p-7">
-              <div className="placeholder-frame aspect-[4/3]">
-                <span className="px-6">Project cover image</span>
-              </div>
+              {p.image ? (
+                <div className="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-2xl border border-border bg-white p-3">
+                  <img
+                    src={p.image}
+                    alt={p.imageAlt ?? p.name}
+                    loading="lazy"
+                    className="max-h-full w-full rounded-lg object-contain"
+                  />
+                </div>
+              ) : (
+                <div className="placeholder-frame aspect-[4/3]">
+                  <span className="px-6">Project cover image</span>
+                </div>
+              )}
               <p className="mt-6 text-xs uppercase tracking-[0.14em] text-primary">{p.result}</p>
               <h3 className="mt-3 text-xl">{p.name}</h3>
               <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
