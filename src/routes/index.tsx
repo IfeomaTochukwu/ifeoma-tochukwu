@@ -39,7 +39,14 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-const projects = [
+const projects: {
+  name: string;
+  result: string;
+  summary: string;
+  tools: string;
+  image?: string;
+  imageAlt?: string;
+}[] = [
   {
     name: "Agency client onboarding",
     result: "6 hours of admin removed per new client",
