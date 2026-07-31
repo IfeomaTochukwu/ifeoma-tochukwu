@@ -53,6 +53,9 @@ const projects = [
     summary:
       "Google Form submission triggers an n8n workflow: Gemini drafts a personalized reply, Airtable logs the enquiry and response, and Gmail sends it automatically — no manual delays.",
     tools: "n8n · Google Gemini · Google Sheets · Airtable · Gmail",
+    image: workflowShot.url,
+    imageAlt:
+      "n8n workflow canvas: Google Sheets trigger, Gemini AI reply, Airtable logging and Gmail send",
   },
   {
     name: "Inbound lead routing",
