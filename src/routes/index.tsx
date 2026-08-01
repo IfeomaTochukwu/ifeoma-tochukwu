@@ -237,15 +237,21 @@ function Home() {
 
           <div className="mt-14 lg:mt-20">
             <div className="overflow-hidden rounded-3xl border border-border bg-card p-5 shadow-[var(--shadow-lift)] sm:p-7 lg:p-8">
-              <div className="flex items-center justify-center overflow-hidden rounded-2xl bg-white p-2 sm:p-3">
-                <img
-                  src={workflowShot.url}
-                  alt="Live n8n workflow: Google Sheets trigger starts the flow, Gemini AI drafts a reply, Airtable logs the record, and Gmail sends it automatically"
-                  width={1256}
-                  height={291}
-                  className="w-full rounded-xl object-contain"
-                />
-              </div>
+              <WorkflowImage
+                src={workflowShot.url}
+                alt="Live n8n workflow: Google Sheets trigger starts the flow, Gemini AI drafts a reply, Airtable logs the record, and Gmail sends it automatically"
+                caption="The live workflow, as built"
+              >
+                <div className="flex items-center justify-center overflow-hidden rounded-2xl bg-white p-2 sm:p-3">
+                  <img
+                    src={workflowShot.url}
+                    alt="Live n8n workflow: Google Sheets trigger starts the flow, Gemini AI drafts a reply, Airtable logs the record, and Gmail sends it automatically"
+                    width={1256}
+                    height={291}
+                    className="w-full rounded-xl object-contain"
+                  />
+                </div>
+              </WorkflowImage>
               <div className="mt-5 flex flex-col justify-between gap-4 px-1 sm:mt-6 sm:flex-row sm:items-start">
                 <div>
                   <p className="text-sm font-medium text-foreground">
