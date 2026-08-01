@@ -267,7 +267,9 @@ function Portfolio() {
               </div>
             </div>
 
-            <div className="mt-6 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+            <div
+              className={`mt-6 grid gap-6 ${cs.image ? "" : "lg:grid-cols-[1.1fr_0.9fr]"}`}
+            >
               <div className="card-premium p-8">
                 <p className="eyebrow">Workflow overview</p>
                 <ol className="mt-6 space-y-4">
