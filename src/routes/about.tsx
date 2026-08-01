@@ -83,7 +83,7 @@ function About() {
           </div>
 
           <div className="space-y-6">
-            <div className="overflow-hidden rounded-3xl border border-border bg-card aspect-[4/5]">
+            <div className="overflow-hidden rounded-3xl border border-border bg-card aspect-[3/4]">
               <img
                 src={portraitAsset.url}
                 alt="Ifeoma Ossai Tochukwu — AI Automation Specialist and Workflow Consultant"
