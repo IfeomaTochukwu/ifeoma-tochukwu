@@ -51,17 +51,6 @@ const projects: {
   imageAlt?: string;
 }[] = [
   {
-    name: "Appointment booking & client scheduling automation",
-    result: "One booking triggers every admin step that followed it",
-    summary:
-      "A coaching client books, and the workflow saves the booking to Airtable, creates the Google Calendar event and Meet link, confirms the record, emails the client with an invitation and notifies the coach in Slack.",
-    tools: "n8n · Airtable · Google Calendar · Google Meet · Gmail · Slack",
-    image: appointmentShot.url,
-    imageAlt:
-      "Appointment booking automation canvas: Airtable records, filter, Google Calendar event, Gmail confirmation and Slack notification",
-  },
-
-  {
     name: "AI-Powered Enquiry Management",
     result: "Every enquiry is tracked, scored and routed automatically",
     summary:
@@ -70,6 +59,17 @@ const projects: {
     image: enquiryShot.url,
     imageAlt:
       "n8n workflow canvas: enquiry received via webhook, saved to Google Sheets, added to Airtable, confirmation email sent, Gemini summarises and prioritises, and urgent enquiries trigger an alert",
+  },
+
+  {
+    name: "Appointment booking & client scheduling automation",
+    result: "One booking triggers every admin step that followed it",
+    summary:
+      "A coaching client books, and the workflow saves the booking to Airtable, creates the Google Calendar event and Meet link, confirms the record, emails the client with an invitation and notifies the coach in Slack.",
+    tools: "n8n · Airtable · Google Calendar · Google Meet · Gmail · Slack",
+    image: appointmentShot.url,
+    imageAlt:
+      "Appointment booking automation canvas: Airtable records, filter, Google Calendar event, Gmail confirmation and Slack notification",
   },
   {
     name: "Inbound lead routing",
