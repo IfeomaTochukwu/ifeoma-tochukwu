@@ -63,14 +63,14 @@ const projects: {
   },
 
   {
-    name: "AI-powered customer enquiry response",
-    result: "Replies to customers in minutes, even when unavailable",
+    name: "AI-Powered Enquiry Management",
+    result: "Every enquiry is tracked, scored and routed automatically",
     summary:
-      "Google Form submission triggers an n8n workflow: Gemini drafts a personalized reply, Airtable logs the enquiry and response, and Gmail sends it automatically — no manual delays.",
-    tools: "n8n · Google Gemini · Google Sheets · Airtable · Gmail",
-    image: workflowShot.url,
+      "When enquiries start coming in regularly, keeping up with every message, updating records, and identifying urgent requests can quickly become difficult to manage manually. This workflow automates that process from the moment an enquiry is submitted.",
+    tools: "n8n · Google Sheets · Airtable · Gmail · Google Gemini · JavaScript",
+    image: enquiryShot.url,
     imageAlt:
-      "n8n workflow canvas: Google Sheets trigger, Gemini AI reply, Airtable logging and Gmail send",
+      "n8n workflow canvas: enquiry received via webhook, saved to Google Sheets, added to Airtable, confirmation email sent, Gemini summarises and prioritises, and urgent enquiries trigger an alert",
   },
   {
     name: "Inbound lead routing",
