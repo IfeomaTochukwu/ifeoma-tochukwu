@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ClosingCTA, PageHero, Section, ImagePlaceholder } from "@/components/ui-bits";
+import { ClosingCTA, PageHero, Section } from "@/components/ui-bits";
+import portraitAsset from "@/assets/portrait-ifeoma.jpg.asset.json";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -82,7 +83,14 @@ function About() {
           </div>
 
           <div className="space-y-6">
-            <ImagePlaceholder label="Portrait or brand photo" className="aspect-[4/5]" />
+            <div className="overflow-hidden rounded-3xl border border-border bg-card aspect-[4/5]">
+              <img
+                src={portraitAsset.url}
+                alt="Ifeoma Ossai Tochukwu — AI Automation Specialist and Workflow Consultant"
+                loading="lazy"
+                className="h-full w-full object-cover"
+              />
+            </div>
             <div className="card-premium p-7">
               <p className="eyebrow">Currently</p>
               <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
