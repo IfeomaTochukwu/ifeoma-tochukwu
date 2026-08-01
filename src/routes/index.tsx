@@ -239,14 +239,14 @@ function Home() {
           <div className="mt-14 lg:mt-20">
             <div className="overflow-hidden rounded-3xl border border-border bg-card p-5 shadow-[var(--shadow-lift)] sm:p-7 lg:p-8">
               <WorkflowImage
-                src={workflowShot.url}
-                alt="Live n8n workflow: Google Sheets trigger starts the flow, Gemini AI drafts a reply, Airtable logs the record, and Gmail sends it automatically"
+                src={enquiryShot.url}
+                alt="Live n8n workflow: enquiry received via webhook, saved to Google Sheets, added to Airtable, confirmation and notification emails sent, Gemini summarises and prioritises, and urgent enquiries trigger an alert"
                 caption="The live workflow, as built"
               >
                 <div className="flex items-center justify-center overflow-hidden rounded-2xl bg-white p-2 sm:p-3">
                   <img
-                    src={workflowShot.url}
-                    alt="Live n8n workflow: Google Sheets trigger starts the flow, Gemini AI drafts a reply, Airtable logs the record, and Gmail sends it automatically"
+                    src={enquiryShot.url}
+                    alt="Live n8n workflow: enquiry received via webhook, saved to Google Sheets, added to Airtable, confirmation and notification emails sent, Gemini summarises and prioritises, and urgent enquiries trigger an alert"
                     width={1256}
                     height={291}
                     className="w-full rounded-xl object-contain"
@@ -256,15 +256,15 @@ function Home() {
               <div className="mt-5 flex flex-col justify-between gap-4 px-1 sm:mt-6 sm:flex-row sm:items-start">
                 <div>
                   <p className="text-sm font-medium text-foreground">
-                    AI-Powered Customer Enquiry Response System
+                    AI-Powered Enquiry Management
                   </p>
                   <p className="mt-1 text-xs text-muted-foreground">
-                    Google Sheets trigger → Gemini AI drafts a reply → Airtable logs it → Gmail sends it. Responds to enquiries in minutes, even when the owner is unavailable.
+                    Webhook → Google Sheets + Airtable → confirmation email → Gemini summarises and scores priority → urgent enquiries trigger an immediate alert.
                   </p>
                 </div>
                 <span className="inline-flex shrink-0 items-center gap-1.5 text-xs text-muted-foreground">
                   <Timer className="size-3.5 text-primary" />
-                  Customer enquiry automation
+                  Enquiry management automation
                 </span>
               </div>
             </div>
