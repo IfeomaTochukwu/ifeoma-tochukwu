@@ -292,14 +292,20 @@ function Home() {
           {projects.map((p) => (
             <article key={p.name} className="card-premium reveal flex flex-col p-7">
               {p.image ? (
-                <div className="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-2xl border border-border bg-white p-3">
-                  <img
-                    src={p.image}
-                    alt={p.imageAlt ?? p.name}
-                    loading="lazy"
-                    className="max-h-full w-full rounded-lg object-contain"
-                  />
-                </div>
+                <WorkflowImage
+                  src={p.image}
+                  alt={p.imageAlt ?? p.name}
+                  caption={p.name}
+                >
+                  <div className="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-2xl border border-border bg-white p-3">
+                    <img
+                      src={p.image}
+                      alt={p.imageAlt ?? p.name}
+                      loading="lazy"
+                      className="max-h-full w-full rounded-lg object-contain"
+                    />
+                  </div>
+                </WorkflowImage>
               ) : (
                 <div className="placeholder-frame aspect-[4/3]">
                   <span className="px-6">Project cover image</span>
