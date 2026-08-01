@@ -311,21 +311,17 @@ function Home() {
                 <span className="px-6">Project cover image</span>
               </div>
             )}
-            <div className="grid gap-8 p-7 sm:p-9 lg:grid-cols-[1.2fr_1fr] lg:p-10">
-              <div>
-                <p className="text-xs uppercase tracking-[0.14em] text-primary">
-                  {projects[0].result}
-                </p>
-                <h3 className="mt-3 text-2xl sm:text-3xl">{projects[0].name}</h3>
-                <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
-                  {projects[0].summary}
-                </p>
-              </div>
-              <div className="flex items-start lg:justify-end">
-                <p className="border-t border-border pt-5 text-xs text-muted-foreground sm:text-sm lg:border-t-0 lg:border-l lg:pl-6 lg:pt-0">
-                  {projects[0].tools}
-                </p>
-              </div>
+            <div className="p-7 sm:p-9 lg:p-10">
+              <p className="text-xs uppercase tracking-[0.14em] text-primary">
+                {projects[0].result}
+              </p>
+              <h3 className="mt-3 text-2xl sm:text-3xl">{projects[0].name}</h3>
+              <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+                {projects[0].summary}
+              </p>
+              <p className="mt-6 border-t border-border pt-5 text-xs text-muted-foreground sm:text-sm">
+                {projects[0].tools}
+              </p>
             </div>
           </article>
 
