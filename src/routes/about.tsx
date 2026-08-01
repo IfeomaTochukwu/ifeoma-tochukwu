@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ClosingCTA, PageHero, Section, ImagePlaceholder } from "@/components/ui-bits";
+import { ClosingCTA, PageHero, Section } from "@/components/ui-bits";
 import portraitAsset from "@/assets/portrait-ifeoma.jpg.asset.json";
 
 export const Route = createFileRoute("/about")({
