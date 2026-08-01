@@ -288,39 +288,74 @@ function Home() {
           </Link>
         </div>
 
-        <div className="mt-14 grid gap-6 md:grid-cols-3">
-          {projects.map((p) => (
-            <article key={p.name} className="card-premium reveal flex flex-col p-7">
-              {p.image ? (
-                <WorkflowImage
-                  src={p.image}
-                  alt={p.imageAlt ?? p.name}
-                  caption={p.name}
-                >
-                  <div className="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-2xl border border-border bg-white p-3">
-                    <img
-                      src={p.image}
-                      alt={p.imageAlt ?? p.name}
-                      loading="lazy"
-                      className="max-h-full w-full rounded-lg object-contain"
-                    />
-                  </div>
-                </WorkflowImage>
-              ) : (
-                <div className="placeholder-frame aspect-[4/3]">
-                  <span className="px-6">Project cover image</span>
+        <div className="mt-14 grid gap-6">
+          {/* Featured case study — full width for large workflow image */}
+          <article className="card-premium reveal overflow-hidden p-0">
+            <div className="grid lg:grid-cols-[1.5fr_1fr]">
+              <WorkflowImage
+                src={projects[0].image}
+                alt={projects[0].imageAlt ?? projects[0].name}
+                caption={projects[0].name}
+              >
+                <div className="flex h-full min-h-[240px] items-center justify-center overflow-hidden bg-white p-4 sm:min-h-[320px] sm:p-6 lg:min-h-[380px]">
+                  <img
+                    src={projects[0].image}
+                    alt={projects[0].imageAlt ?? projects[0].name}
+                    loading="lazy"
+                    className="max-h-full w-full rounded-lg object-contain"
+                  />
                 </div>
-              )}
-              <p className="mt-6 text-xs uppercase tracking-[0.14em] text-primary">{p.result}</p>
-              <h3 className="mt-3 text-xl">{p.name}</h3>
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
-                {p.summary}
-              </p>
-              <p className="mt-6 border-t border-border pt-4 text-xs text-muted-foreground">
-                {p.tools}
-              </p>
-            </article>
-          ))}
+              </WorkflowImage>
+              <div className="flex flex-col justify-center p-7 sm:p-9 lg:p-10">
+                <p className="text-xs uppercase tracking-[0.14em] text-primary">
+                  {projects[0].result}
+                </p>
+                <h3 className="mt-3 text-2xl sm:text-3xl">{projects[0].name}</h3>
+                <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                  {projects[0].summary}
+                </p>
+                <p className="mt-6 border-t border-border pt-5 text-xs text-muted-foreground sm:text-sm">
+                  {projects[0].tools}
+                </p>
+              </div>
+            </div>
+          </article>
+
+          {/* Remaining featured projects */}
+          <div className="grid gap-6 md:grid-cols-3">
+            {projects.slice(1).map((p) => (
+              <article key={p.name} className="card-premium reveal flex flex-col p-7">
+                {p.image ? (
+                  <WorkflowImage
+                    src={p.image}
+                    alt={p.imageAlt ?? p.name}
+                    caption={p.name}
+                  >
+                    <div className="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-2xl border border-border bg-white p-3">
+                      <img
+                        src={p.image}
+                        alt={p.imageAlt ?? p.name}
+                        loading="lazy"
+                        className="max-h-full w-full rounded-lg object-contain"
+                      />
+                    </div>
+                  </WorkflowImage>
+                ) : (
+                  <div className="placeholder-frame aspect-[4/3]">
+                    <span className="px-6">Project cover image</span>
+                  </div>
+                )}
+                <p className="mt-6 text-xs uppercase tracking-[0.14em] text-primary">{p.result}</p>
+                <h3 className="mt-3 text-xl">{p.name}</h3>
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
+                  {p.summary}
+                </p>
+                <p className="mt-6 border-t border-border pt-4 text-xs text-muted-foreground">
+                  {p.tools}
+                </p>
+              </article>
+            ))}
+          </div>
         </div>
       </Section>
 
