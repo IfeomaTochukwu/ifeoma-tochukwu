@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import appointmentShot from "@/assets/appointment-booking-workflow.jpg.asset.json";
+import enquiryShot from "@/assets/enquiry-management-workflow.jpg.asset.json";
 import resumeShot from "@/assets/resume-screening-workflow.jpg.asset.json";
 import {
   ClosingCTA,
