@@ -292,20 +292,26 @@ function Home() {
           {/* Featured case study — full width for large workflow image */}
           <article className="card-premium reveal overflow-hidden p-0">
             <div className="grid lg:grid-cols-[1.5fr_1fr]">
-              <WorkflowImage
-                src={projects[0].image}
-                alt={projects[0].imageAlt ?? projects[0].name}
-                caption={projects[0].name}
-              >
-                <div className="flex h-full min-h-[240px] items-center justify-center overflow-hidden bg-white p-4 sm:min-h-[320px] sm:p-6 lg:min-h-[380px]">
-                  <img
-                    src={projects[0].image}
-                    alt={projects[0].imageAlt ?? projects[0].name}
-                    loading="lazy"
-                    className="max-h-full w-full rounded-lg object-contain"
-                  />
+              {projects[0].image ? (
+                <WorkflowImage
+                  src={projects[0].image}
+                  alt={projects[0].imageAlt ?? projects[0].name}
+                  caption={projects[0].name}
+                >
+                  <div className="flex h-full min-h-[240px] items-center justify-center overflow-hidden bg-white p-4 sm:min-h-[320px] sm:p-6 lg:min-h-[380px]">
+                    <img
+                      src={projects[0].image}
+                      alt={projects[0].imageAlt ?? projects[0].name}
+                      loading="lazy"
+                      className="max-h-full w-full rounded-lg object-contain"
+                    />
+                  </div>
+                </WorkflowImage>
+              ) : (
+                <div className="placeholder-frame flex h-full min-h-[240px] items-center justify-center sm:min-h-[320px] lg:min-h-[380px]">
+                  <span className="px-6">Project cover image</span>
                 </div>
-              </WorkflowImage>
+              )}
               <div className="flex flex-col justify-center p-7 sm:p-9 lg:p-10">
                 <p className="text-xs uppercase tracking-[0.14em] text-primary">
                   {projects[0].result}
