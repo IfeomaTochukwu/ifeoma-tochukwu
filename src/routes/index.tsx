@@ -51,7 +51,7 @@ const projects: {
   imageAlt?: string;
 }[] = [
   {
-    name: "AI-Powered Enquiry Management",
+    name: "Lead Capture & Enquiry Management",
     result: "Every enquiry is tracked, scored and routed automatically",
     summary:
       "When enquiries start coming in regularly, keeping up with every message, updating records, and identifying urgent requests can quickly become difficult to manage manually. This workflow automates that process from the moment an enquiry is submitted.",
@@ -254,9 +254,9 @@ function Home() {
               </WorkflowImage>
               <div className="mt-5 flex flex-col justify-between gap-4 px-1 sm:mt-6 sm:flex-row sm:items-start">
                 <div>
-                  <p className="text-sm font-medium text-foreground">
-                    AI-Powered Enquiry Management
-                  </p>
+                <p className="text-sm font-medium text-foreground">
+                  Lead Capture & Enquiry Management
+                </p>
                   <p className="mt-1 text-xs text-muted-foreground">
                     Webhook → Google Sheets + Airtable → confirmation email → Gemini summarises and scores priority → urgent enquiries trigger an immediate alert.
                   </p>
