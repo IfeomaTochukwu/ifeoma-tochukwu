@@ -17,6 +17,7 @@ import workflowShot from "@/assets/customer-enquiry-workflow.jpg.asset.json";
 
 import dashboardArt from "@/assets/dashboard-abstract.jpg";
 import { CTAButton, ClosingCTA, Section, SectionHeading } from "@/components/ui-bits";
+import { WorkflowImage } from "@/components/workflow-lightbox";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -236,15 +237,21 @@ function Home() {
 
           <div className="mt-14 lg:mt-20">
             <div className="overflow-hidden rounded-3xl border border-border bg-card p-5 shadow-[var(--shadow-lift)] sm:p-7 lg:p-8">
-              <div className="flex items-center justify-center overflow-hidden rounded-2xl bg-white p-2 sm:p-3">
-                <img
-                  src={workflowShot.url}
-                  alt="Live n8n workflow: Google Sheets trigger starts the flow, Gemini AI drafts a reply, Airtable logs the record, and Gmail sends it automatically"
-                  width={1256}
-                  height={291}
-                  className="w-full rounded-xl object-contain"
-                />
-              </div>
+              <WorkflowImage
+                src={workflowShot.url}
+                alt="Live n8n workflow: Google Sheets trigger starts the flow, Gemini AI drafts a reply, Airtable logs the record, and Gmail sends it automatically"
+                caption="The live workflow, as built"
+              >
+                <div className="flex items-center justify-center overflow-hidden rounded-2xl bg-white p-2 sm:p-3">
+                  <img
+                    src={workflowShot.url}
+                    alt="Live n8n workflow: Google Sheets trigger starts the flow, Gemini AI drafts a reply, Airtable logs the record, and Gmail sends it automatically"
+                    width={1256}
+                    height={291}
+                    className="w-full rounded-xl object-contain"
+                  />
+                </div>
+              </WorkflowImage>
               <div className="mt-5 flex flex-col justify-between gap-4 px-1 sm:mt-6 sm:flex-row sm:items-start">
                 <div>
                   <p className="text-sm font-medium text-foreground">
@@ -285,14 +292,20 @@ function Home() {
           {projects.map((p) => (
             <article key={p.name} className="card-premium reveal flex flex-col p-7">
               {p.image ? (
-                <div className="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-2xl border border-border bg-white p-3">
-                  <img
-                    src={p.image}
-                    alt={p.imageAlt ?? p.name}
-                    loading="lazy"
-                    className="max-h-full w-full rounded-lg object-contain"
-                  />
-                </div>
+                <WorkflowImage
+                  src={p.image}
+                  alt={p.imageAlt ?? p.name}
+                  caption={p.name}
+                >
+                  <div className="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-2xl border border-border bg-white p-3">
+                    <img
+                      src={p.image}
+                      alt={p.imageAlt ?? p.name}
+                      loading="lazy"
+                      className="max-h-full w-full rounded-lg object-contain"
+                    />
+                  </div>
+                </WorkflowImage>
               ) : (
                 <div className="placeholder-frame aspect-[4/3]">
                   <span className="px-6">Project cover image</span>
