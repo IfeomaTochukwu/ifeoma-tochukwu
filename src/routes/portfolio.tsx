@@ -232,10 +232,25 @@ function Portfolio() {
                   ))}
                 </ol>
               </div>
-              <div className="space-y-6">
-                <ImagePlaceholder label="Workflow screenshot" className="aspect-[4/3]" />
-                <ImagePlaceholder label="Workflow diagram" className="aspect-[4/3]" />
-              </div>
+              {cs.image ? (
+                <figure className="overflow-hidden rounded-3xl border border-border bg-card p-4 shadow-[var(--shadow-soft)]">
+                  <img
+                    src={cs.image}
+                    alt={cs.imageAlt ?? `${cs.title} workflow`}
+                    loading="lazy"
+                    className="mx-auto w-full max-w-md rounded-2xl object-contain"
+                  />
+                  <figcaption className="mt-4 text-center text-xs uppercase tracking-[0.12em] text-muted-foreground">
+                    The live workflow, as built
+                  </figcaption>
+                </figure>
+              ) : (
+                <div className="space-y-6">
+                  <ImagePlaceholder label="Workflow screenshot" className="aspect-[4/3]" />
+                  <ImagePlaceholder label="Workflow diagram" className="aspect-[4/3]" />
+                </div>
+              )}
+
             </div>
 
             <div className="mt-6 grid gap-6 md:grid-cols-3">
