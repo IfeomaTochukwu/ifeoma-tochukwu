@@ -12,7 +12,6 @@ import {
   Timer,
   Workflow,
 } from "lucide-react";
-import appointmentShot from "@/assets/appointment-booking-workflow.jpg.asset.json";
 import enquiryShot from "@/assets/enquiry-management-workflow.jpg.asset.json";
 import resumeShot from "@/assets/resume-screening-workflow.jpg.asset.json";
 
@@ -52,16 +51,6 @@ const projects: {
   imageAlt?: string;
 }[] = [
   {
-    name: "Appointment booking & client scheduling automation",
-    result: "One booking triggers every admin step that followed it",
-    summary:
-      "A coaching client books, and the workflow saves the booking to Airtable, creates the Google Calendar event and Meet link, confirms the record, emails the client with an invitation and notifies the coach in Slack.",
-    tools: "n8n · Airtable · Google Calendar · Google Meet · Gmail · Slack",
-    image: appointmentShot.url,
-    imageAlt:
-      "Appointment booking automation canvas: Airtable records, filter, Google Calendar event, Gmail confirmation and Slack notification",
-  },
-  {
     name: "Lead Capture & Enquiry Management",
     result: "Every enquiry is captured, triaged and followed up automatically",
     summary:
@@ -72,7 +61,7 @@ const projects: {
       "n8n workflow canvas: enquiry received via webhook, saved to Google Sheets, added to Airtable, confirmation and notification emails sent, Gemini summarises and prioritises, and urgent enquiries trigger an alert email",
   },
   {
-    name: "AI resume screening & candidate evaluation",
+    name: "AI recruitment assistant",
     result: "Stage 1 screening runs before a recruiter opens the inbox",
     summary:
       "Candidate details are saved to Airtable, the resume is stored in Google Drive, Gemini scores the fit against the hiring criteria, and the candidate receives an automatic confirmation email.",
@@ -234,14 +223,14 @@ function Home() {
           <div className="mt-14 lg:mt-20">
             <div className="overflow-hidden rounded-3xl border border-border bg-card p-5 shadow-[var(--shadow-lift)] sm:p-7 lg:p-8">
               <WorkflowImage
-                src={appointmentShot.url}
-                alt="Live n8n workflow: a coaching client books a session, the booking is saved to Airtable, a Google Calendar event and Meet link are created, the client is confirmed by email and the coach is notified in Slack"
+                src={enquiryShot.url}
+                alt="Live n8n workflow: an enquiry is captured, saved to Google Sheets and Airtable, acknowledged by email, summarised by Gemini, and urgent requests trigger an instant alert"
                 caption="The live workflow, as built"
               >
                 <div className="flex items-center justify-center overflow-hidden rounded-2xl bg-white p-2 sm:p-3">
                   <img
-                    src={appointmentShot.url}
-                    alt="Live n8n workflow: a coaching client books a session, the booking is saved to Airtable, a Google Calendar event and Meet link are created, the client is confirmed by email and the coach is notified in Slack"
+                    src={enquiryShot.url}
+                    alt="Live n8n workflow: an enquiry is captured, saved to Google Sheets and Airtable, acknowledged by email, summarised by Gemini, and urgent requests trigger an instant alert"
                     width={1256}
                     height={291}
                     className="w-full rounded-xl object-contain"
@@ -251,15 +240,15 @@ function Home() {
               <div className="mt-5 flex flex-col justify-between gap-4 px-1 sm:mt-6 sm:flex-row sm:items-start">
                 <div>
                 <p className="text-sm font-medium text-foreground">
-                  Appointment booking & client scheduling automation
+                  Lead Capture & Enquiry Management
                 </p>
                   <p className="mt-1 text-xs text-muted-foreground">
-                    Booking form → Airtable → Google Calendar + Google Meet → client confirmation → Slack notification to coach.
+                    Webhook enquiry → Google Sheets + Airtable → Gemini scoring → alert emails.
                   </p>
                 </div>
                 <span className="inline-flex shrink-0 items-center gap-1.5 text-xs text-muted-foreground">
                   <Timer className="size-3.5 text-primary" />
-                  Scheduling automation
+                  Lead response automation
                 </span>
               </div>
             </div>
