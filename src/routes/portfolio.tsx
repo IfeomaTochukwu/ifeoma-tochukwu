@@ -1,10 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
+import appointmentShot from "@/assets/appointment-booking-workflow.jpg.asset.json";
 import {
   ClosingCTA,
   ImagePlaceholder,
   PageHero,
   Section,
 } from "@/components/ui-bits";
+
 
 export const Route = createFileRoute("/portfolio")({
   head: () => ({
