@@ -235,12 +235,18 @@ function Portfolio() {
               </div>
               {cs.image ? (
                 <figure className="overflow-hidden rounded-3xl border border-border bg-card p-4 shadow-[var(--shadow-soft)]">
-                  <img
+                  <WorkflowImage
                     src={cs.image}
                     alt={cs.imageAlt ?? `${cs.title} workflow`}
-                    loading="lazy"
-                    className="mx-auto w-full max-w-md rounded-2xl object-contain"
-                  />
+                    caption="The live workflow, as built"
+                  >
+                    <img
+                      src={cs.image}
+                      alt={cs.imageAlt ?? `${cs.title} workflow`}
+                      loading="lazy"
+                      className="w-full rounded-2xl object-contain"
+                    />
+                  </WorkflowImage>
                   <figcaption className="mt-4 text-center text-xs uppercase tracking-[0.12em] text-muted-foreground">
                     The live workflow, as built
                   </figcaption>
