@@ -1,7 +1,3 @@
-/**
- * EDIT ME — replace the placeholder values below with your real links.
- * Nothing else in the site hardcodes a URL.
- */
 export const contactChannels = [
   {
     label: "LinkedIn",

@@ -283,81 +283,6 @@ const caseStudies: CaseStudy[] = [
   },
 
 
-  {
-    id: "lead-routing",
-    client: "B2B services company",
-    title: "Inbound leads answered in minutes, not days",
-    summary:
-      "Enquiries landed in a shared inbox and waited. The workflow now reads, enriches, scores and routes each one.",
-    challenge:
-      "Leads arrived through three separate forms plus a general inbox. Nobody owned triage, so genuinely good enquiries sat overnight while low-fit ones consumed sales time. There was no reliable record of what had been answered.",
-    solution:
-      "An n8n workflow consolidates every inbound source into one pipeline. OpenAI summarises the enquiry and classifies intent and fit, the record is enriched and written to the CRM, and the lead is routed to the right owner in Slack with a suggested reply already drafted.",
-    overview: [
-      "All inbound sources normalised into a single payload",
-      "Enquiry summarised and classified for intent and fit",
-      "Company details enriched and deduplicated against the CRM",
-      "Owner assigned by territory and availability",
-      "Draft reply posted to Slack for one-click approval",
-      "Unanswered leads escalate automatically after two hours",
-    ],
-    tools: ["n8n", "OpenAI", "Slack", "CRM", "REST APIs", "JSON"],
-    impact: [
-      { value: "9 hrs → 4 min", label: "Median first response" },
-      { value: "100%", label: "Enquiries logged and owned" },
-      { value: "+31%", label: "Qualified conversations booked" },
-    ],
-    features: [
-      "Intent and fit scoring with transparent, editable rules",
-      "Deduplication against existing CRM records",
-      "Escalation timer for unanswered leads",
-      "Weekly summary of source quality",
-    ],
-    results: [
-      "Sales opens the day with a prioritised, contextual queue",
-      "No enquiry is lost between forms and inbox",
-      "Marketing can finally see which sources produce real conversations",
-    ],
-    lessons:
-      "Letting AI draft rather than send was the right call. Approval kept quality high while still removing almost all of the typing, and the team's confidence in the system grew quickly.",
-  },
-  {
-    id: "reporting",
-    client: "Operations team · e-commerce",
-    title: "One weekly report instead of five spreadsheets",
-    summary:
-      "Monday mornings were spent assembling numbers. Now the report arrives before anyone logs in.",
-    challenge:
-      "Performance data lived across four systems. Every Monday someone exported, pasted, reconciled and formatted it, which took most of a morning and still produced disagreements about which figure was correct.",
-    solution:
-      "A scheduled Zapier and Google Sheets pipeline pulls each source through its API, reconciles against agreed definitions, writes a versioned snapshot, and delivers a formatted summary with plain-language commentary on what changed.",
-    overview: [
-      "Scheduled pulls from four source systems via API",
-      "Validation against agreed metric definitions",
-      "Versioned snapshot written for auditability",
-      "Formatted report and narrative summary generated",
-      "Delivered to leadership every Monday at 7am",
-    ],
-    tools: ["Zapier", "Google Sheets", "REST APIs", "HTTP Requests", "OpenAI"],
-    impact: [
-      { value: "4 hrs", label: "Returned every week" },
-      { value: "1", label: "Agreed set of definitions" },
-      { value: "7:00am", label: "Report ready, unattended" },
-    ],
-    features: [
-      "Metric definitions documented alongside the data",
-      "Anomaly flags when a figure moves beyond expected range",
-      "Historical snapshots retained for comparison",
-      "Read-only distribution to prevent accidental edits",
-    ],
-    results: [
-      "Leadership meetings start with agreement instead of reconciliation",
-      "Data disputes essentially disappeared",
-      "The operations lead got their Monday morning back",
-    ],
-    lessons:
-      "Most of the value came from agreeing definitions before writing a single automation. The technical part took two days; the alignment took a week and was worth every hour.",
-  },
 ];
 
 function Portfolio() {
@@ -365,8 +290,8 @@ function Portfolio() {
     <>
       <PageHero
         eyebrow="Portfolio"
-        title="Case studies, not screenshots"
-        intro="Each project below walks through the situation before the build, the workflow that replaced it, and what changed afterwards. Image slots are left in place for the workflow captures and diagrams."
+        title="Automations that actually run"
+        intro="Every case study below is a live workflow built for a real business. I don't show mockups — I show the actual systems I designed, the tools I connected, and the outcomes they now produce."
       />
 
       {caseStudies.map((cs, i) => (
