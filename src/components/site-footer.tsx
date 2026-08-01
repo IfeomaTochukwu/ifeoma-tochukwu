@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { contactChannels } from "@/lib/site-config";
+import { openExternalLink } from "@/lib/external-links";
 
 export function SiteFooter() {
   return (
@@ -47,6 +48,7 @@ export function SiteFooter() {
                 href={c.href}
                 target={c.target}
                 rel="noopener noreferrer"
+                onClick={(e) => openExternalLink(e, c.href)}
                 className="w-fit text-secondary-foreground/75 transition-colors hover:text-primary"
               >
                 {c.label}
