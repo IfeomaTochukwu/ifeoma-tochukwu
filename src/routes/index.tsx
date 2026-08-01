@@ -12,6 +12,7 @@ import {
   Timer,
   Workflow,
 } from "lucide-react";
+import enquiryShot from "@/assets/enquiry-management-workflow.jpg.asset.json";
 import appointmentShot from "@/assets/appointment-booking-workflow.jpg.asset.json";
 import workflowShot from "@/assets/customer-enquiry-workflow.jpg.asset.json";
 
