@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import appointmentShot from "@/assets/appointment-booking-workflow.jpg.asset.json";
+import paymentShot from "@/assets/payment-followup-workflow.jpg.asset.json";
 import enquiryShot from "@/assets/enquiry-management-workflow.jpg.asset.json";
 import resumeShot from "@/assets/resume-screening-workflow.jpg.asset.json";
 import {
@@ -191,6 +192,47 @@ const caseStudies: CaseStudy[] = [
     image: appointmentShot.url,
     imageAlt:
       "Automation canvas for the coaching appointment booking workflow: Airtable new record, Airtable create and update record, filter, Google Calendar detailed event, Airtable update, text formatter, Gmail confirmation email and Slack channel notification",
+  },
+  {
+    id: "payment-follow-up",
+    client: "Service business",
+    title: "Automated Payment Follow-Up System",
+    summary:
+      "Unpaid invoices are checked every morning and reminded automatically, so nobody has to review payment records by hand.",
+    challenge:
+      "Following up on outstanding payments can become a repetitive task for businesses that manage multiple customers or clients. Someone has to remember to check the records and work out who still needs to be contacted.",
+    solution:
+      "I built a workflow that automates the follow-up process so unpaid payments don't have to be checked manually every day. Every morning at 8:00 AM it runs, checks Airtable for customers whose payment status is marked as \u201cUnpaid\u201d, and sends a friendly payment reminder email where one is needed.",
+    overview: [
+      "A schedule trigger runs the workflow every morning at 8:00 AM",
+      "Airtable records are searched for customer payment statuses",
+      "A filter keeps only the customers marked as \u201cUnpaid\u201d",
+      "A friendly payment reminder email is sent automatically via Gmail",
+      "No one has to check payment records or remember who to contact",
+    ],
+    tools: ["n8n", "Airtable", "Gmail"],
+    impact: [
+      { value: "8:00 AM", label: "Runs automatically every morning" },
+      { value: "0", label: "Payment records checked by hand" },
+      { value: "Every unpaid", label: "Customer receives a reminder" },
+    ],
+    features: [
+      "Daily scheduled trigger at 8:00 AM",
+      "Airtable search across customer payment records",
+      "Filter for records marked \u201cUnpaid\u201d",
+      "Automated friendly reminder email via Gmail",
+      "Runs without manual intervention",
+    ],
+    results: [
+      "Automated payment follow-ups with less repetitive administrative work",
+      "Consistent customer communication on outstanding payments",
+      "Reduced chance of a payment reminder being missed",
+    ],
+    lessons:
+      "A small, focused workflow can remove a daily administrative habit entirely. The value here is consistency: the reminder goes out whether or not anyone remembers to look.",
+    image: paymentShot.url,
+    imageAlt:
+      "n8n workflow for automated payment follow-up: schedule trigger, Airtable search records, filter for unpaid customers, and Gmail send a message",
   },
 
 
