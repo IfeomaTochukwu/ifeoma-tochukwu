@@ -291,28 +291,28 @@ function Home() {
         <div className="mt-14 grid gap-6">
           {/* Featured case study — full width for large workflow image */}
           <article className="card-premium reveal overflow-hidden p-0">
-            <div className="grid lg:grid-cols-[1.5fr_1fr]">
-              {projects[0].image ? (
-                <WorkflowImage
-                  src={projects[0].image}
-                  alt={projects[0].imageAlt ?? projects[0].name}
-                  caption={projects[0].name}
-                >
-                  <div className="flex h-full min-h-[240px] items-center justify-center overflow-hidden bg-white p-4 sm:min-h-[320px] sm:p-6 lg:min-h-[380px]">
-                    <img
-                      src={projects[0].image}
-                      alt={projects[0].imageAlt ?? projects[0].name}
-                      loading="lazy"
-                      className="max-h-full w-full rounded-lg object-contain"
-                    />
-                  </div>
-                </WorkflowImage>
-              ) : (
-                <div className="placeholder-frame flex h-full min-h-[240px] items-center justify-center sm:min-h-[320px] lg:min-h-[380px]">
-                  <span className="px-6">Project cover image</span>
+            {projects[0].image ? (
+              <WorkflowImage
+                src={projects[0].image}
+                alt={projects[0].imageAlt ?? projects[0].name}
+                caption={projects[0].name}
+              >
+                <div className="flex items-center justify-center overflow-hidden border-b border-border bg-white p-4 sm:p-6 lg:p-8">
+                  <img
+                    src={projects[0].image}
+                    alt={projects[0].imageAlt ?? projects[0].name}
+                    loading="lazy"
+                    className="w-full rounded-lg object-contain"
+                  />
                 </div>
-              )}
-              <div className="flex flex-col justify-center p-7 sm:p-9 lg:p-10">
+              </WorkflowImage>
+            ) : (
+              <div className="placeholder-frame flex items-center justify-center border-b border-border p-8">
+                <span className="px-6">Project cover image</span>
+              </div>
+            )}
+            <div className="grid gap-8 p-7 sm:p-9 lg:grid-cols-[1.2fr_1fr] lg:p-10">
+              <div>
                 <p className="text-xs uppercase tracking-[0.14em] text-primary">
                   {projects[0].result}
                 </p>
@@ -320,7 +320,9 @@ function Home() {
                 <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
                   {projects[0].summary}
                 </p>
-                <p className="mt-6 border-t border-border pt-5 text-xs text-muted-foreground sm:text-sm">
+              </div>
+              <div className="flex items-start lg:justify-end">
+                <p className="border-t border-border pt-5 text-xs text-muted-foreground sm:text-sm lg:border-t-0 lg:border-l lg:pl-6 lg:pt-0">
                   {projects[0].tools}
                 </p>
               </div>
