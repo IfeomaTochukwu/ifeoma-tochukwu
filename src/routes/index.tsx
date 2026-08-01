@@ -12,8 +12,8 @@ import {
   Timer,
   Workflow,
 } from "lucide-react";
+import enquiryShot from "@/assets/enquiry-management-workflow.jpg.asset.json";
 import appointmentShot from "@/assets/appointment-booking-workflow.jpg.asset.json";
-import workflowShot from "@/assets/customer-enquiry-workflow.jpg.asset.json";
 
 import dashboardArt from "@/assets/dashboard-abstract.jpg";
 import { CTAButton, ClosingCTA, Section, SectionHeading } from "@/components/ui-bits";
@@ -51,6 +51,17 @@ const projects: {
   imageAlt?: string;
 }[] = [
   {
+    name: "AI-Powered Enquiry Management",
+    result: "Every enquiry is tracked, scored and routed automatically",
+    summary:
+      "When enquiries start coming in regularly, keeping up with every message, updating records, and identifying urgent requests can quickly become difficult to manage manually. This workflow automates that process from the moment an enquiry is submitted.",
+    tools: "n8n · Google Sheets · Airtable · Gmail · Google Gemini · JavaScript",
+    image: enquiryShot.url,
+    imageAlt:
+      "n8n workflow canvas: enquiry received via webhook, saved to Google Sheets, added to Airtable, confirmation email sent, Gemini summarises and prioritises, and urgent enquiries trigger an alert",
+  },
+
+  {
     name: "Appointment booking & client scheduling automation",
     result: "One booking triggers every admin step that followed it",
     summary:
@@ -59,17 +70,6 @@ const projects: {
     image: appointmentShot.url,
     imageAlt:
       "Appointment booking automation canvas: Airtable records, filter, Google Calendar event, Gmail confirmation and Slack notification",
-  },
-
-  {
-    name: "AI-powered customer enquiry response",
-    result: "Replies to customers in minutes, even when unavailable",
-    summary:
-      "Google Form submission triggers an n8n workflow: Gemini drafts a personalized reply, Airtable logs the enquiry and response, and Gmail sends it automatically — no manual delays.",
-    tools: "n8n · Google Gemini · Google Sheets · Airtable · Gmail",
-    image: workflowShot.url,
-    imageAlt:
-      "n8n workflow canvas: Google Sheets trigger, Gemini AI reply, Airtable logging and Gmail send",
   },
   {
     name: "Inbound lead routing",
@@ -238,14 +238,14 @@ function Home() {
           <div className="mt-14 lg:mt-20">
             <div className="overflow-hidden rounded-3xl border border-border bg-card p-5 shadow-[var(--shadow-lift)] sm:p-7 lg:p-8">
               <WorkflowImage
-                src={workflowShot.url}
-                alt="Live n8n workflow: Google Sheets trigger starts the flow, Gemini AI drafts a reply, Airtable logs the record, and Gmail sends it automatically"
+                src={enquiryShot.url}
+                alt="Live n8n workflow: enquiry received via webhook, saved to Google Sheets, added to Airtable, confirmation and notification emails sent, Gemini summarises and prioritises, and urgent enquiries trigger an alert"
                 caption="The live workflow, as built"
               >
                 <div className="flex items-center justify-center overflow-hidden rounded-2xl bg-white p-2 sm:p-3">
                   <img
-                    src={workflowShot.url}
-                    alt="Live n8n workflow: Google Sheets trigger starts the flow, Gemini AI drafts a reply, Airtable logs the record, and Gmail sends it automatically"
+                    src={enquiryShot.url}
+                    alt="Live n8n workflow: enquiry received via webhook, saved to Google Sheets, added to Airtable, confirmation and notification emails sent, Gemini summarises and prioritises, and urgent enquiries trigger an alert"
                     width={1256}
                     height={291}
                     className="w-full rounded-xl object-contain"
@@ -255,15 +255,15 @@ function Home() {
               <div className="mt-5 flex flex-col justify-between gap-4 px-1 sm:mt-6 sm:flex-row sm:items-start">
                 <div>
                   <p className="text-sm font-medium text-foreground">
-                    AI-Powered Customer Enquiry Response System
+                    AI-Powered Enquiry Management
                   </p>
                   <p className="mt-1 text-xs text-muted-foreground">
-                    Google Sheets trigger → Gemini AI drafts a reply → Airtable logs it → Gmail sends it. Responds to enquiries in minutes, even when the owner is unavailable.
+                    Webhook → Google Sheets + Airtable → confirmation email → Gemini summarises and scores priority → urgent enquiries trigger an immediate alert.
                   </p>
                 </div>
                 <span className="inline-flex shrink-0 items-center gap-1.5 text-xs text-muted-foreground">
                   <Timer className="size-3.5 text-primary" />
-                  Customer enquiry automation
+                  Enquiry management automation
                 </span>
               </div>
             </div>
@@ -288,39 +288,78 @@ function Home() {
           </Link>
         </div>
 
-        <div className="mt-14 grid gap-6 md:grid-cols-3">
-          {projects.map((p) => (
-            <article key={p.name} className="card-premium reveal flex flex-col p-7">
-              {p.image ? (
-                <WorkflowImage
-                  src={p.image}
-                  alt={p.imageAlt ?? p.name}
-                  caption={p.name}
-                >
-                  <div className="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-2xl border border-border bg-white p-3">
-                    <img
-                      src={p.image}
-                      alt={p.imageAlt ?? p.name}
-                      loading="lazy"
-                      className="max-h-full w-full rounded-lg object-contain"
-                    />
-                  </div>
-                </WorkflowImage>
-              ) : (
-                <div className="placeholder-frame aspect-[4/3]">
-                  <span className="px-6">Project cover image</span>
+        <div className="mt-14 grid gap-6">
+          {/* Featured case study — full width for large workflow image */}
+          <article className="card-premium reveal overflow-hidden p-0">
+            {projects[0].image ? (
+              <WorkflowImage
+                src={projects[0].image}
+                alt={projects[0].imageAlt ?? projects[0].name}
+                caption={projects[0].name}
+              >
+                <div className="flex items-center justify-center overflow-hidden border-b border-border bg-white p-4 sm:p-6 lg:p-8">
+                  <img
+                    src={projects[0].image}
+                    alt={projects[0].imageAlt ?? projects[0].name}
+                    loading="lazy"
+                    className="w-full rounded-lg object-contain"
+                  />
                 </div>
-              )}
-              <p className="mt-6 text-xs uppercase tracking-[0.14em] text-primary">{p.result}</p>
-              <h3 className="mt-3 text-xl">{p.name}</h3>
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
-                {p.summary}
+              </WorkflowImage>
+            ) : (
+              <div className="placeholder-frame flex items-center justify-center border-b border-border p-8">
+                <span className="px-6">Project cover image</span>
+              </div>
+            )}
+            <div className="p-7 sm:p-9 lg:p-10">
+              <p className="text-xs uppercase tracking-[0.14em] text-primary">
+                {projects[0].result}
               </p>
-              <p className="mt-6 border-t border-border pt-4 text-xs text-muted-foreground">
-                {p.tools}
+              <h3 className="mt-3 text-2xl sm:text-3xl">{projects[0].name}</h3>
+              <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+                {projects[0].summary}
               </p>
-            </article>
-          ))}
+              <p className="mt-6 border-t border-border pt-5 text-xs text-muted-foreground sm:text-sm">
+                {projects[0].tools}
+              </p>
+            </div>
+          </article>
+
+          {/* Remaining featured projects */}
+          <div className="grid gap-6 md:grid-cols-3">
+            {projects.slice(1).map((p) => (
+              <article key={p.name} className="card-premium reveal flex flex-col p-7">
+                {p.image ? (
+                  <WorkflowImage
+                    src={p.image}
+                    alt={p.imageAlt ?? p.name}
+                    caption={p.name}
+                  >
+                    <div className="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-2xl border border-border bg-white p-3">
+                      <img
+                        src={p.image}
+                        alt={p.imageAlt ?? p.name}
+                        loading="lazy"
+                        className="max-h-full w-full rounded-lg object-contain"
+                      />
+                    </div>
+                  </WorkflowImage>
+                ) : (
+                  <div className="placeholder-frame aspect-[4/3]">
+                    <span className="px-6">Project cover image</span>
+                  </div>
+                )}
+                <p className="mt-6 text-xs uppercase tracking-[0.14em] text-primary">{p.result}</p>
+                <h3 className="mt-3 text-xl">{p.name}</h3>
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
+                  {p.summary}
+                </p>
+                <p className="mt-6 border-t border-border pt-4 text-xs text-muted-foreground">
+                  {p.tools}
+                </p>
+              </article>
+            ))}
+          </div>
         </div>
       </Section>
 
