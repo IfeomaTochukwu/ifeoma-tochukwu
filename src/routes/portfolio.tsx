@@ -198,9 +198,12 @@ function Portfolio() {
               {cs.summary}
             </p>
 
-            <div className="mt-12 overflow-hidden rounded-3xl border border-border bg-card p-3 shadow-[var(--shadow-soft)]">
-              <ImagePlaceholder label="Project cover image" className="aspect-[21/9]" />
-            </div>
+            {!cs.image && (
+              <div className="mt-12 overflow-hidden rounded-3xl border border-border bg-card p-3 shadow-[var(--shadow-soft)]">
+                <ImagePlaceholder label="Project cover image" className="aspect-[21/9]" />
+              </div>
+            )}
+
 
             <div className="mt-12 grid gap-6 md:grid-cols-2">
               <div className="card-premium p-8">
