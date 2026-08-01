@@ -12,7 +12,6 @@ import {
   Timer,
   Workflow,
 } from "lucide-react";
-import enquiryShot from "@/assets/enquiry-management-workflow.jpg.asset.json";
 import appointmentShot from "@/assets/appointment-booking-workflow.jpg.asset.json";
 
 import dashboardArt from "@/assets/dashboard-abstract.jpg";
@@ -50,17 +49,6 @@ const projects: {
   image?: string;
   imageAlt?: string;
 }[] = [
-  {
-    name: "Lead Capture & Enquiry Management",
-    result: "Every enquiry is tracked, scored and routed automatically",
-    summary:
-      "When enquiries start coming in regularly, keeping up with every message, updating records, and identifying urgent requests can quickly become difficult to manage manually. This workflow automates that process from the moment an enquiry is submitted.",
-    tools: "n8n · Google Sheets · Airtable · Gmail · Google Gemini · JavaScript",
-    image: enquiryShot.url,
-    imageAlt:
-      "n8n workflow canvas: enquiry received via webhook, saved to Google Sheets, added to Airtable, confirmation email sent, Gemini summarises and prioritises, and urgent enquiries trigger an alert",
-  },
-
   {
     name: "Appointment booking & client scheduling automation",
     result: "One booking triggers every admin step that followed it",
@@ -238,14 +226,14 @@ function Home() {
           <div className="mt-14 lg:mt-20">
             <div className="overflow-hidden rounded-3xl border border-border bg-card p-5 shadow-[var(--shadow-lift)] sm:p-7 lg:p-8">
               <WorkflowImage
-                src={enquiryShot.url}
-                alt="Live n8n workflow: enquiry received via webhook, saved to Google Sheets, added to Airtable, confirmation and notification emails sent, Gemini summarises and prioritises, and urgent enquiries trigger an alert"
+                src={appointmentShot.url}
+                alt="Live n8n workflow: a coaching client books a session, the booking is saved to Airtable, a Google Calendar event and Meet link are created, the client is confirmed by email and the coach is notified in Slack"
                 caption="The live workflow, as built"
               >
                 <div className="flex items-center justify-center overflow-hidden rounded-2xl bg-white p-2 sm:p-3">
                   <img
-                    src={enquiryShot.url}
-                    alt="Live n8n workflow: enquiry received via webhook, saved to Google Sheets, added to Airtable, confirmation and notification emails sent, Gemini summarises and prioritises, and urgent enquiries trigger an alert"
+                    src={appointmentShot.url}
+                    alt="Live n8n workflow: a coaching client books a session, the booking is saved to Airtable, a Google Calendar event and Meet link are created, the client is confirmed by email and the coach is notified in Slack"
                     width={1256}
                     height={291}
                     className="w-full rounded-xl object-contain"
@@ -255,15 +243,15 @@ function Home() {
               <div className="mt-5 flex flex-col justify-between gap-4 px-1 sm:mt-6 sm:flex-row sm:items-start">
                 <div>
                 <p className="text-sm font-medium text-foreground">
-                  Lead Capture & Enquiry Management
+                  Appointment booking & client scheduling automation
                 </p>
                   <p className="mt-1 text-xs text-muted-foreground">
-                    Webhook → Google Sheets + Airtable → confirmation email → Gemini summarises and scores priority → urgent enquiries trigger an immediate alert.
+                    Booking form → Airtable → Google Calendar + Google Meet → client confirmation → Slack notification to coach.
                   </p>
                 </div>
                 <span className="inline-flex shrink-0 items-center gap-1.5 text-xs text-muted-foreground">
                   <Timer className="size-3.5 text-primary" />
-                  Enquiry management automation
+                  Scheduling automation
                 </span>
               </div>
             </div>
