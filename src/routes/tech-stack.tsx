@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Braces, Globe, Hash, MessageSquare, Sparkles, Webhook } from "lucide-react";
 import { ClosingCTA, PageHero, Section, SectionHeading } from "@/components/ui-bits";
 
 export const Route = createFileRoute("/tech-stack")({
