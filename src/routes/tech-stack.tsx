@@ -22,37 +22,59 @@ export const Route = createFileRoute("/tech-stack")({
   component: TechStack,
 });
 
-const groups = [
+type Tool = {
+  name: string;
+  note: string;
+  slug?: string;
+  icon?: typeof Webhook;
+};
+
+const groups: { label: string; items: Tool[] }[] = [
   {
     label: "Automation platforms",
     items: [
-      { name: "Make.com", note: "Complex, multi-branch scenarios with visible logic" },
-      { name: "n8n", note: "Custom logic and self-hosted control over data" },
-      { name: "Zapier", note: "Fast, reliable connections between everyday tools" },
+      { name: "Make.com", note: "Complex, multi-branch scenarios with visible logic", slug: "make" },
+      { name: "n8n", note: "Custom logic and self-hosted control over data", slug: "n8n" },
+      { name: "Zapier", note: "Fast, reliable connections between everyday tools", slug: "zapier" },
     ],
   },
   {
     label: "Data & workspace",
     items: [
-      { name: "Airtable", note: "Structured operational data teams enjoy using" },
-      { name: "Google Workspace", note: "Documents, calendars and identity, connected" },
-      { name: "Google Sheets", note: "Reporting, reconciliation and lightweight databases" },
-      { name: "Google Drive", note: "Automated folder structures and file handling" },
-      { name: "Gmail", note: "Triggered sending, parsing and inbox triage" },
-      { name: "Slack", note: "Alerts, approvals and workflow notifications" },
+      { name: "Airtable", note: "Structured operational data teams enjoy using", slug: "airtable" },
+      { name: "Google Workspace", note: "Documents, calendars and identity, connected", slug: "google" },
+      { name: "Google Sheets", note: "Reporting, reconciliation and lightweight databases", slug: "googlesheets" },
+      { name: "Google Drive", note: "Automated folder structures and file handling", slug: "googledrive" },
+      { name: "Gmail", note: "Triggered sending, parsing and inbox triage", slug: "gmail" },
+      { name: "Slack", note: "Alerts, approvals and workflow notifications", icon: MessageSquare },
     ],
   },
   {
     label: "Intelligence & interfaces",
     items: [
-      { name: "OpenAI", note: "Summarising, classifying and drafting inside workflows" },
-      { name: "Webhooks", note: "Real-time triggers between systems" },
-      { name: "REST APIs", note: "Custom connections where no integration exists" },
-      { name: "JSON", note: "Clean, predictable data shapes across every step" },
-      { name: "HTTP Requests", note: "Direct calls for anything off the beaten path" },
+      { name: "OpenAI", note: "Summarising, classifying and drafting inside workflows", icon: Sparkles },
+      { name: "Webhooks", note: "Real-time triggers between systems", icon: Webhook },
+      { name: "REST APIs", note: "Custom connections where no integration exists", icon: Globe },
+      { name: "JSON", note: "Clean, predictable data shapes across every step", icon: Braces },
+      { name: "HTTP Requests", note: "Direct calls for anything off the beaten path", icon: Hash },
     ],
   },
 ];
+
+function ToolMark({ tool }: { tool: Tool }) {
+  if (tool.slug) {
+    return (
+      <img
+        src={`https://cdn.simpleicons.org/${tool.slug}`}
+        alt={`${tool.name} logo`}
+        loading="lazy"
+        className="size-8 object-contain"
+      />
+    );
+  }
+  const Icon = tool.icon ?? Globe;
+  return <Icon className="size-7 text-primary" aria-hidden="true" />;
+}
 
 function TechStack() {
   return (
@@ -69,8 +91,8 @@ function TechStack() {
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {g.items.map((t) => (
               <div key={t.name} className="card-premium reveal flex items-start gap-5 p-7">
-                <div className="placeholder-frame size-14 shrink-0 rounded-xl text-[0.55rem]">
-                  <span>Logo</span>
+                <div className="flex size-14 shrink-0 items-center justify-center rounded-xl border border-border bg-background">
+                  <ToolMark tool={t} />
                 </div>
                 <div>
                   <h3 className="text-xl">{t.name}</h3>
@@ -81,6 +103,7 @@ function TechStack() {
           </div>
         </Section>
       ))}
+
 
       <ClosingCTA
         title="Already using some of these?"
