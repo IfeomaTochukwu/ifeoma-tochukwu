@@ -62,18 +62,24 @@ const projects: {
       "Appointment booking automation canvas: Airtable records, filter, Google Calendar event, Gmail confirmation and Slack notification",
   },
   {
-    name: "Inbound lead routing",
-    result: "Response time down from 9 hours to 4 minutes",
+    name: "Lead Capture & Enquiry Management",
+    result: "Every enquiry is captured, triaged and followed up automatically",
     summary:
-      "Every enquiry is enriched, scored and routed to the right person with context attached, so nothing waits in a shared inbox overnight.",
-    tools: "n8n · OpenAI · Slack · CRM",
+      "An enquiry submitted via webhook is saved to Google Sheets, added to Airtable, acknowledged by email, summarised and scored by Gemini, and urgent requests trigger an instant alert.",
+    tools: "n8n · Google Sheets · Airtable · Gmail · Google Gemini · JavaScript",
+    image: enquiryShot.url,
+    imageAlt:
+      "n8n workflow canvas: enquiry received via webhook, saved to Google Sheets, added to Airtable, confirmation and notification emails sent, Gemini summarises and prioritises, and urgent enquiries trigger an alert email",
   },
   {
-    name: "Operations reporting",
-    result: "One weekly report instead of five spreadsheets",
+    name: "AI resume screening & candidate evaluation",
+    result: "Stage 1 screening runs before a recruiter opens the inbox",
     summary:
-      "Data pulled from four systems, reconciled, summarised in plain language and delivered every Monday morning without anyone touching it.",
-    tools: "Zapier · Google Sheets · REST APIs",
+      "Candidate details are saved to Airtable, the resume is stored in Google Drive, Gemini scores the fit against the hiring criteria, and the candidate receives an automatic confirmation email.",
+    tools: "n8n · Airtable · Google Drive · Google Gemini · Gmail",
+    image: resumeShot.url,
+    imageAlt:
+      "n8n workflow for AI resume screening: form submission, upload resume to Google Drive, share resume link, create an Airtable record, Google Gemini message a model, code in JavaScript, update record and send a Gmail message",
   },
 ];
 
