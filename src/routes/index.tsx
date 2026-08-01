@@ -48,12 +48,16 @@ const projects: {
   imageAlt?: string;
 }[] = [
   {
-    name: "Agency client onboarding",
-    result: "6 hours of admin removed per new client",
+    name: "Appointment booking & client scheduling automation",
+    result: "One booking triggers every admin step that followed it",
     summary:
-      "Signed proposal triggers folder creation, CRM records, welcome sequence and a fully populated kickoff brief — before anyone opens a laptop.",
-    tools: "Make.com · Airtable · Google Workspace",
+      "A coaching client books, and the workflow saves the booking to Airtable, creates the Google Calendar event and Meet link, confirms the record, emails the client with an invitation and notifies the coach in Slack.",
+    tools: "n8n · Airtable · Google Calendar · Google Meet · Gmail · Slack",
+    image: appointmentShot.url,
+    imageAlt:
+      "Appointment booking automation canvas: Airtable records, filter, Google Calendar event, Gmail confirmation and Slack notification",
   },
+
   {
     name: "AI-powered customer enquiry response",
     result: "Replies to customers in minutes, even when unavailable",
