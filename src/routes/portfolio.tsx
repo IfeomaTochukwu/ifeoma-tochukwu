@@ -302,14 +302,17 @@ function Portfolio() {
               </div>
             </div>
 
-            <div className="mt-6">
-              <p className="eyebrow">Gallery</p>
-              <div className="mt-5 grid gap-4 sm:grid-cols-3">
-                <ImagePlaceholder label="Gallery image 1" className="aspect-[4/3]" />
-                <ImagePlaceholder label="Gallery image 2" className="aspect-[4/3]" />
-                <ImagePlaceholder label="Gallery image 3" className="aspect-[4/3]" />
+            {!cs.image && (
+              <div className="mt-6">
+                <p className="eyebrow">Gallery</p>
+                <div className="mt-5 grid gap-4 sm:grid-cols-3">
+                  <ImagePlaceholder label="Gallery image 1" className="aspect-[4/3]" />
+                  <ImagePlaceholder label="Gallery image 2" className="aspect-[4/3]" />
+                  <ImagePlaceholder label="Gallery image 3" className="aspect-[4/3]" />
+                </div>
               </div>
-            </div>
+            )}
+
           </div>
         </Section>
       ))}
