@@ -6,6 +6,7 @@ import {
   PageHero,
   Section,
 } from "@/components/ui-bits";
+import { WorkflowImage } from "@/components/workflow-lightbox";
 
 
 export const Route = createFileRoute("/portfolio")({
