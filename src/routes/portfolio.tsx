@@ -39,47 +39,61 @@ type CaseStudy = {
   features: string[];
   results: string[];
   lessons: string;
+  image?: string;
+  imageAlt?: string;
 };
 
 const caseStudies: CaseStudy[] = [
   {
-    id: "onboarding",
-    client: "Creative agency · 18 people",
-    title: "Client onboarding that completes itself",
+    id: "appointment-booking",
+    client: "Coaching business",
+    title: "Appointment booking & client scheduling automation",
     summary:
-      "A signed proposal used to trigger two days of coordination across four people. Now it triggers a workflow.",
+      "One client action — submitting a booking — now triggers every administrative step that used to be handled by hand.",
     challenge:
-      "Every new client meant the same sequence of manual steps: create the drive folder, copy the template docs, add the record to the CRM, send the welcome email, schedule kickoff, brief the delivery team. Steps were skipped under pressure, and the account manager became the bottleneck for anything that moved.",
+      "Coaches can spend a surprising amount of time on the small administrative tasks that follow a booking. Confirming the appointment, creating a meeting link, sending emails, updating records, sending the calendar invitation and remembering reminders each look minor on their own, but together they take up real hours. The goal was a system that handles those steps automatically once a client books a coaching session.",
     solution:
-      "I mapped the full onboarding path with the team, agreed a single source of truth in Airtable, and built a Make.com scenario that fires the moment a proposal is marked signed. Documents, records, emails and internal briefs are generated from one client record, so nothing is retyped and nothing is guessed.",
+      "I built an automated booking workflow that connects the booking form with Airtable, Google Calendar, Google Meet, Gmail and Slack. Once a client submits the form, the workflow takes care of the administrative steps while keeping both the client and the coach informed.",
     overview: [
-      "Proposal marked signed in the CRM emits a webhook",
-      "Client record created and validated in Airtable",
-      "Drive folder structure and templated documents generated",
-      "Welcome email and kickoff scheduling link sent automatically",
-      "Internal brief posted to the delivery channel with the account context",
-      "Failures alert the operations lead with the exact failing step",
+      "A client submits the booking form",
+      "Booking details are saved in Airtable so appointments live in one place",
+      "A Google Calendar event is created for the appointment",
+      "A Google Meet link is generated automatically for the session",
+      "The booking status is updated to \u201cConfirmed\u201d in Airtable",
+      "The client receives a confirmation email with their details and meeting link",
+      "A calendar invitation is sent so the appointment lands in the client's calendar",
+      "The client gets the normal calendar reminder before the session",
+      "The coach receives a Slack notification with client details, time and meeting link",
+      "The coach has everything they need without coordinating any step manually",
     ],
-    tools: ["Make.com", "Airtable", "Google Drive", "Gmail", "Slack", "Webhooks"],
+    tools: ["n8n", "Airtable", "Google Calendar", "Google Meet", "Gmail", "Slack"],
     impact: [
-      { value: "6 hrs", label: "Admin removed per client" },
-      { value: "0", label: "Missed onboarding steps since launch" },
-      { value: "2 days → 20 min", label: "Time to kickoff-ready" },
+      { value: "9 steps", label: "Handled automatically per booking" },
+      { value: "1 action", label: "Client submits the form, the rest follows" },
+      { value: "0", label: "Meeting links created by hand" },
     ],
     features: [
-      "Single client record drives every downstream document",
-      "Templated docs with merged client details",
-      "Conditional branches for retainer vs project clients",
-      "Retry logic and human alerts on any failed step",
+      "Automated booking capture",
+      "Airtable record creation",
+      "Google Calendar event creation",
+      "Automatic Google Meet link generation",
+      "Booking status updates",
+      "Client confirmation emails",
+      "Calendar invitations and appointment reminders",
+      "Slack notifications to the coach",
     ],
     results: [
-      "Account managers stopped being the coordination bottleneck",
-      "New clients receive materials the same day they sign",
-      "Delivery teams start with a complete brief instead of a Slack thread",
+      "Repetitive administrative work after each booking is removed",
+      "Appointment records stay organised and confirmations go out faster",
+      "Clients stay informed and coaches arrive prepared for every session",
     ],
     lessons:
-      "The first version tried to automate exceptions too. It was fragile. Handling the standard path perfectly and routing exceptions to a person turned out to be far more reliable — and the team trusted it immediately.",
+      "This project showed how much value comes from connecting several small administrative tasks into one workflow. Each task is simple on its own, but together they create a much smoother experience for both the business owner and the client.",
+    image: appointmentShot.url,
+    imageAlt:
+      "Automation canvas for the coaching appointment booking workflow: Airtable new record, Airtable create and update record, filter, Google Calendar detailed event, Airtable update, text formatter, Gmail confirmation email and Slack channel notification",
   },
+
   {
     id: "lead-routing",
     client: "B2B services company",
