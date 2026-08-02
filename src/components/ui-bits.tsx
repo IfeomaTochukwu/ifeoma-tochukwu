@@ -99,7 +99,7 @@ export function PageHero({
 
 export function ClosingCTA({
   title = "Let's look at what your business is doing manually.",
-  body = "Send over a short description of the process that keeps eating your team's hours. I'll tell you honestly whether automation is the right answer — and what it would take.",
+  body = "Send over a short description of the process that keeps eating your team's hours. I'll tell you honestly whether automation is the right answer, and what it would take.",
 }: {
   title?: string;
   body?: string;

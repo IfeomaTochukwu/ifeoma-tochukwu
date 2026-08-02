@@ -5,13 +5,13 @@ import { ClosingCTA, PageHero, Section, SectionHeading } from "@/components/ui-b
 export const Route = createFileRoute("/tech-stack")({
   head: () => ({
     meta: [
-      { title: "Tech Stack — Automation Tools I Build With | Ifeoma Ossai Tochukwu" },
+      { title: "Tech Stack | Automation Tools I Build With | Ifeoma Ossai Tochukwu" },
       {
         name: "description",
         content:
-          "Make.com, n8n, Zapier, Airtable, Google Workspace, Slack, OpenAI, webhooks and REST APIs — the tools behind the automation systems I build.",
+          "Make.com, n8n, Zapier, Airtable, Google Workspace, Slack, OpenAI, webhooks and REST APIs are the tools behind the automation systems I build.",
       },
-      { property: "og:title", content: "Tech Stack — Ifeoma Ossai Tochukwu" },
+      { property: "og:title", content: "Tech Stack | Ifeoma Ossai Tochukwu" },
       {
         property: "og:description",
         content:
@@ -82,7 +82,7 @@ function TechStack() {
       <PageHero
         eyebrow="Tech stack"
         title="The tools behind the systems"
-        intro="I choose platforms based on what your workflow needs and what your team can maintain — not on preference. Here's what I work with most."
+        intro="I choose platforms based on what your workflow needs and what your team can maintain, not on preference. Here's what I work with most."
       />
 
       {groups.map((g, i) => (
