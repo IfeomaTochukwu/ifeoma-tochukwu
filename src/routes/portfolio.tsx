@@ -291,7 +291,7 @@ function Portfolio() {
       <PageHero
         eyebrow="Portfolio"
         title="Automations that actually run"
-        intro="Every case study below is a live workflow built for a real business. I don't show mockups — I show the actual systems I designed, the tools I connected, and the outcomes they now produce."
+        intro="The work covers different business processes, from capturing and managing enquiries to handling bookings, follow-ups, recruitment, sales, and customer communication."
       />
 
       {caseStudies.map((cs, i) => (
