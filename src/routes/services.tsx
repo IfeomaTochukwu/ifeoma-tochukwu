@@ -18,13 +18,13 @@ import { ClosingCTA, PageHero, Section, SectionHeading } from "@/components/ui-b
 export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
-      { title: "Automation Services — Ifeoma Ossai Tochukwu" },
+      { title: "Automation Services | Ifeoma Ossai Tochukwu" },
       {
         name: "description",
         content:
-          "Workflow automation, CRM and lead management, email automation, API integrations and consulting — presented as business outcomes, not feature lists.",
+          "Workflow automation, CRM and lead management, email automation, API integrations and consulting, presented as business outcomes, not feature lists.",
       },
-      { property: "og:title", content: "Automation Services — Ifeoma Ossai Tochukwu" },
+      { property: "og:title", content: "Automation Services | Ifeoma Ossai Tochukwu" },
       {
         property: "og:description",
         content:
@@ -40,7 +40,7 @@ const services = [
     icon: Sparkles,
     title: "AI workflow automation",
     outcome: "Judgement-style tasks handled at machine speed",
-    body: "Sorting enquiries, summarising documents, drafting replies, tagging records — the reading-and-deciding work that used to need a person, now handled consistently with a human approving the output.",
+    body: "Sorting enquiries, summarising documents, drafting replies, tagging records. The reading-and-deciding work that used to need a person, now handled consistently with a human approving the output.",
   },
   {
     icon: Workflow,
@@ -64,7 +64,7 @@ const services = [
     icon: Bot,
     title: "n8n automation",
     outcome: "Advanced logic with full control over your data",
-    body: "When you need custom logic, self-hosting, or workflows that go beyond what off-the-shelf connectors allow — without giving up maintainability.",
+    body: "When you need custom logic, self-hosting, or workflows that go beyond what off-the-shelf connectors allow, without giving up maintainability.",
   },
   {
     icon: Building2,
@@ -94,7 +94,7 @@ const services = [
     icon: Braces,
     title: "API integrations",
     outcome: "Systems that share the same version of the truth",
-    body: "Custom connections between tools that don't natively talk — built with webhooks, REST APIs and clean data handling, documented so future changes are simple.",
+    body: "Custom connections between tools that don't natively talk, built with webhooks, REST APIs and clean data handling, documented so future changes are simple.",
   },
   {
     icon: MessagesSquare,
@@ -114,7 +114,7 @@ const engagements = [
   {
     name: "Focused build",
     fit: "One process, one workflow",
-    body: "Best when you know exactly which task is costing you time. Discovery, build, test and handover — typically one to two weeks.",
+    body: "Best when you know exactly which task is costing you time. Discovery, build, test and handover, typically one to two weeks.",
   },
   {
     name: "Operations rebuild",
