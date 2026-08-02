@@ -9,7 +9,6 @@ import {
   MailCheck,
   Plug,
   ShieldCheck,
-  Timer,
   Workflow,
 } from "lucide-react";
 import enquiryShot from "@/assets/enquiry-management-workflow.jpg.asset.json";
