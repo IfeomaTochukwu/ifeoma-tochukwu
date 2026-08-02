@@ -220,39 +220,6 @@ function Home() {
             ))}
           </dl>
 
-          <div className="mt-14 lg:mt-20">
-            <div className="overflow-hidden rounded-3xl border border-border bg-card p-5 shadow-[var(--shadow-lift)] sm:p-7 lg:p-8">
-              <WorkflowImage
-                src={enquiryShot.url}
-                alt="Live n8n workflow: an enquiry is captured, saved to Google Sheets and Airtable, acknowledged by email, summarised by Gemini, and urgent requests trigger an instant alert"
-                caption="The live workflow, as built"
-              >
-                <div className="flex items-center justify-center overflow-hidden rounded-2xl bg-secondary p-2 sm:p-3">
-                  <img
-                    src={enquiryShot.url}
-                    alt="Live n8n workflow: an enquiry is captured, saved to Google Sheets and Airtable, acknowledged by email, summarised by Gemini, and urgent requests trigger an instant alert"
-                    width={1256}
-                    height={291}
-                    className="w-full rounded-xl object-contain"
-                  />
-                </div>
-              </WorkflowImage>
-              <div className="mt-5 flex flex-col justify-between gap-4 px-1 sm:mt-6 sm:flex-row sm:items-start">
-                <div>
-                <p className="text-sm font-medium text-foreground">
-                  Lead Capture & Enquiry Management
-                </p>
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    Webhook enquiry → Google Sheets + Airtable → Gemini scoring → alert emails.
-                  </p>
-                </div>
-                <span className="inline-flex shrink-0 items-center gap-1.5 text-xs text-muted-foreground">
-                  <Timer className="size-3.5 text-primary" />
-                  Lead response automation
-                </span>
-              </div>
-            </div>
-          </div>
         </div>
       </section>
 
