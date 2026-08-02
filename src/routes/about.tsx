@@ -50,11 +50,12 @@ function About() {
         <div className="grid gap-16 lg:grid-cols-[1.15fr_0.85fr]">
           <div className="space-y-7 text-lg leading-relaxed text-muted-foreground">
             <p>
-              I did not become an automation specialist because I loved technology first. I became
-              one because I once spent an entire afternoon copying customer names from one
-              spreadsheet to another and thought, "There has to be a better way to spend a Tuesday." I
-              resented busywork, but I genuinely liked the people stuck doing it. That is how I
-              started building systems that give businesses their time back.
+              It started with a spreadsheet. I was spending an entire afternoon moving customer names
+              from one sheet to another, and at some point I caught myself thinking, "I'm really
+              spending my Tuesday doing this?" The work needed to be done, but I couldn't shake the
+              feeling that there had to be a better use of my time. That made me start paying attention to
+              all the little things we do over and over again, simply because that's how we've always done
+              them. And that's what first pulled me into automation.
             </p>
             <p>
               I'm Ifeoma, an AI Automation Specialist. I help small businesses and busy teams build
