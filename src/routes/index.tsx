@@ -21,7 +21,7 @@ import { WorkflowImage } from "@/components/workflow-lightbox";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Ifeoma Ossai Tochukwu — AI Automation Specialist & Workflow Consultant" },
+      { title: "Ifeoma Ossai Tochukwu | AI Automation Specialist & Workflow Consultant" },
       {
         name: "description",
         content:
@@ -29,7 +29,7 @@ export const Route = createFileRoute("/")({
       },
       {
         property: "og:title",
-        content: "Ifeoma Ossai Tochukwu — AI Automation Specialist",
+        content: "Ifeoma Ossai Tochukwu | AI Automation Specialist",
       },
       {
         property: "og:description",
@@ -75,7 +75,7 @@ const services = [
   {
     icon: Workflow,
     title: "AI workflow automation",
-    body: "Systems that read, sort, draft and route work the way a careful assistant would — with rules you can inspect.",
+    body: "Systems that read, sort, draft and route work the way a careful assistant would, with rules you can inspect.",
   },
   {
     icon: Layers,
@@ -98,7 +98,7 @@ const reasons = [
   {
     icon: Compass,
     title: "I start with your process, not a tool",
-    body: "Before anything is built I map how work actually moves through your business — including the shortcuts people take.",
+    body: "Before anything is built I map how work actually moves through your business, including the shortcuts people take.",
   },
   {
     icon: ShieldCheck,
@@ -113,7 +113,7 @@ const reasons = [
   {
     icon: LineChart,
     title: "Measured in hours returned",
-    body: "We agree on what success looks like up front, usually in time saved and errors avoided — then we check.",
+    body: "We agree on what success looks like up front, usually in time saved and errors avoided, then we check.",
   },
 ];
 
