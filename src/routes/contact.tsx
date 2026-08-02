@@ -5,7 +5,7 @@ import { ArrowUpRight, Check, Loader2 } from "lucide-react";
 import { PageHero, Section } from "@/components/ui-bits";
 import { submitContactForm } from "@/lib/contact.functions";
 import { contactChannels } from "@/lib/site-config";
-import { openExternalLink } from "@/lib/external-links";
+import { externalLinkProps } from "@/lib/external-links";
 
 
 export const Route = createFileRoute("/contact")({
@@ -178,9 +178,7 @@ function Contact() {
               <a
                 key={c.label}
                 href={c.href}
-                target={c.target}
-                rel="noopener noreferrer"
-                onClick={(e) => openExternalLink(e, c.href)}
+                {...externalLinkProps(c.href)}
                 className="card-premium flex items-center justify-between gap-6 p-7"
               >
                 <div>
