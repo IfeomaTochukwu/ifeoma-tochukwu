@@ -5,7 +5,7 @@ import { ArrowUpRight, Check, Loader2 } from "lucide-react";
 import { PageHero, Section } from "@/components/ui-bits";
 import { submitContactForm } from "@/lib/contact.functions";
 import { contactChannels } from "@/lib/site-config";
-import { openExternalLink } from "@/lib/external-links";
+import { externalLinkProps } from "@/lib/external-links";
 
 
 export const Route = createFileRoute("/contact")({
