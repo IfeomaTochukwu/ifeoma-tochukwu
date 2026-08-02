@@ -50,35 +50,43 @@ function About() {
         <div className="grid gap-16 lg:grid-cols-[1.15fr_0.85fr]">
           <div className="space-y-7 text-lg leading-relaxed text-muted-foreground">
             <p>
-              My interest in automation started with frustration rather than technology. I kept
-              watching capable people spend their best hours copying information between tools,
-              chasing updates, and rebuilding the same report every week. The work mattered. The
-              way it was being done didn't have to be that heavy.
+              I once spent an entire afternoon copying customer names from one spreadsheet to
+              another. Three hours. By hand. I kept thinking, "There has to be a better way to spend
+              a Tuesday." That was the moment I fell into automation — not because I was obsessed with
+              technology, but because I deeply resented busywork and genuinely liked the people who
+              were stuck doing it.
             </p>
             <p>
-              So I started taking those processes apart. First for teams I worked with, then for
-              clients who'd heard I could make a messy operation behave. What I found is that most
-              businesses don't have a software problem — they have a hand-off problem. Information
-              stops moving, and someone becomes the human bridge between two systems that were
-              never introduced properly.
+              I'm Ifeoma, an AI Automation Specialist. I help small businesses and busy teams build
+              systems that handle the repetitive stuff so the people can focus on the parts that
+              actually need a human brain. Lead enquiries, booking confirmations, follow-up emails,
+              candidate screening, order updates — the kind of work that quietly eats your afternoon if
+              nobody stops to ask why.
             </p>
             <p>
-              That's the work I do now: mapping how things actually move through a business,
-              finding where they stall, and building automations that carry the load reliably.
-              Sometimes that's a single connection between a form and a CRM. Sometimes it's an
-              entire onboarding pipeline with AI handling the drafting and sorting in between.
+              My approach is pretty simple. I start by watching how work actually happens in your
+              business, not by throwing tools at the problem. I ask questions that might make you
+              pause: "Why does this email need a person to send it?" "How many times a week does
+              someone retype the same information?" "What breaks when you're on holiday?" Then I build
+              something that removes the friction without removing the human touch.
             </p>
             <p>
-              I approach every problem the same way — understand it deeply before touching a tool.
-              I ask uncomfortable questions about edge cases, because edge cases are what break
-              automations three weeks after launch. I test against real data rather than tidy
-              examples. And I write things down, so the system outlives my involvement.
+              I don't believe in automating everything for the sake of it. Some conversations need a
+              real voice. Some decisions need a real brain. Some clients need to feel like you actually
+              showed up for them, not like a robot did. But the scheduling, sorting, reminding, and
+              copying? That stuff is usually better handled by a calm, reliable system that never
+              forgets, never gets moody, and never needs a second cup of coffee.
             </p>
             <p>
-              What I genuinely enjoy is the moment a client tells me they forgot a process existed
-              because it stopped needing them. That's the goal: work that continues, quietly and
-              correctly, while the people in the business get on with the things only people can
-              do.
+              What I love most is the moment a client realises they have their time back. They stop
+              checking the same inbox thread at 10pm. They stop chasing people for updates. They stop
+              doing work that a machine could have handled while they slept. That is the part that
+              makes me smile.
+            </p>
+            <p>
+              If your week feels heavier than it should, I can almost guarantee there is at least one
+              task on your plate that does not need to be there. Let's find it and remove it — so you
+              can get back to the work you actually started this business to do.
             </p>
           </div>
 
