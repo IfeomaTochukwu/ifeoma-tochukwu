@@ -5,7 +5,7 @@ import portraitAsset from "@/assets/portrait-ifeoma.jpg.asset.json";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About Ifeoma Ossai Tochukwu — Automation & Workflow Consultant" },
+      { title: "About Ifeoma Ossai Tochukwu | Automation & Workflow Consultant" },
       {
         name: "description",
         content:
@@ -15,7 +15,7 @@ export const Route = createFileRoute("/about")({
       {
         property: "og:description",
         content:
-          "A workflow consultant who starts with your process, not a tool — and leaves behind systems your team can actually run.",
+          "A workflow consultant who starts with your process, not a tool, and leaves behind systems your team can actually run.",
       },
     ],
   }),
@@ -43,24 +43,24 @@ function About() {
       <PageHero
         eyebrow="About"
         title="I build quiet systems that give people their time back"
-        intro="I'm Ifeoma Ossai Tochukwu — an AI automation specialist working with founders, agencies and operations teams who know their business is running on too much manual effort."
+        intro="I'm Ifeoma Ossai Tochukwu, an AI automation specialist working with founders, agencies and operations teams who know their business is running on too much manual effort."
       />
 
       <Section>
         <div className="grid gap-16 lg:grid-cols-[1.15fr_0.85fr]">
           <div className="space-y-7 text-lg leading-relaxed text-muted-foreground">
             <p>
-              I once spent an entire afternoon copying customer names from one spreadsheet to
-              another. Three hours. By hand. I kept thinking, "There has to be a better way to spend
-              a Tuesday." That was the moment I fell into automation — not because I was obsessed with
-              technology, but because I deeply resented busywork and genuinely liked the people who
-              were stuck doing it.
+              I did not become an automation specialist because I loved technology first. I became
+              one because I once spent an entire afternoon copying customer names from one
+              spreadsheet to another and thought, "There has to be a better way to spend a Tuesday." I
+              resented busywork, but I genuinely liked the people stuck doing it. That is how I
+              started building systems that give businesses their time back.
             </p>
             <p>
               I'm Ifeoma, an AI Automation Specialist. I help small businesses and busy teams build
               systems that handle the repetitive stuff so the people can focus on the parts that
               actually need a human brain. Lead enquiries, booking confirmations, follow-up emails,
-              candidate screening, order updates — the kind of work that quietly eats your afternoon if
+              candidate screening, order updates. The kind of work that quietly eats your afternoon if
               nobody stops to ask why.
             </p>
             <p>
@@ -85,7 +85,7 @@ function About() {
             </p>
             <p>
               If your week feels heavier than it should, I can almost guarantee there is at least one
-              task on your plate that does not need to be there. Let's find it and remove it — so you
+              task on your plate that does not need to be there. Let's find it and remove it, so you
               can get back to the work you actually started this business to do.
             </p>
           </div>
@@ -94,7 +94,7 @@ function About() {
             <div className="overflow-hidden rounded-3xl border border-border bg-card aspect-[3/4]">
               <img
                 src={portraitAsset.url}
-                alt="Ifeoma Ossai Tochukwu — AI Automation Specialist and Workflow Consultant"
+                alt="Ifeoma Ossai Tochukwu, AI Automation Specialist and Workflow Consultant"
                 loading="lazy"
                 className="h-full w-full object-cover"
               />
