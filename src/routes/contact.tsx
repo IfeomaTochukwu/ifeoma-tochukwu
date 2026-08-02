@@ -178,9 +178,7 @@ function Contact() {
               <a
                 key={c.label}
                 href={c.href}
-                target={c.target}
-                rel="noopener noreferrer"
-                onClick={(e) => openExternalLink(e, c.href)}
+                {...externalLinkProps(c.href)}
                 className="card-premium flex items-center justify-between gap-6 p-7"
               >
                 <div>
