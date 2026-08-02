@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { contactChannels } from "@/lib/site-config";
-import { openExternalLink } from "@/lib/external-links";
+import { externalLinkProps } from "@/lib/external-links";
 
 export function SiteFooter() {
   return (
