@@ -11,7 +11,7 @@ import { externalLinkProps } from "@/lib/external-links";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact Ifeoma Ossai Tochukwu — Automation Consulting" },
+      { title: "Contact Ifeoma Ossai Tochukwu | Automation Consulting" },
       {
         name: "description",
         content:

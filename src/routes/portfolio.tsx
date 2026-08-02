@@ -16,17 +16,17 @@ import { WorkflowImage } from "@/components/workflow-lightbox";
 export const Route = createFileRoute("/portfolio")({
   head: () => ({
     meta: [
-      { title: "Automation Case Studies — Ifeoma Ossai Tochukwu" },
+      { title: "Automation Case Studies | Ifeoma Ossai Tochukwu" },
       {
         name: "description",
         content:
           "In-depth automation case studies: the business challenge, the workflow design, the tools used and the measured impact on hours, accuracy and response time.",
       },
-      { property: "og:title", content: "Automation Case Studies — Ifeoma Ossai Tochukwu" },
+      { property: "og:title", content: "Automation Case Studies | Ifeoma Ossai Tochukwu" },
       {
         property: "og:description",
         content:
-          "Client onboarding, lead routing and operations reporting rebuilt as automated workflows — with the results.",
+          "Client onboarding, lead routing and operations reporting rebuilt as automated workflows, with the results.",
       },
     ],
   }),
@@ -56,7 +56,7 @@ const caseStudies: CaseStudy[] = [
     client: "B2B services company",
     title: "Lead Capture & Enquiry Management",
     summary:
-      "Every enquiry is captured, logged, summarized and prioritized automatically — so urgent requests never sit unnoticed.",
+      "Every enquiry is captured, logged, summarized and prioritized automatically, so urgent requests never sit unnoticed.",
     challenge:
       "When enquiries start coming in regularly, keeping up with every message, updating records, and identifying urgent requests can quickly become difficult to manage manually. Important requests can get lost between forms, inboxes and spreadsheets.",
     solution:
@@ -150,7 +150,7 @@ const caseStudies: CaseStudy[] = [
     client: "Coaching business",
     title: "Appointment booking & client scheduling automation",
     summary:
-      "One client action — submitting a booking — now triggers every administrative step that used to be handled by hand.",
+      "One client action: submitting a booking. Now every administrative step that used to be handled by hand is triggered automatically.",
     challenge:
       "Coaches can spend a surprising amount of time on the small administrative tasks that follow a booking. Confirming the appointment, creating a meeting link, sending emails, updating records, sending the calendar invitation and remembering reminders each look minor on their own, but together they take up real hours. The goal was a system that handles those steps automatically once a client books a coaching session.",
     solution:

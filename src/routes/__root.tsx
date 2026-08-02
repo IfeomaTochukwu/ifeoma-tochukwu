@@ -80,14 +80,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Ifeoma Ossai Tochukwu — AI Automation Specialist" },
+      { title: "Ifeoma Ossai Tochukwu | AI Automation Specialist" },
       {
         name: "description",
         content:
           "AI automation specialist and workflow consultant helping founders and teams remove repetitive work with reliable, well-built systems.",
       },
       { name: "author", content: "Ifeoma Ossai Tochukwu" },
-      { property: "og:title", content: "Ifeoma Ossai Tochukwu — AI Automation Specialist" },
+      { property: "og:title", content: "Ifeoma Ossai Tochukwu | AI Automation Specialist" },
       {
         property: "og:description",
         content:
