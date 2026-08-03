@@ -140,7 +140,9 @@ function RootComponent() {
         <Outlet />
       </main>
       <SiteFooter />
+      <ChatWidget />
     </QueryClientProvider>
+
   );
 }
 
