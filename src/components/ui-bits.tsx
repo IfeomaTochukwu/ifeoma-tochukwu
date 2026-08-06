@@ -96,7 +96,7 @@ export function PageHero({
       <div className="pointer-events-none absolute -bottom-48 -left-24 size-[26rem] rounded-full bg-primary/10 blur-[110px]" />
       <div className="shell relative py-24 md:py-32">
         <p className="eyebrow">{eyebrow}</p>
-        <h1 className="mt-5 max-w-4xl text-[2.5rem] md:text-[3.75rem]">{title}</h1>
+        <h1 className="mt-5 max-w-3xl text-[2.25rem] md:text-[3.25rem]">{title}</h1>
         <p className="mt-6 max-w-2xl text-base leading-[1.75] text-secondary-foreground/65 md:text-lg">
           {intro}
         </p>

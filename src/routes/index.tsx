@@ -192,7 +192,7 @@ function Home() {
         <div className="shell relative pb-20 pt-20 md:pt-28">
           <div className="max-w-3xl">
             <p className="eyebrow">AI Automation Specialist · Workflow Consultant</p>
-            <h1 className="mt-5 text-[2.6rem] md:text-[4rem] lg:text-[4.4rem]">
+            <h1 className="mt-5 max-w-2xl text-[2.25rem] md:text-[3.25rem] lg:text-[3.6rem]">
               Helping Businesses Work Smarter Through{" "}
               <span className="block text-primary">AI-Powered Automation</span>
             </h1>
