@@ -78,9 +78,9 @@ const caseStudies: CaseStudy[] = [
     ],
     tools: ["n8n", "Google Sheets", "Airtable", "Gmail", "Google Gemini", "JavaScript"],
     impact: [
-      { value: "1 flow", label: "Handles capture, log, CRM, email and AI triage" },
-      { value: "Urgent enquiries", label: "Flagged and alerted automatically" },
-      { value: "Every contact", label: "Logged in both Sheets and Airtable" },
+      { value: "10 steps", label: "Run automatically for every enquiry submitted" },
+      { value: "Under 1 min", label: "From submission to logged, summarised and acknowledged" },
+      { value: "100%", label: "Of enquiries captured in both Sheets and the Airtable CRM" },
     ],
     features: [
       "Webhook capture for incoming enquiries",
@@ -125,9 +125,9 @@ const caseStudies: CaseStudy[] = [
     ],
     tools: ["n8n", "Airtable", "Google Drive", "Google Gemini", "Gmail"],
     impact: [
-      { value: "Stage 1", label: "Screening handled automatically" },
-      { value: "1 record", label: "Application, resume and evaluation in one place" },
-      { value: "Every applicant", label: "Receives a confirmation email" },
+      { value: "8 steps", label: "Run automatically for every application received" },
+      { value: "Under 2 min", label: "To parse a resume, score it and file the evaluation" },
+      { value: "100%", label: "Of applicants get a confirmation email and a scored record" },
     ],
     features: [
       "Automatic resume upload and sharing via Google Drive",
@@ -172,9 +172,9 @@ const caseStudies: CaseStudy[] = [
     ],
     tools: ["n8n", "Airtable", "Google Calendar", "Google Meet", "Gmail", "Slack"],
     impact: [
-      { value: "9 steps", label: "Handled automatically per booking" },
-      { value: "1 action", label: "Client submits the form, the rest follows" },
-      { value: "0", label: "Meeting links created by hand" },
+      { value: "9 steps", label: "Run automatically for every booking request" },
+      { value: "1 action", label: "The client submits the form, everything after that is automated" },
+      { value: "0", label: "Calendar invites, reminders or meeting links created by hand" },
     ],
     features: [
       "Automated booking capture",
@@ -216,9 +216,9 @@ const caseStudies: CaseStudy[] = [
     ],
     tools: ["n8n", "Airtable", "Gmail"],
     impact: [
-      { value: "8:00 AM", label: "Runs automatically every morning" },
-      { value: "0", label: "Payment records checked by hand" },
-      { value: "Every unpaid", label: "Customer receives a reminder" },
+      { value: "Daily 8:00 AM", label: "Scheduled run, 365 days a year, with no one starting it" },
+      { value: "0", label: "Invoice records checked or chased by hand" },
+      { value: "100%", label: "Of overdue invoices get a reminder on the same schedule" },
     ],
     features: [
       "Daily scheduled trigger at 8:00 AM",
@@ -259,9 +259,9 @@ const caseStudies: CaseStudy[] = [
     ],
     tools: ["n8n", "Google Forms", "Google Sheets", "Airtable", "Slack"],
     impact: [
-      { value: "1 form", label: "Routes every order automatically" },
-      { value: "High-value", label: "Orders flagged for sales instantly" },
-      { value: "0", label: "Manual checks needed per order" },
+      { value: "Under 30 sec", label: "From order submitted to routed, logged and alerted" },
+      { value: "2 paths", label: "Standard and high-value orders handled by separate logic" },
+      { value: "0", label: "Manual checks needed to spot a high-value order" },
     ],
     features: [
       "Google Forms intake for new orders",
