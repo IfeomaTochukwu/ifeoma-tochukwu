@@ -24,9 +24,9 @@ export const Route = createFileRoute("/contact")({
         content:
           "Tell me which process is costing your team the most time and I'll tell you honestly whether automation is the right fix.",
       },
-    ],
       { property: "og:image", content: ogImageUrl },
       { name: "twitter:image", content: ogImageUrl },
+    ],
   }),
   component: Contact,
 });

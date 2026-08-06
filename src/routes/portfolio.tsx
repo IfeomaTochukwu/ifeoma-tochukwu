@@ -29,9 +29,9 @@ export const Route = createFileRoute("/portfolio")({
         content:
           "Client onboarding, lead routing and operations reporting rebuilt as automated workflows, with the results.",
       },
-    ],
       { property: "og:image", content: ogImageUrl },
       { name: "twitter:image", content: ogImageUrl },
+    ],
   }),
   component: Portfolio,
 });

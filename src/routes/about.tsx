@@ -18,9 +18,9 @@ export const Route = createFileRoute("/about")({
         content:
           "A workflow consultant who starts with your process, not a tool, and leaves behind systems your team can actually run.",
       },
-    ],
       { property: "og:image", content: ogImageUrl },
       { name: "twitter:image", content: ogImageUrl },
+    ],
   }),
   component: About,
 });

@@ -24,9 +24,9 @@ export const Route = createFileRoute("/tech-stack")({
         content:
           "The automation platforms, data tools and APIs I use to connect the systems businesses already rely on.",
       },
-    ],
       { property: "og:image", content: ogImageUrl },
       { name: "twitter:image", content: ogImageUrl },
+    ],
   }),
   component: TechStack,
 });
