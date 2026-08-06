@@ -34,8 +34,12 @@ export function SectionHeading({
       className={`reveal max-w-2xl ${align === "center" ? "mx-auto text-center" : ""}`}
     >
       {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-      <h2 className="mt-4 text-3xl leading-[1.1] md:text-5xl">{title}</h2>
-      {intro && <p className="mt-5 text-base leading-relaxed text-muted-foreground">{intro}</p>}
+      <h2 className="mt-5 text-[2.1rem] leading-[1.06] md:text-[3.25rem]">{title}</h2>
+      {intro && (
+        <p className="mt-6 text-[1.0625rem] leading-[1.75] text-muted-foreground md:text-lg">
+          {intro}
+        </p>
+      )}
     </div>
   );
 }
@@ -50,11 +54,11 @@ export function CTAButton({
   variant?: "solid" | "ghost";
 }) {
   const base =
-    "group inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm transition-all duration-300";
+    "group inline-flex items-center gap-2.5 rounded-full px-8 py-4 text-sm font-medium tracking-[0.01em] transition-all duration-300";
   const styles =
     variant === "solid"
-      ? "bg-primary text-primary-foreground hover:shadow-[var(--shadow-lift)] hover:-translate-y-0.5"
-      : "border border-border text-foreground hover:border-primary hover:text-primary";
+      ? "bg-[image:var(--gradient-warm)] text-primary-foreground shadow-[var(--shadow-glow)] hover:-translate-y-0.5 hover:brightness-[1.06]"
+      : "border border-border bg-card/40 text-foreground backdrop-blur hover:-translate-y-0.5 hover:border-primary/50 hover:text-primary";
   return (
     <Link to={to} className={`${base} ${styles}`}>
       {children}
@@ -87,11 +91,16 @@ export function PageHero({
   intro: string;
 }) {
   return (
-    <section className="border-b border-border bg-sand/60">
-      <div className="shell py-24 md:py-32">
+    <section className="relative isolate overflow-hidden bg-[image:var(--gradient-ink)] text-secondary-foreground">
+      <div className="pointer-events-none absolute -right-32 -top-40 size-[34rem] rounded-full bg-primary/20 blur-[120px]" />
+      <div className="pointer-events-none absolute -bottom-48 -left-24 size-[26rem] rounded-full bg-primary/10 blur-[110px]" />
+      <div className="shell relative py-28 md:py-40">
         <p className="eyebrow">{eyebrow}</p>
-        <h1 className="mt-5 max-w-3xl text-4xl leading-[1.05] md:text-6xl">{title}</h1>
-        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">{intro}</p>
+        <h1 className="mt-6 max-w-4xl text-[2.6rem] leading-[1.03] md:text-[4.25rem]">{title}</h1>
+        <div className="rule-warm mt-10 max-w-xs" />
+        <p className="mt-8 max-w-2xl text-lg leading-[1.75] text-secondary-foreground/70 md:text-xl">
+          {intro}
+        </p>
       </div>
     </section>
   );
@@ -107,11 +116,14 @@ export function ClosingCTA({
   return (
     <section className="py-24 md:py-32">
       <div className="shell">
-        <div className="reveal relative overflow-hidden rounded-3xl bg-secondary px-8 py-20 text-secondary-foreground md:px-20">
-          <div className="pointer-events-none absolute -right-24 -top-24 size-80 rounded-full bg-primary/25 blur-3xl" />
+        <div className="reveal relative overflow-hidden rounded-3xl border border-primary/15 bg-[image:var(--gradient-ink)] px-8 py-20 text-secondary-foreground shadow-[var(--shadow-lift)] md:px-20 md:py-24">
+          <div className="pointer-events-none absolute -right-24 -top-24 size-96 rounded-full bg-primary/25 blur-[110px]" />
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[image:var(--gradient-warm)] opacity-60" />
           <div className="relative max-w-2xl">
-            <h2 className="text-3xl leading-tight md:text-5xl">{title}</h2>
-            <p className="mt-6 text-base leading-relaxed text-secondary-foreground/75">{body}</p>
+            <h2 className="text-[2.1rem] leading-[1.06] md:text-[3.25rem]">{title}</h2>
+            <p className="mt-6 text-[1.0625rem] leading-[1.75] text-secondary-foreground/70">
+              {body}
+            </p>
             <div className="mt-10">
               <CTAButton to="/contact">Start a conversation</CTAButton>
             </div>
