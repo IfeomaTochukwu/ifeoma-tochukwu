@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Braces, Globe, Hash, MessageSquare, Sparkles, Webhook } from "lucide-react";
 import { ClosingCTA, PageHero, Section, SectionHeading } from "@/components/ui-bits";
+import gohighlevelLogo from "@/assets/gohighlevel-logo.png.asset.json";
 
 export const Route = createFileRoute("/tech-stack")({
   head: () => ({
@@ -9,7 +10,7 @@ export const Route = createFileRoute("/tech-stack")({
       {
         name: "description",
         content:
-          "Make.com, n8n, Zapier, Airtable, Google Workspace, Slack, OpenAI, webhooks and REST APIs are the tools behind the automation systems I build.",
+          "Make.com, n8n, Zapier, GoHighLevel, Airtable, Google Workspace, Slack, OpenAI, webhooks and REST APIs are the tools behind the automation systems I build.",
       },
       { property: "og:title", content: "Tech Stack | Ifeoma Ossai Tochukwu" },
       {
@@ -26,6 +27,8 @@ type Tool = {
   name: string;
   note: string;
   slug?: string;
+  logoUrl?: string;
+  darkBg?: boolean;
   icon?: typeof Webhook;
 };
 
@@ -36,7 +39,7 @@ const groups: { label: string; items: Tool[] }[] = [
       { name: "Make.com", note: "Complex, multi-branch scenarios with visible logic", slug: "make" },
       { name: "n8n", note: "Custom logic and self-hosted control over data", slug: "n8n" },
       { name: "Zapier", note: "Fast, reliable connections between everyday tools", slug: "zapier" },
-      { name: "GoHighLevel", note: "All-in-one CRM, funnel and follow-up automation for agencies", slug: "gohighlevel" },
+      { name: "GoHighLevel", note: "All-in-one CRM, funnel and follow-up automation for agencies", logoUrl: gohighlevelLogo.url, darkBg: true },
     ],
   },
   {
@@ -63,6 +66,16 @@ const groups: { label: string; items: Tool[] }[] = [
 ];
 
 function ToolMark({ tool }: { tool: Tool }) {
+  if (tool.logoUrl) {
+    return (
+      <img
+        src={tool.logoUrl}
+        alt={`${tool.name} logo`}
+        loading="lazy"
+        className="size-8 object-contain"
+      />
+    );
+  }
   if (tool.slug) {
     return (
       <img
@@ -92,7 +105,7 @@ function TechStack() {
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {g.items.map((t) => (
               <div key={t.name} className="card-premium reveal flex items-start gap-5 p-7">
-                <div className="flex size-14 shrink-0 items-center justify-center rounded-xl border border-border bg-background">
+                <div className={`flex size-14 shrink-0 items-center justify-center rounded-xl border ${t.darkBg ? "border-transparent bg-secondary" : "border-border bg-background"}`}>
                   <ToolMark tool={t} />
                 </div>
                 <div>
