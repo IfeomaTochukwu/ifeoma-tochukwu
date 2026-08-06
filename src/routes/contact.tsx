@@ -7,6 +7,8 @@ import { PageHero, Section } from "@/components/ui-bits";
 import { submitContactForm } from "@/lib/contact.functions";
 import { contactChannels } from "@/lib/site-config";
 import { externalLinkProps } from "@/lib/external-links";
+import { WhatsAppIcon } from "@/components/whatsapp-icon";
+
 
 
 export const Route = createFileRoute("/contact")({
@@ -184,13 +186,17 @@ function Contact() {
                 {...externalLinkProps(c.href)}
                 className="card-premium flex items-center justify-between gap-6 p-7"
               >
-                <div>
-                  <p className="eyebrow">{c.label}</p>
-                  <p className="mt-2 text-lg">{c.handle}</p>
+                <div className="flex items-center gap-4">
+                  {c.label === "WhatsApp" && <WhatsAppIcon className="size-7 text-primary" />}
+                  <div>
+                    <p className="eyebrow">{c.label}</p>
+                    <p className="mt-2 text-lg">{c.handle}</p>
+                  </div>
                 </div>
                 <ArrowUpRight className="size-5 shrink-0 text-primary" />
               </a>
             ))}
+
             <div className="rounded-2xl border border-dashed border-border p-6 text-xs leading-relaxed text-muted-foreground">
               Prefer email? Send a quick note and I will reply within one business day.
             </div>
