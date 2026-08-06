@@ -180,27 +180,37 @@ function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-secondary text-secondary-foreground">
-        <div className="pointer-events-none absolute -right-32 -top-40 size-[34rem] rounded-full bg-primary/20 blur-3xl" />
+      <section className="relative isolate overflow-hidden bg-secondary text-secondary-foreground">
+        <img
+          src={dashboardArt}
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 size-full object-cover opacity-[0.14]"
+        />
+        <div className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(90deg,var(--secondary)_38%,transparent_100%)]" />
+        <div className="pointer-events-none absolute -right-32 -top-40 -z-10 size-[34rem] rounded-full bg-primary/20 blur-3xl" />
         <div className="shell relative pb-20 pt-20 md:pt-28">
           <div className="max-w-3xl">
             <p className="eyebrow">AI Automation Specialist · Workflow Consultant</p>
-            <h1 className="mt-6 text-4xl leading-[1.03] md:text-6xl lg:text-[4.2rem]">
+            <h1 className="mt-5 text-[2.6rem] md:text-[4rem] lg:text-[4.4rem]">
               Helping Businesses Work Smarter Through{" "}
-              <span className="text-primary">AI-Powered Automation</span>
+              <span className="block text-primary">AI-Powered Automation</span>
             </h1>
-            <p className="mt-7 max-w-2xl text-lg leading-relaxed text-secondary-foreground/70">
+            <p className="mt-6 max-w-xl text-base leading-[1.75] text-secondary-foreground/65">
               I'm Ifeoma Ossai Tochukwu, an AI Automation Specialist. I work with businesses to
               simplify the way they operate by replacing repetitive processes with{" "}
               <span className="text-primary">intelligent automation</span>. Whether it's capturing
               leads, managing client onboarding, or connecting everyday business tools, I build
               reliable systems that save time and keep operations running smoothly.
             </p>
-            <div className="mt-10 flex flex-wrap items-center gap-4">
+            <p className="mt-7 font-display text-lg font-extrabold uppercase tracking-[0.02em] text-primary md:text-xl">
+              Automation that runs your busywork.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-4">
               <CTAButton to="/portfolio">Explore my work</CTAButton>
               <Link
                 to="/services"
-                className="inline-flex items-center gap-2 rounded-full border border-secondary-foreground/25 px-7 py-3.5 text-sm text-secondary-foreground transition-colors duration-300 hover:border-primary hover:text-primary"
+                className="inline-flex items-center gap-2 rounded-lg border border-secondary-foreground/30 px-6 py-3.5 font-display text-sm font-semibold text-secondary-foreground transition-colors duration-300 hover:border-primary hover:text-primary"
               >
                 See how I help
               </Link>
@@ -230,15 +240,15 @@ function Home() {
 
       {/* Featured projects */}
       <Section>
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <SectionHeading
-            eyebrow="Featured automation projects"
-            title="Systems already running in real businesses"
-            intro="A short look at recent builds. The full case studies walk through the challenge, the workflow and the measured outcome."
-          />
+        <SectionHeading
+          eyebrow="Featured automation projects"
+          title="Systems already running in real businesses"
+          intro="A short look at recent builds. The full case studies walk through the challenge, the workflow and the measured outcome."
+        />
+        <div className="mt-6 flex justify-center">
           <Link
             to="/portfolio"
-            className="group inline-flex items-center gap-2 text-sm text-primary"
+            className="group inline-flex items-center gap-2 font-display text-sm font-semibold text-primary"
           >
             View all case studies
             <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
