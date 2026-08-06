@@ -10,7 +10,7 @@ export const Route = createFileRoute("/tech-stack")({
       {
         name: "description",
         content:
-          "Make.com, n8n, Zapier, GoHighLevel, Airtable, Google Workspace, Slack, OpenAI, webhooks and REST APIs are the tools behind the automation systems I build.",
+          "Make.com, n8n, Zapier, GoHighLevel, Airtable, Asana, ClickUp, Notion, HubSpot, Calendly, Stripe, JavaScript and REST APIs: the tools behind the automation systems I build.",
       },
       { property: "og:title", content: "Tech Stack | Ifeoma Ossai Tochukwu" },
       {
