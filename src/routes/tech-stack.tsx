@@ -105,7 +105,7 @@ function TechStack() {
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {g.items.map((t) => (
               <div key={t.name} className="card-premium reveal flex items-start gap-5 p-7">
-                <div className="flex size-14 shrink-0 items-center justify-center rounded-xl border border-border bg-background">
+                <div className={`flex size-14 shrink-0 items-center justify-center rounded-xl border ${t.darkBg ? "border-transparent bg-secondary" : "border-border bg-background"}`}>
                   <ToolMark tool={t} />
                 </div>
                 <div>
