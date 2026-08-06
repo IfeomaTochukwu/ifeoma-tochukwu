@@ -24,16 +24,14 @@ export function SiteNav() {
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-all duration-500 ${
-        scrolled
-          ? "border-b border-border bg-background/85 backdrop-blur-xl"
-          : "border-b border-transparent"
+      className={`sticky top-0 z-50 bg-secondary text-secondary-foreground transition-all duration-500 ${
+        scrolled ? "border-b border-secondary-foreground/10 bg-secondary/95 backdrop-blur-xl" : ""
       }`}
     >
       <nav className="shell flex h-20 items-center justify-between gap-6">
         <Link to="/" className="group flex items-baseline gap-2" onClick={() => setOpen(false)}>
           <span className="font-display text-lg tracking-tight">Ifeoma Ossai Tochukwu</span>
-          <span className="hidden text-[0.65rem] uppercase tracking-[0.2em] text-muted-foreground sm:inline">
+          <span className="hidden text-[0.65rem] uppercase tracking-[0.2em] text-secondary-foreground/50 sm:inline">
             Automation
           </span>
         </Link>
@@ -43,15 +41,15 @@ export function SiteNav() {
             <Link
               key={l.to}
               to={l.to}
-              className="relative text-sm text-muted-foreground transition-colors hover:text-foreground after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-full after:origin-right after:scale-x-0 after:bg-primary after:transition-transform after:duration-300 hover:after:origin-left hover:after:scale-x-100"
-              activeProps={{ className: "text-foreground" }}
+              className="relative text-sm text-secondary-foreground/70 transition-colors hover:text-secondary-foreground after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-full after:origin-right after:scale-x-0 after:bg-primary after:transition-transform after:duration-300 hover:after:origin-left hover:after:scale-x-100"
+              activeProps={{ className: "text-secondary-foreground" }}
             >
               {l.label}
             </Link>
           ))}
           <Link
             to="/contact"
-            className="rounded-full bg-secondary px-5 py-2.5 text-sm text-secondary-foreground transition-all duration-300 hover:bg-primary hover:shadow-[var(--shadow-lift)]"
+            className="rounded-full bg-primary px-5 py-2.5 text-sm text-primary-foreground transition-all duration-300 hover:shadow-[var(--shadow-lift)] hover:brightness-110"
           >
             Start a conversation
           </Link>
@@ -61,11 +59,12 @@ export function SiteNav() {
           type="button"
           aria-label="Toggle menu"
           onClick={() => setOpen((v) => !v)}
-          className="rounded-full border border-border p-2.5 text-foreground transition-colors hover:bg-muted md:hidden"
+          className="rounded-full border border-secondary-foreground/25 p-2.5 text-secondary-foreground transition-colors hover:bg-secondary-foreground/10 md:hidden"
         >
           {open ? <X className="size-4" /> : <Menu className="size-4" />}
         </button>
       </nav>
+
 
       {open && (
         <div className="border-t border-border bg-background md:hidden">
