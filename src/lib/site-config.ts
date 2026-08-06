@@ -1,4 +1,27 @@
+export const phoneNumber = "+2348101791759";
+export const whatsappNumber = "2348101791759";
+
+/** Pre-filled first message so every new WhatsApp lead starts the chat the same way. */
+export const whatsappGreeting =
+  "Hi Ifeoma, I found your website and I'd like to talk about automating a process in my business.";
+
+export const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+  whatsappGreeting,
+)}`;
+
 export const contactChannels = [
+  {
+    label: "WhatsApp",
+    handle: "Chat on WhatsApp",
+    href: whatsappHref,
+    target: "_blank",
+  },
+  {
+    label: "Phone",
+    handle: phoneNumber,
+    href: `tel:${phoneNumber}`,
+    target: "_self",
+  },
   {
     label: "LinkedIn",
     handle: "Connect on LinkedIn",
@@ -24,6 +47,7 @@ export const contactChannels = [
     target: "_blank",
   },
 ] as const;
+
 
 // Absolute URL for social share previews (crawlers require absolute URLs).
 export const ogImageUrl =
