@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ogImageUrl } from "@/lib/site-config";
 import {
   ArrowUpRight,
   Compass,
