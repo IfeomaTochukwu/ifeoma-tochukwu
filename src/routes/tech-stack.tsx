@@ -36,6 +36,7 @@ const groups: { label: string; items: Tool[] }[] = [
       { name: "Make.com", note: "Complex, multi-branch scenarios with visible logic", slug: "make" },
       { name: "n8n", note: "Custom logic and self-hosted control over data", slug: "n8n" },
       { name: "Zapier", note: "Fast, reliable connections between everyday tools", slug: "zapier" },
+      { name: "GoHighLevel", note: "All-in-one CRM, funnel and follow-up automation for agencies", slug: "gohighlevel" },
     ],
   },
   {
