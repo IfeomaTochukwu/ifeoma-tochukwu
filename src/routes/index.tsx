@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ogImageUrl } from "@/lib/site-config";
 import {
   ArrowUpRight,
   Compass,
@@ -36,6 +37,8 @@ export const Route = createFileRoute("/")({
         content:
           "Automation systems that quietly handle the repetitive work, so your team spends its hours on the work that grows the business.",
       },
+      { property: "og:image", content: ogImageUrl },
+      { name: "twitter:image", content: ogImageUrl },
     ],
   }),
   component: Home,

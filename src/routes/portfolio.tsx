@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { ogImageUrl } from "@/lib/site-config";
 import appointmentShot from "@/assets/appointment-booking-workflow.jpg.asset.json";
 import paymentShot from "@/assets/payment-followup-workflow.jpg.asset.json";
 import enquiryShot from "@/assets/enquiry-management-workflow.jpg.asset.json";
@@ -28,6 +29,8 @@ export const Route = createFileRoute("/portfolio")({
         content:
           "Client onboarding, lead routing and operations reporting rebuilt as automated workflows, with the results.",
       },
+      { property: "og:image", content: ogImageUrl },
+      { name: "twitter:image", content: ogImageUrl },
     ],
   }),
   component: Portfolio,

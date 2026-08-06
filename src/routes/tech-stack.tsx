@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { ogImageUrl } from "@/lib/site-config";
 import { Braces, Globe, Hash, Webhook } from "lucide-react";
 import { ClosingCTA, PageHero, Section, SectionHeading } from "@/components/ui-bits";
 import gohighlevelLogo from "@/assets/gohighlevel-logo.png.asset.json";
@@ -23,6 +24,8 @@ export const Route = createFileRoute("/tech-stack")({
         content:
           "The automation platforms, data tools and APIs I use to connect the systems businesses already rely on.",
       },
+      { property: "og:image", content: ogImageUrl },
+      { name: "twitter:image", content: ogImageUrl },
     ],
   }),
   component: TechStack,
