@@ -32,7 +32,7 @@
   --color-ring: var(--ring);
   --color-sand: var(--sand);
   --color-clay: var(--clay);
-  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --shadow-soft: 0 1px 2px oklch(0.22 0.05 255 / 0.04), 0 10px 24px -14px oklch(0.22 0.05 255 / 0.16);
   --shadow-lift:
@@ -41,7 +41,7 @@
 }
 
 :root {
-  --radius: 1rem;
+  --radius: 0.65rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.19 0.03 258);
   --card: oklch(1 0 0);
@@ -91,15 +91,16 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    font-weight: 400;
-    letter-spacing: -0.03em;
-    font-variation-settings: "SOFT" 30, "WONK" 1;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.12;
     text-wrap: balance;
   }
 
   h1 {
-    letter-spacing: -0.04em;
-    line-height: 1.02;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.06;
   }
 
   p {
@@ -120,22 +121,13 @@
 }
 
 @utility eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-size: 0.68rem;
-  letter-spacing: 0.22em;
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--primary);
-  font-weight: 600;
-
-  &::before {
-    content: "";
-    width: 1.4rem;
-    height: 1px;
-    background: currentColor;
-    opacity: 0.6;
-  }
+  font-weight: 700;
 }
 
 @utility text-gradient-warm {
@@ -188,7 +180,7 @@
 @utility card-premium {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(180deg, var(--card) 0%, color-mix(in oklab, var(--sand) 70%, var(--card)) 100%);
+  background: var(--card);
   border: 1px solid var(--border);
   border-radius: var(--radius-2xl);
   box-shadow: var(--shadow-soft);
