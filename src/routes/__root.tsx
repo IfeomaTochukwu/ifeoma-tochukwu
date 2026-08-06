@@ -14,6 +14,8 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { ChatWidget } from "@/components/chat-widget";
+import { WhatsAppFab } from "@/components/whatsapp-fab";
+
 
 
 function NotFoundComponent() {
@@ -141,6 +143,8 @@ function RootComponent() {
       </main>
       <SiteFooter />
       <ChatWidget />
+      <WhatsAppFab />
+
     </QueryClientProvider>
 
   );
