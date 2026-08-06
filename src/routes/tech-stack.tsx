@@ -54,9 +54,34 @@ const groups: { label: string; items: Tool[] }[] = [
     ],
   },
   {
+    label: "Project management",
+    items: [
+      { name: "Asana", note: "Auto-created tasks, owners and due dates from real triggers", slug: "asana" },
+      { name: "ClickUp", note: "Status syncing and progress updates without manual chasing", slug: "clickup" },
+      { name: "Trello", note: "Card movement driven by form entries and approvals", slug: "trello" },
+      { name: "Notion", note: "Living databases that update themselves as work happens", slug: "notion" },
+      { name: "Monday.com", note: "Board automation for pipelines, onboarding and delivery", icon: LayoutGrid },
+      { name: "Jira", note: "Ticket creation and hand-offs between tools and teams", slug: "jira" },
+    ],
+  },
+  {
+    label: "CRM & customer tools",
+    items: [
+      { name: "HubSpot", note: "Lead capture, deal stages and follow-up sequences", slug: "hubspot" },
+      { name: "Salesforce", note: "Record syncing and pipeline updates across systems", icon: Building2 },
+      { name: "Pipedrive", note: "Deal creation and activity logging straight from workflows", icon: Users },
+      { name: "Zoho", note: "CRM and business apps wired into the rest of the stack", slug: "zoho" },
+      { name: "Calendly", note: "Bookings that trigger reminders, records and prep work", slug: "calendly" },
+      { name: "Stripe", note: "Payment events driving invoices, follow-ups and reporting", slug: "stripe" },
+      { name: "Typeform", note: "Clean intake forms feeding structured data downstream", slug: "typeform" },
+      { name: "Telegram", note: "Instant alerts and lightweight internal notifications", slug: "telegram" },
+    ],
+  },
+  {
     label: "Intelligence & interfaces",
     items: [
       { name: "OpenAI", note: "Summarising, classifying and drafting inside workflows", icon: Sparkles },
+      { name: "JavaScript", note: "Custom code steps for logic no built-in node covers", slug: "javascript" },
       { name: "Webhooks", note: "Real-time triggers between systems", icon: Webhook },
       { name: "REST APIs", note: "Custom connections where no integration exists", icon: Globe },
       { name: "JSON", note: "Clean, predictable data shapes across every step", icon: Braces },
