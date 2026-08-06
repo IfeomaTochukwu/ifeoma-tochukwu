@@ -335,7 +335,7 @@ function Portfolio() {
             >
               <div className="card-premium p-8">
                 <p className="eyebrow">Workflow overview</p>
-                <ol className="mt-6 space-y-4">
+                <ol className="mt-6 grid gap-4 md:grid-cols-2 md:gap-x-10">
                   {cs.overview.map((s, idx) => (
                     <li key={s} className="flex gap-4 text-sm leading-relaxed">
                       <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-[0.7rem] font-medium text-primary ring-1 ring-primary/20">
@@ -376,7 +376,7 @@ function Portfolio() {
             <div className="mt-6 grid gap-6 md:grid-cols-3">
               {cs.impact.map((m) => (
                 <div key={m.label} className="card-premium p-8">
-                  <p className="text-gradient-warm font-display text-[2.6rem] leading-none">
+                  <p className="text-gradient-warm font-display text-[clamp(1.6rem,2.4vw,2.5rem)] leading-[1.1]">
                     {m.value}
                   </p>
                   <p className="mt-4 text-[0.7rem] uppercase tracking-[0.18em] text-muted-foreground">
