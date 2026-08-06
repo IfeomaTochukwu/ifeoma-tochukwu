@@ -1,7 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Braces, Building2, Globe, Hash, LayoutGrid, MessageSquare, Sparkles, Users, Webhook } from "lucide-react";
+import { Braces, Globe, Hash, Webhook } from "lucide-react";
 import { ClosingCTA, PageHero, Section, SectionHeading } from "@/components/ui-bits";
 import gohighlevelLogo from "@/assets/gohighlevel-logo.png.asset.json";
+import slackLogo from "@/assets/slack-logo.png.asset.json";
+import openaiLogo from "@/assets/openai-logo.png.asset.json";
+import salesforceLogo from "@/assets/salesforce-logo.png.asset.json";
+import mondayLogo from "@/assets/monday-logo.png.asset.json";
+import pipedriveLogo from "@/assets/pipedrive-logo.png.asset.json";
 
 export const Route = createFileRoute("/tech-stack")({
   head: () => ({
@@ -50,7 +55,7 @@ const groups: { label: string; items: Tool[] }[] = [
       { name: "Google Sheets", note: "Reporting, reconciliation and lightweight databases", slug: "googlesheets" },
       { name: "Google Drive", note: "Automated folder structures and file handling", slug: "googledrive" },
       { name: "Gmail", note: "Triggered sending, parsing and inbox triage", slug: "gmail" },
-      { name: "Slack", note: "Alerts, approvals and workflow notifications", icon: MessageSquare },
+      { name: "Slack", note: "Alerts, approvals and workflow notifications", logoUrl: slackLogo.url },
     ],
   },
   {
@@ -60,7 +65,7 @@ const groups: { label: string; items: Tool[] }[] = [
       { name: "ClickUp", note: "Status syncing and progress updates without manual chasing", slug: "clickup" },
       { name: "Trello", note: "Card movement driven by form entries and approvals", slug: "trello" },
       { name: "Notion", note: "Living databases that update themselves as work happens", slug: "notion" },
-      { name: "Monday.com", note: "Board automation for pipelines, onboarding and delivery", icon: LayoutGrid },
+      { name: "Monday.com", note: "Board automation for pipelines, onboarding and delivery", logoUrl: mondayLogo.url },
       { name: "Jira", note: "Ticket creation and hand-offs between tools and teams", slug: "jira" },
     ],
   },
@@ -68,8 +73,8 @@ const groups: { label: string; items: Tool[] }[] = [
     label: "CRM & customer tools",
     items: [
       { name: "HubSpot", note: "Lead capture, deal stages and follow-up sequences", slug: "hubspot" },
-      { name: "Salesforce", note: "Record syncing and pipeline updates across systems", icon: Building2 },
-      { name: "Pipedrive", note: "Deal creation and activity logging straight from workflows", icon: Users },
+      { name: "Salesforce", note: "Record syncing and pipeline updates across systems", logoUrl: salesforceLogo.url },
+      { name: "Pipedrive", note: "Deal creation and activity logging straight from workflows", logoUrl: pipedriveLogo.url },
       { name: "Zoho", note: "CRM and business apps wired into the rest of the stack", slug: "zoho" },
       { name: "Calendly", note: "Bookings that trigger reminders, records and prep work", slug: "calendly" },
       { name: "Stripe", note: "Payment events driving invoices, follow-ups and reporting", slug: "stripe" },
@@ -80,7 +85,7 @@ const groups: { label: string; items: Tool[] }[] = [
   {
     label: "Intelligence & interfaces",
     items: [
-      { name: "OpenAI", note: "Summarising, classifying and drafting inside workflows", icon: Sparkles },
+      { name: "OpenAI", note: "Summarising, classifying and drafting inside workflows", logoUrl: openaiLogo.url },
       { name: "JavaScript", note: "Custom code steps for logic no built-in node covers", slug: "javascript" },
       { name: "Webhooks", note: "Real-time triggers between systems", icon: Webhook },
       { name: "REST APIs", note: "Custom connections where no integration exists", icon: Globe },
