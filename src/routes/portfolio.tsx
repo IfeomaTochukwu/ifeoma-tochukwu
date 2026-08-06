@@ -295,18 +295,18 @@ function Portfolio() {
       />
 
       {caseStudies.map((cs, i) => (
-        <Section key={cs.id} id={cs.id} className={i % 2 === 1 ? "bg-sand/60" : ""}>
+        <Section key={cs.id} id={cs.id} className={i % 2 === 1 ? "border-y border-border/60 bg-sand" : ""}>
           <div className="reveal">
-            <div className="flex flex-wrap items-baseline gap-4">
-              <span className="font-display text-sm text-primary">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <span className="text-xs uppercase tracking-[0.16em] text-muted-foreground">
+            <div className="flex flex-wrap items-center gap-5">
+              <span className="index-badge">{String(i + 1).padStart(2, "0")}</span>
+              <span className="text-[0.7rem] uppercase tracking-[0.22em] text-muted-foreground">
                 {cs.client}
               </span>
             </div>
-            <h2 className="mt-5 max-w-3xl text-3xl leading-tight md:text-5xl">{cs.title}</h2>
-            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+            <h2 className="mt-7 max-w-4xl text-[2.1rem] leading-[1.06] md:text-[3.4rem]">
+              {cs.title}
+            </h2>
+            <p className="mt-6 max-w-2xl text-[1.0625rem] leading-[1.75] text-muted-foreground md:text-lg">
               {cs.summary}
             </p>
 
@@ -335,10 +335,10 @@ function Portfolio() {
             >
               <div className="card-premium p-8">
                 <p className="eyebrow">Workflow overview</p>
-                <ol className="mt-6 space-y-4">
+                <ol className="mt-6 grid gap-4 md:grid-cols-2 md:gap-x-10">
                   {cs.overview.map((s, idx) => (
                     <li key={s} className="flex gap-4 text-sm leading-relaxed">
-                      <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-accent text-[0.7rem] text-accent-foreground">
+                      <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-[0.7rem] font-medium text-primary ring-1 ring-primary/20">
                         {idx + 1}
                       </span>
                       <span className="text-muted-foreground">{s}</span>
@@ -347,7 +347,7 @@ function Portfolio() {
                 </ol>
               </div>
               {cs.image ? (
-                <figure className="overflow-hidden rounded-3xl border border-border bg-card p-4 shadow-[var(--shadow-soft)]">
+                <figure className="overflow-hidden rounded-3xl border border-secondary/15 bg-[image:var(--gradient-ink)] p-4 shadow-[var(--shadow-lift)]">
                   <WorkflowImage
                     src={cs.image}
                     alt={cs.imageAlt ?? `${cs.title} workflow`}
@@ -360,7 +360,7 @@ function Portfolio() {
                       className="w-full rounded-2xl object-contain"
                     />
                   </WorkflowImage>
-                  <figcaption className="mt-4 text-center text-xs uppercase tracking-[0.12em] text-muted-foreground">
+                  <figcaption className="mt-4 text-center text-[0.7rem] uppercase tracking-[0.2em] text-secondary-foreground/50">
                     The live workflow, as built
                   </figcaption>
                 </figure>
@@ -376,8 +376,10 @@ function Portfolio() {
             <div className="mt-6 grid gap-6 md:grid-cols-3">
               {cs.impact.map((m) => (
                 <div key={m.label} className="card-premium p-8">
-                  <p className="font-display text-4xl text-clay">{m.value}</p>
-                  <p className="mt-3 text-xs uppercase tracking-[0.12em] text-muted-foreground">
+                  <p className="text-gradient-warm font-display text-[clamp(1.6rem,2.4vw,2.5rem)] leading-[1.1]">
+                    {m.value}
+                  </p>
+                  <p className="mt-4 text-[0.7rem] uppercase tracking-[0.18em] text-muted-foreground">
                     {m.label}
                   </p>
                 </div>
@@ -389,7 +391,10 @@ function Portfolio() {
                 <p className="eyebrow">Key features</p>
                 <ul className="mt-5 space-y-3 text-sm text-muted-foreground">
                   {cs.features.map((f) => (
-                    <li key={f} className="border-l-2 border-primary/40 pl-4 leading-relaxed">
+                    <li
+                      key={f}
+                      className="border-l-2 border-primary/30 pl-4 leading-relaxed transition-colors hover:border-primary"
+                    >
                       {f}
                     </li>
                   ))}
@@ -399,7 +404,10 @@ function Portfolio() {
                 <p className="eyebrow">Results</p>
                 <ul className="mt-5 space-y-3 text-sm text-muted-foreground">
                   {cs.results.map((r) => (
-                    <li key={r} className="border-l-2 border-primary/40 pl-4 leading-relaxed">
+                    <li
+                      key={r}
+                      className="border-l-2 border-primary/30 pl-4 leading-relaxed transition-colors hover:border-primary"
+                    >
                       {r}
                     </li>
                   ))}
@@ -411,7 +419,7 @@ function Portfolio() {
                   {cs.tools.map((t) => (
                     <span
                       key={t}
-                      className="rounded-full border border-border px-3.5 py-1.5 text-xs text-muted-foreground"
+                      className="chip"
                     >
                       {t}
                     </span>
