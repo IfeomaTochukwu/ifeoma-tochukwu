@@ -67,15 +67,15 @@ export function SiteNav() {
 
 
       {open && (
-        <div className="border-t border-border bg-background md:hidden">
+        <div className="border-t border-secondary-foreground/10 bg-secondary md:hidden">
           <div className="shell flex flex-col py-4">
             {links.map((l) => (
               <Link
                 key={l.to}
                 to={l.to}
                 onClick={() => setOpen(false)}
-                className="border-b border-border/60 py-3.5 text-base text-muted-foreground last:border-0"
-                activeProps={{ className: "text-foreground" }}
+                className="border-b border-secondary-foreground/10 py-3.5 text-base text-secondary-foreground/70 last:border-0"
+                activeProps={{ className: "text-secondary-foreground" }}
               >
                 {l.label}
               </Link>
