@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { ogImageUrl } from "@/lib/site-config";
 import { ClosingCTA, PageHero, Section } from "@/components/ui-bits";
 import portraitAsset from "@/assets/portrait-ifeoma.jpg.asset.json";
 
@@ -18,6 +19,8 @@ export const Route = createFileRoute("/about")({
           "A workflow consultant who starts with your process, not a tool, and leaves behind systems your team can actually run.",
       },
     ],
+      { property: "og:image", content: ogImageUrl },
+      { name: "twitter:image", content: ogImageUrl },
   }),
   component: About,
 });

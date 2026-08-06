@@ -37,6 +37,8 @@ export const Route = createFileRoute("/")({
           "Automation systems that quietly handle the repetitive work, so your team spends its hours on the work that grows the business.",
       },
     ],
+      { property: "og:image", content: ogImageUrl },
+      { name: "twitter:image", content: ogImageUrl },
   }),
   component: Home,
 });

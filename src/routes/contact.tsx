@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { ogImageUrl } from "@/lib/site-config";
 import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { ArrowUpRight, Check, Loader2 } from "lucide-react";
@@ -24,6 +25,8 @@ export const Route = createFileRoute("/contact")({
           "Tell me which process is costing your team the most time and I'll tell you honestly whether automation is the right fix.",
       },
     ],
+      { property: "og:image", content: ogImageUrl },
+      { name: "twitter:image", content: ogImageUrl },
   }),
   component: Contact,
 });

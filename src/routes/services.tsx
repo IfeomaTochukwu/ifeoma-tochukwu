@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { ogImageUrl } from "@/lib/site-config";
 import {
   Bot,
   Braces,
@@ -31,6 +32,8 @@ export const Route = createFileRoute("/services")({
           "From a single connected workflow to a full operations rebuild, delivered in stages with documentation your team can use.",
       },
     ],
+      { property: "og:image", content: ogImageUrl },
+      { name: "twitter:image", content: ogImageUrl },
   }),
   component: Services,
 });
