@@ -27,6 +27,8 @@ type Tool = {
   name: string;
   note: string;
   slug?: string;
+  logoUrl?: string;
+  darkBg?: boolean;
   icon?: typeof Webhook;
 };
 
@@ -37,7 +39,7 @@ const groups: { label: string; items: Tool[] }[] = [
       { name: "Make.com", note: "Complex, multi-branch scenarios with visible logic", slug: "make" },
       { name: "n8n", note: "Custom logic and self-hosted control over data", slug: "n8n" },
       { name: "Zapier", note: "Fast, reliable connections between everyday tools", slug: "zapier" },
-      { name: "GoHighLevel", note: "All-in-one CRM, funnel and follow-up automation for agencies", slug: "gohighlevel" },
+      { name: "GoHighLevel", note: "All-in-one CRM, funnel and follow-up automation for agencies", logoUrl: gohighlevelLogo.url, darkBg: true },
     ],
   },
   {
@@ -64,6 +66,16 @@ const groups: { label: string; items: Tool[] }[] = [
 ];
 
 function ToolMark({ tool }: { tool: Tool }) {
+  if (tool.logoUrl) {
+    return (
+      <img
+        src={tool.logoUrl}
+        alt={`${tool.name} logo`}
+        loading="lazy"
+        className="size-8 object-contain"
+      />
+    );
+  }
   if (tool.slug) {
     return (
       <img
