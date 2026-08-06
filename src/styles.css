@@ -34,8 +34,10 @@
   --color-clay: var(--clay);
   --font-display: "Fraunces", ui-serif, Georgia, serif;
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
-  --shadow-soft: 0 1px 2px oklch(0.22 0.05 255 / 0.05), 0 12px 32px -12px oklch(0.22 0.05 255 / 0.14);
-  --shadow-lift: 0 2px 6px oklch(0.22 0.05 255 / 0.07), 0 28px 60px -24px oklch(0.22 0.05 255 / 0.24);
+  --shadow-soft: 0 1px 2px oklch(0.22 0.05 255 / 0.04), 0 10px 24px -14px oklch(0.22 0.05 255 / 0.16);
+  --shadow-lift:
+    0 2px 6px oklch(0.22 0.05 255 / 0.06), 0 34px 70px -28px oklch(0.22 0.05 255 / 0.28);
+  --shadow-glow: 0 18px 46px -18px oklch(0.67 0.19 45 / 0.5);
 }
 
 :root {
@@ -59,8 +61,12 @@
   --border: oklch(0.915 0.008 250);
   --input: oklch(0.915 0.008 250);
   --ring: oklch(0.67 0.19 45);
-  --sand: oklch(0.972 0.006 250);
+  --sand: oklch(0.978 0.006 250);
   --clay: oklch(0.16 0.04 260);
+  --primary-soft: oklch(0.75 0.15 55);
+  --gradient-warm: linear-gradient(115deg, var(--primary) 0%, var(--primary-soft) 100%);
+  --gradient-ink: linear-gradient(160deg, oklch(0.24 0.048 258) 0%, oklch(0.15 0.04 260) 100%);
+  --hairline: color-mix(in oklab, var(--secondary) 10%, transparent);
 }
 
 @layer base {
@@ -72,7 +78,12 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    letter-spacing: -0.006em;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 
   h1,
@@ -81,7 +92,18 @@
   h4 {
     font-family: var(--font-display);
     font-weight: 400;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.03em;
+    font-variation-settings: "SOFT" 30, "WONK" 1;
+    text-wrap: balance;
+  }
+
+  h1 {
+    letter-spacing: -0.04em;
+    line-height: 1.02;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   ::selection {
@@ -98,15 +120,75 @@
 }
 
 @utility eyebrow {
-  font-size: 0.72rem;
-  letter-spacing: 0.18em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--primary);
+  font-weight: 600;
+
+  &::before {
+    content: "";
+    width: 1.4rem;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.6;
+  }
+}
+
+@utility text-gradient-warm {
+  background: var(--gradient-warm);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@utility rule-warm {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--primary) 0%, transparent 70%);
+  opacity: 0.5;
+}
+
+@utility chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in oklab, var(--primary) 22%, var(--border));
+  background: color-mix(in oklab, var(--primary) 6%, transparent);
+  padding: 0.4rem 0.9rem;
+  font-size: 0.75rem;
   font-weight: 500;
+  letter-spacing: 0.01em;
+  color: color-mix(in oklab, var(--secondary) 82%, var(--primary));
+  transition: all 0.3s ease;
+
+  &:hover {
+    border-color: color-mix(in oklab, var(--primary) 55%, transparent);
+    background: color-mix(in oklab, var(--primary) 12%, transparent);
+  }
+}
+
+@utility index-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 9999px;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  color: var(--primary-foreground);
+  background: var(--gradient-warm);
+  box-shadow: var(--shadow-glow);
 }
 
 @utility card-premium {
-  background: var(--card);
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--card) 0%, color-mix(in oklab, var(--sand) 70%, var(--card)) 100%);
   border: 1px solid var(--border);
   border-radius: var(--radius-2xl);
   box-shadow: var(--shadow-soft);
@@ -115,10 +197,24 @@
     box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
     border-color 0.4s ease;
 
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 2px;
+    background: var(--gradient-warm);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
   &:hover {
-    transform: translateY(-4px);
+    transform: translateY(-5px);
     box-shadow: var(--shadow-lift);
-    border-color: color-mix(in oklab, var(--primary) 35%, var(--border));
+    border-color: color-mix(in oklab, var(--primary) 30%, var(--border));
+  }
+
+  &:hover::before {
+    opacity: 1;
   }
 }
 
