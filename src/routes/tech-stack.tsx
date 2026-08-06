@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Braces, Globe, Hash, MessageSquare, Sparkles, Webhook } from "lucide-react";
 import { ClosingCTA, PageHero, Section, SectionHeading } from "@/components/ui-bits";
+import gohighlevelLogo from "@/assets/gohighlevel-logo.png.asset.json";
 
 export const Route = createFileRoute("/tech-stack")({
   head: () => ({
@@ -9,7 +10,7 @@ export const Route = createFileRoute("/tech-stack")({
       {
         name: "description",
         content:
-          "Make.com, n8n, Zapier, Airtable, Google Workspace, Slack, OpenAI, webhooks and REST APIs are the tools behind the automation systems I build.",
+          "Make.com, n8n, Zapier, GoHighLevel, Airtable, Google Workspace, Slack, OpenAI, webhooks and REST APIs are the tools behind the automation systems I build.",
       },
       { property: "og:title", content: "Tech Stack | Ifeoma Ossai Tochukwu" },
       {
