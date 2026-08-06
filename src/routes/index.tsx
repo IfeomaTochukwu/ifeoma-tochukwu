@@ -186,14 +186,15 @@ function Home() {
           <div className="max-w-3xl">
             <p className="eyebrow">AI Automation Specialist · Workflow Consultant</p>
             <h1 className="mt-6 text-4xl leading-[1.03] md:text-6xl lg:text-[4.2rem]">
-              Helping Businesses Work Smarter Through AI-Powered Automation
+              Helping Businesses Work Smarter Through{" "}
+              <span className="text-primary">AI-Powered Automation</span>
             </h1>
             <p className="mt-7 max-w-2xl text-lg leading-relaxed text-secondary-foreground/70">
               I'm Ifeoma Ossai Tochukwu, an AI Automation Specialist. I work with businesses to
-              simplify the way they operate by replacing repetitive processes with intelligent
-              automation. Whether it's capturing leads, managing client onboarding, or connecting
-              everyday business tools, I build reliable systems that save time and keep operations
-              running smoothly.
+              simplify the way they operate by replacing repetitive processes with{" "}
+              <span className="text-primary">intelligent automation</span>. Whether it's capturing
+              leads, managing client onboarding, or connecting everyday business tools, I build
+              reliable systems that save time and keep operations running smoothly.
             </p>
             <div className="mt-10 flex flex-wrap items-center gap-4">
               <CTAButton to="/portfolio">Explore my work</CTAButton>
