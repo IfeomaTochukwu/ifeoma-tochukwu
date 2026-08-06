@@ -143,7 +143,7 @@ function RootComponent() {
       </main>
       <SiteFooter />
       <ChatWidget />
-      <WhatsAppFab />
+      
 
     </QueryClientProvider>
 
