@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Braces, Globe, Hash, MessageSquare, Sparkles, Webhook } from "lucide-react";
+import { Braces, Building2, Globe, Hash, LayoutGrid, MessageSquare, Sparkles, Users, Webhook } from "lucide-react";
 import { ClosingCTA, PageHero, Section, SectionHeading } from "@/components/ui-bits";
 import gohighlevelLogo from "@/assets/gohighlevel-logo.png.asset.json";
 
