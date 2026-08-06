@@ -180,14 +180,15 @@ function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-sand/60">
-        <div className="shell relative pb-16 pt-20 md:pt-28">
+      <section className="relative overflow-hidden bg-secondary text-secondary-foreground">
+        <div className="pointer-events-none absolute -right-32 -top-40 size-[34rem] rounded-full bg-primary/20 blur-3xl" />
+        <div className="shell relative pb-20 pt-20 md:pt-28">
           <div className="max-w-3xl">
             <p className="eyebrow">AI Automation Specialist · Workflow Consultant</p>
             <h1 className="mt-6 text-4xl leading-[1.03] md:text-6xl lg:text-[4.2rem]">
               Helping Businesses Work Smarter Through AI-Powered Automation
             </h1>
-            <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+            <p className="mt-7 max-w-2xl text-lg leading-relaxed text-secondary-foreground/70">
               I'm Ifeoma Ossai Tochukwu, an AI Automation Specialist. I work with businesses to
               simplify the way they operate by replacing repetitive processes with intelligent
               automation. Whether it's capturing leads, managing client onboarding, or connecting
@@ -196,23 +197,26 @@ function Home() {
             </p>
             <div className="mt-10 flex flex-wrap items-center gap-4">
               <CTAButton to="/portfolio">Explore my work</CTAButton>
-              <CTAButton to="/services" variant="ghost">
+              <Link
+                to="/services"
+                className="inline-flex items-center gap-2 rounded-full border border-secondary-foreground/25 px-7 py-3.5 text-sm text-secondary-foreground transition-colors duration-300 hover:border-primary hover:text-primary"
+              >
                 See how I help
-              </CTAButton>
+              </Link>
             </div>
           </div>
 
-          <dl className="mt-14 grid max-w-2xl grid-cols-3 gap-px overflow-hidden rounded-2xl border border-border bg-border">
+          <dl className="mt-14 grid max-w-2xl grid-cols-3 gap-px overflow-hidden rounded-2xl border border-secondary-foreground/15 bg-secondary-foreground/15">
             {[
               ["15+", "Workflows Built"],
               ["10+", "Business Systems Integrated"],
               ["100%", "Custom Solutions"],
             ].map(([n, l]) => (
-              <div key={l} className="bg-background px-5 py-6 sm:px-7 sm:py-7">
-                <dt className="font-display text-3xl leading-none text-clay md:text-4xl lg:text-5xl">
+              <div key={l} className="bg-secondary px-5 py-6 sm:px-7 sm:py-7">
+                <dt className="font-display text-3xl leading-none text-primary md:text-4xl lg:text-5xl">
                   {n}
                 </dt>
-                <dd className="mt-3 text-[0.7rem] uppercase leading-relaxed tracking-[0.12em] text-muted-foreground">
+                <dd className="mt-3 text-[0.7rem] uppercase leading-relaxed tracking-[0.12em] text-secondary-foreground/60">
                   {l}
                 </dd>
               </div>
@@ -221,6 +225,7 @@ function Home() {
 
         </div>
       </section>
+
 
       {/* Featured projects */}
       <Section>
