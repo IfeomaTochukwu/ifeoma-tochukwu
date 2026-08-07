@@ -65,9 +65,8 @@ export async function sendChatMessage(payload: ChatRequest): Promise<string> {
 
   const raw = (await res.text()).trim();
   if (!raw) {
-    throw new Error(
-      "Webhook returned an empty body. In n8n, set the Webhook node's Respond option to 'Using Respond to Webhook Node' and add a Respond to Webhook node returning { \"reply\": \"...\" }.",
-    );
+    console.warn("[chat] webhook returned an empty body");
+    return CHAT_EMPTY_REPLY_FALLBACK;
   }
 
   let data: unknown;
