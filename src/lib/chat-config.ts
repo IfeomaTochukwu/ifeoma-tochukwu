@@ -27,6 +27,26 @@ export type ChatRequest = {
   page: string;
 };
 
+function extractReply(value: unknown): string | undefined {
+  if (typeof value === "string") return value.trim() || undefined;
+  if (Array.isArray(value)) {
+    for (const item of value) {
+      const found = extractReply(item);
+      if (found) return found;
+    }
+    return undefined;
+  }
+  if (value && typeof value === "object") {
+    const obj = value as Record<string, unknown>;
+    for (const key of ["reply", "output", "text", "message", "answer", "response", "content"]) {
+      const found = extractReply(obj[key]);
+      if (found) return found;
+    }
+    if ("json" in obj) return extractReply(obj["json"]);
+  }
+  return undefined;
+}
+
 export async function sendChatMessage(payload: ChatRequest): Promise<string> {
   const res = await fetch(N8N_WEBHOOK_URL, {
     method: "POST",
@@ -36,8 +56,22 @@ export async function sendChatMessage(payload: ChatRequest): Promise<string> {
 
   if (!res.ok) throw new Error(`Webhook responded with ${res.status}`);
 
-  const data = (await res.json()) as { reply?: string } | Array<{ reply?: string }>;
-  const reply = Array.isArray(data) ? data[0]?.reply : data?.reply;
-  if (!reply) throw new Error("No reply in response");
+  const raw = (await res.text()).trim();
+  if (!raw) {
+    throw new Error(
+      "Webhook returned an empty body. In n8n, set the Webhook node's Respond option to 'Using Respond to Webhook Node' and add a Respond to Webhook node returning { \"reply\": \"...\" }.",
+    );
+  }
+
+  let data: unknown;
+  try {
+    data = JSON.parse(raw);
+  } catch {
+    return raw;
+  }
+
+  const reply = extractReply(data);
+  if (!reply) throw new Error(`No reply found in webhook response: ${raw.slice(0, 200)}`);
   return reply;
 }
+

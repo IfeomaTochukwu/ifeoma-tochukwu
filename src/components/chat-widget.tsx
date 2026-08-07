@@ -56,7 +56,9 @@ export function ChatWidget() {
         page: typeof window !== "undefined" ? window.location.pathname : "/",
       });
       setMessages((prev) => [...prev, { id: newId(), role: "assistant", content: reply }]);
-    } catch {
+    } catch (err) {
+      console.error("[chat-widget] send failed:", err);
+
       setMessages((prev) => [
         ...prev,
         {
