@@ -1,7 +1,7 @@
-// Swap this for the final secure HTTPS n8n webhook URL when it is ready.
-// It can also be provided at build time via VITE_N8N_WEBHOOK_URL.
+// Live n8n webhook. Can be overridden at build time via VITE_N8N_WEBHOOK_URL.
 export const N8N_WEBHOOK_URL =
-  (import.meta.env["VITE_N8N_WEBHOOK_URL"] as string | undefined) ?? "N8N_WEBHOOK_URL";
+  (import.meta.env["VITE_N8N_WEBHOOK_URL"] as string | undefined) ??
+  "https://ifeomaautomate.duckdns.org/webhook/website-chat";
 
 export const CHAT_SESSION_STORAGE_KEY = "ifeoma-chat-session-id";
 
