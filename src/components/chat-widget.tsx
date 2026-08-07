@@ -52,7 +52,7 @@ export function ChatWidget() {
     try {
       const reply = await sendChatMessage({
         sessionId: getSessionId(),
-        message: text,
+        chatInput: text,
         page: typeof window !== "undefined" ? window.location.pathname : "/",
       });
       setMessages((prev) => [...prev, { id: newId(), role: "assistant", content: reply }]);
@@ -65,7 +65,7 @@ export function ChatWidget() {
           id: newId(),
           role: "assistant",
           content:
-            "Sorry, I could not reach the assistant just now. Please try again in a moment, or send a note through the contact page and Ifeoma will reply directly.",
+            "I'm having a little trouble connecting right now. Please try again in a moment.",
         },
       ]);
     } finally {

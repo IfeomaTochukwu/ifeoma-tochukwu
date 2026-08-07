@@ -1,7 +1,7 @@
-// Webhook URL for the chat widget. Set via VITE_N8N_WEBHOOK_URL or replace the placeholder below.
+// Production n8n webhook for the chat widget.
 export const N8N_WEBHOOK_URL =
-  (import.meta.env["VITE_N8N_WEBHOOK_URL"] as string | undefined) ??
-  "";
+  (import.meta.env["VITE_N8N_WEBHOOK_URL"] as string | undefined) ||
+  "https://ifeomaautomate.duckdns.org/webhook/website-chat";
 
 export const CHAT_SESSION_STORAGE_KEY = "ifeoma-chat-session-id";
 
@@ -23,7 +23,7 @@ export function getSessionId(): string {
 
 export type ChatRequest = {
   sessionId: string;
-  message: string;
+  chatInput: string;
   page: string;
 };
 
@@ -51,7 +51,11 @@ export async function sendChatMessage(payload: ChatRequest): Promise<string> {
   const res = await fetch(N8N_WEBHOOK_URL, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
+    body: JSON.stringify({
+      sessionId: payload.sessionId,
+      chatInput: payload.chatInput,
+      page: payload.page,
+    }),
   });
 
   if (!res.ok) throw new Error(`Webhook responded with ${res.status}`);
