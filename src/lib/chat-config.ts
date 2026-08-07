@@ -5,6 +5,9 @@ export const N8N_WEBHOOK_URL =
 
 export const CHAT_SESSION_STORAGE_KEY = "ifeoma-chat-session-id";
 
+export const CHAT_EMPTY_REPLY_FALLBACK =
+  "Sorry, I didn't quite catch that one. Could you rephrase it? If you'd like to speak with Ifeoma directly, you can book a free discovery call at https://calendly.com/ifeomaossai01/free-ai-automation-discovery-call";
+
 export const CHAT_WELCOME_MESSAGE =
   "Hi, I'm Ifeoma's automation assistant. Tell me what part of your work still runs on manual steps and I'll point you in the right direction.";
 
@@ -75,7 +78,10 @@ export async function sendChatMessage(payload: ChatRequest): Promise<string> {
   }
 
   const reply = extractReply(data);
-  if (!reply) throw new Error(`No reply found in webhook response: ${raw.slice(0, 200)}`);
+  if (!reply) {
+    console.warn("[chat] empty reply from webhook:", raw.slice(0, 200));
+    return CHAT_EMPTY_REPLY_FALLBACK;
+  }
   return reply;
 }
 
