@@ -40,7 +40,7 @@ export function SiteNav() {
         </Link>
 
         <div className="hidden items-center gap-8 md:flex">
-          {links.slice(1, 5).map((l) => (
+          {links.slice(1, 6).map((l) => (
             <Link
               key={l.to}
               to={l.to}
