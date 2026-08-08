@@ -95,13 +95,9 @@ function About() {
               second cup of coffee.
             </p>
             <p>
-              I'm early in this career and I treat that as an advantage for you. You get my full
-              attention, quick turnaround, and someone who genuinely wants your build to work,
-              because my reputation is being written right now. If your week feels heavier than it
-              should, tell me what it looks like and I'll show you where to start.
+              If your week feels heavier than it should, tell me what it looks like. I'll map it out
+              for free, show you exactly where to start, and you decide what happens next.
             </p>
-
-
           </div>
 
 
