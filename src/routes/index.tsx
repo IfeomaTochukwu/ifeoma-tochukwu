@@ -224,18 +224,15 @@ function Home() {
               </span>
             </p>
             <h1 className="mt-5 max-w-2xl text-[2rem] leading-[1.06] md:text-[2.9rem] lg:text-[3.25rem]">
-              Helping Businesses Work Smarter Through{" "}
+              Custom workflows and AI agents that{" "}
               <span className="block bg-gradient-to-r from-primary to-primary-bright bg-clip-text text-transparent">
-                AI-Powered Automation
+                run your business on autopilot
               </span>
             </h1>
             <p className="mt-6 max-w-xl text-base leading-[1.7] text-secondary-foreground/55">
-              I'm Ifeoma Ossai Tochukwu. I help businesses replace repetitive manual work with{" "}
+              I'm Ifeoma Ossai Tochukwu. I replace the repetitive manual work in your business with{" "}
               <span className="text-primary">intelligent automation</span>, from lead capture to
               client onboarding to the everyday tools that never quite talk to each other.
-            </p>
-            <p className="mt-6 font-display text-base font-extrabold uppercase tracking-[0.04em] text-primary">
-              Automation that runs your busywork.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <CTAButton to="/portfolio">Explore my work</CTAButton>
@@ -249,14 +246,14 @@ function Home() {
             </div>
           </div>
 
-          <dl className="mt-12 grid max-w-2xl grid-cols-3 gap-px overflow-hidden rounded-2xl border border-secondary-foreground/10 bg-secondary-foreground/8">
+          <dl className="mt-12 grid max-w-3xl gap-px overflow-hidden rounded-2xl border border-secondary-foreground/10 bg-secondary-foreground/8 sm:grid-cols-3">
             {[
-              ["15+", "Workflows Built"],
-              ["10+", "Business Systems Integrated"],
-              ["100%", "Custom Solutions"],
+              ["2 to 7 days", "Typical delivery for a single workflow"],
+              ["Within 1 business day", "Reply to every enquiry"],
+              ["Documented", "Walkthrough and handover with every build"],
             ].map(([n, l]) => (
               <div key={l} className="bg-secondary/80 px-6 py-6 backdrop-blur-sm sm:px-7">
-                <dt className="font-display text-3xl leading-none text-primary md:text-4xl">
+                <dt className="font-display text-xl leading-tight text-primary md:text-2xl">
                   {n}
                 </dt>
                 <dd className="mt-3 text-[0.7rem] uppercase leading-relaxed tracking-[0.14em] text-secondary-foreground/50">
@@ -265,6 +262,7 @@ function Home() {
               </div>
             ))}
           </dl>
+
 
         </div>
       </section>
