@@ -47,8 +47,8 @@ function About() {
     <>
       <PageHero
         eyebrow="About"
-        title={<>I build quiet systems that give people their <span className="text-primary">time back</span></>}
-        intro="I'm Ifeoma Ossai Tochukwu, an AI automation specialist working with founders, agencies and operations teams who know their business is running on too much manual effort."
+        title={<>I help teams replace manual work with systems that <span className="text-primary">actually hold up</span></>}
+        intro="I'm Ifeoma Ossai Tochukwu, an AI automation specialist. I build n8n, Make and Zapier workflows and AI agents for founders, agencies and operations teams who are losing ten to twenty hours a week to work a system should be doing."
       />
 
       <Section>
@@ -63,38 +63,40 @@ function About() {
               them. And that's what first pulled me into automation.
             </p>
             <p>
-              I'm Ifeoma, an AI Automation Specialist. I help small businesses and busy teams build
-              systems that handle the repetitive stuff so the people can focus on the parts that
-              actually need a human brain. Lead enquiries, booking confirmations, follow-up emails,
-              candidate screening, order updates. The kind of work that quietly eats your afternoon if
-              nobody stops to ask why.
+              These days that's the whole job. Lead enquiries answered in seconds instead of hours.
+              Bookings confirmed and reminded without anyone touching a calendar. Invoices chased
+              politely until they get paid. CVs screened and ranked before you open your laptop.
+              Orders routed to the right person the moment they land. If a task happens more than
+              twice a week and follows a pattern, it usually doesn't need a person.
             </p>
             <p>
-              My approach is pretty simple. I start by watching how work actually happens in your
-              business, not by throwing tools at the problem. I ask questions that might make you
-              pause: "Why does this email need a person to send it?" "How many times a week does
-              someone retype the same information?" "What breaks when you're on holiday?" Then I build
-              something that removes the friction without removing the human touch.
+              I work in n8n, Make and Zapier, with OpenAI and Claude for the parts that need
+              judgement, and I connect whatever you already pay for: your CRM, your inbox, your
+              sheets, your forms, your payment tool. When something has no native integration, I
+              build the connection with APIs and webhooks rather than telling you it can't be done.
             </p>
             <p>
-              I don't believe in automating everything for the sake of it. Some conversations need a
-              real voice. Some decisions need a real brain. Some clients need to feel like you actually
-              showed up for them, not like a robot did. But the scheduling, sorting, reminding, and
-              copying? That stuff is usually better handled by a calm, reliable system that never
-              forgets, never gets moody, and never needs a second cup of coffee.
+              How I work is simple. We start with a short call about your week, not your tools. I map
+              the process, tell you honestly which parts are worth automating and which are not, then
+              build, test it against real data, and hand it over with documentation and a short video
+              walkthrough. Every build ships with error handling and alerts, so if something breaks
+              you hear it from the system, not from an angry customer.
+            </p>
+            <p>
+              I don't automate everything for the sake of it. Some conversations need a real voice.
+              Some decisions need a real brain. But the scheduling, sorting, reminding and copying is
+              better handled by something calm and reliable that never forgets and never needs a
+              second cup of coffee.
             </p>
             <p>
               What I love most is the moment a client realises they have their time back. They stop
-              checking the same inbox thread at 10pm. They stop chasing people for updates. They stop
-              doing work that a machine could have handled while they slept. That is the part that
-              makes me smile.
-            </p>
-            <p>
-              If your week feels heavier than it should, I can almost guarantee there is at least one
-              task on your plate that does not need to be there. Let's find it and remove it, so you
-              can get back to the work you actually started this business to do.
+              checking the same inbox thread at 10pm. They stop chasing people for updates. If your
+              week feels heavier than it should, there is almost certainly one task on your plate that
+              doesn't need to be there. Tell me what your week looks like and I'll show you where to
+              start.
             </p>
           </div>
+
 
           <div className="space-y-6">
             <div className="overflow-hidden rounded-3xl border border-border bg-card aspect-[3/4]">
