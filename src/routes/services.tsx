@@ -217,6 +217,28 @@ function Services() {
         </div>
       </section>
 
+      <section className="bg-[image:var(--gradient-ink-deep)] py-20 text-secondary-foreground md:py-28">
+        <div className="shell">
+          <p className="eyebrow">
+            <span className="eyebrow-dot" style={{ color: "var(--primary)" }}>My process</span>
+          </p>
+          <h2 className="mt-4 max-w-2xl text-[1.75rem] leading-[1.12] md:text-[2.25rem]">
+            Four steps, <span className="text-primary">no surprises</span> along the way
+          </h2>
+          <div className="mt-14 grid gap-8 md:grid-cols-4">
+            {process.map((p) => (
+              <div key={p.step} className="reveal border-t border-secondary-foreground/12 pt-7">
+                <span className="font-display text-sm font-bold text-primary">{p.step}</span>
+                <h3 className="mt-5 text-xl">{p.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-secondary-foreground/60">
+                  {p.body}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <ClosingCTA
         title={<>Not sure <span className="text-primary">which of these you need</span>?</>}
         body="Describe the problem in your own words. I'll tell you which service fits, or whether something simpler would solve it."
