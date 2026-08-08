@@ -157,7 +157,7 @@ function Services() {
     <>
       <PageHero
         eyebrow="Services"
-        title="Automation, described in the outcomes you actually want"
+        title={<>Automation, described in the <span className="text-primary">outcomes you actually want</span></>}
         intro="You're not buying scenarios and webhooks. You're buying quieter weeks, faster responses, cleaner data and fewer things depending on someone remembering."
       />
 
@@ -178,7 +178,7 @@ function Services() {
         <div className="shell">
           <SectionHeading
             eyebrow="Ways to work together"
-            title="Three shapes of engagement"
+            title={<>Three shapes of <span className="text-primary">engagement</span></>}
             intro="Whichever route you take, you'll know the scope, the sequence and what success looks like before anything is built."
           />
           <div className="mt-14 grid gap-6 md:grid-cols-3">
@@ -194,7 +194,7 @@ function Services() {
       </section>
 
       <ClosingCTA
-        title="Not sure which of these you need?"
+        title={<>Not sure <span className="text-primary">which of these you need</span>?</>}
         body="Describe the problem in your own words. I'll tell you which service fits, or whether something simpler would solve it."
       />
     </>

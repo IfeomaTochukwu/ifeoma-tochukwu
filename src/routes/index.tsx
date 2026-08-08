@@ -261,7 +261,7 @@ function Home() {
       <Section>
         <SectionHeading
           eyebrow="Featured automation projects"
-          title="Systems already running in real businesses"
+          title={<>Systems already running in <span className="text-primary">real businesses</span></>}
           intro="A short look at recent builds. The full case studies walk through the challenge, the workflow and the measured outcome."
         />
         <div className="mt-6 flex justify-center">
@@ -313,7 +313,7 @@ function Home() {
         <div className="shell">
           <SectionHeading
             eyebrow="My services"
-            title="Practical automation, built around how your business actually runs"
+            title={<>Practical automation, built around <span className="text-primary">how your business actually runs</span></>}
             intro="Every engagement starts the same way: understand the process, remove the manual steps, leave behind something your team can trust."
           />
           <div className="mt-14 grid gap-6 sm:grid-cols-2">
@@ -339,7 +339,7 @@ function Home() {
           <div>
             <SectionHeading
               eyebrow="Why work with me"
-              title="Careful systems, clearly explained"
+              title={<>Careful systems, <span className="text-primary">clearly explained</span></>}
               intro="Automation only helps when people trust it. That trust comes from work that is documented, tested and honest about its limits."
             />
             <div className="mt-10 overflow-hidden rounded-3xl border border-border">
@@ -370,7 +370,7 @@ function Home() {
         <div className="shell">
           <p className="eyebrow">My process</p>
           <h2 className="mt-4 max-w-2xl text-3xl leading-tight md:text-5xl">
-            Four steps, no surprises along the way
+            Four steps, <span className="text-primary">no surprises</span> along the way
           </h2>
           <div className="mt-16 grid gap-10 md:grid-cols-4">
             {process.map((p) => (
@@ -390,7 +390,7 @@ function Home() {
       <Section>
         <SectionHeading
           eyebrow="Technologies I use"
-          title="Tools chosen for the job, not for the logo"
+          title={<>Tools chosen for the job, <span className="text-primary">not for the logo</span></>}
           intro="I work across the automation platforms and APIs most businesses already touch, and pick whichever keeps your system simplest to maintain."
         />
         <div className="mt-12 flex flex-wrap gap-3">
@@ -415,7 +415,7 @@ function Home() {
         <div className="shell grid gap-14 lg:grid-cols-[0.8fr_1.2fr]">
           <SectionHeading
             eyebrow="Frequently asked questions"
-            title="The things founders usually ask first"
+            title={<>The things founders usually <span className="text-primary">ask first</span></>}
           />
           <div className="divide-y divide-border">
             {faqs.map((f) => (

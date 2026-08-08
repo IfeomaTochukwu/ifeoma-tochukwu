@@ -47,7 +47,7 @@ function About() {
     <>
       <PageHero
         eyebrow="About"
-        title="I build quiet systems that give people their time back"
+        title={<>I build quiet systems that give people their <span className="text-primary">time back</span></>}
         intro="I'm Ifeoma Ossai Tochukwu, an AI automation specialist working with founders, agencies and operations teams who know their business is running on too much manual effort."
       />
 
@@ -132,7 +132,7 @@ function About() {
       </section>
 
       <ClosingCTA
-        title="If your operations feel heavier than they should, let's talk."
+        title={<>If your operations feel heavier than they should, <span className="text-primary">let's talk</span>.</>}
         body="Tell me what your week looks like and where the time goes. I'll point out what can be automated and what shouldn't be."
       />
     </>

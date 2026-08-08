@@ -314,7 +314,7 @@ function Portfolio() {
     <>
       <PageHero
         eyebrow="Portfolio"
-        title="Automations that actually run"
+        title={<>Automations that <span className="text-primary">actually run</span></>}
         intro="The work covers different business processes, from capturing and managing enquiries to handling bookings, follow-ups, recruitment, sales, and customer communication."
       />
 
