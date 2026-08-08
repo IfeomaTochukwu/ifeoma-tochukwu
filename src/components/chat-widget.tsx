@@ -65,7 +65,7 @@ export function ChatWidget() {
           id: newId(),
           role: "assistant",
           content:
-            "I'm having a little trouble connecting right now. Please try again in a moment.",
+            "I'm having trouble connecting right now. You can fill the enquiry form at /contact and Ifeoma will reach out to you, or book a free discovery call at https://calendly.com/ifeomaossai01/free-ai-automation-discovery-call",
         },
       ]);
     } finally {
