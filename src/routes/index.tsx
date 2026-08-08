@@ -41,6 +41,20 @@ export const Route = createFileRoute("/")({
       { name: "twitter:image", content: ogImageUrl },
       { property: "og:url", content: "https://efficiency-elegance.lovable.app/" },
     ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqs.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        }),
+      },
+    ],
     links: [{ rel: "canonical", href: "https://efficiency-elegance.lovable.app/" }],
   }),
   component: Home,
