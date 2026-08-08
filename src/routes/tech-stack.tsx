@@ -26,9 +26,9 @@ export const Route = createFileRoute("/tech-stack")({
       },
       { property: "og:image", content: ogImageUrl },
       { name: "twitter:image", content: ogImageUrl },
-      { property: "og:url", content: "https://efficiency-elegance.lovable.app/tech-stack" },
+      { property: "og:url", content: "https://ifeoma-tochukwu.lovable.app/tech-stack" },
     ],
-    links: [{ rel: "canonical", href: "https://efficiency-elegance.lovable.app/tech-stack" }],
+    links: [{ rel: "canonical", href: "https://ifeoma-tochukwu.lovable.app/tech-stack" }],
   }),
   component: TechStack,
 });

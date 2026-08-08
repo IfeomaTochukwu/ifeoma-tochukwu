@@ -28,9 +28,9 @@ export const Route = createFileRoute("/contact")({
       },
       { property: "og:image", content: ogImageUrl },
       { name: "twitter:image", content: ogImageUrl },
-      { property: "og:url", content: "https://efficiency-elegance.lovable.app/contact" },
+      { property: "og:url", content: "https://ifeoma-tochukwu.lovable.app/contact" },
     ],
-    links: [{ rel: "canonical", href: "https://efficiency-elegance.lovable.app/contact" }],
+    links: [{ rel: "canonical", href: "https://ifeoma-tochukwu.lovable.app/contact" }],
   }),
   component: Contact,
 });

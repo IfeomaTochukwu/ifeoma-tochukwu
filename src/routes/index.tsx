@@ -40,7 +40,7 @@ export const Route = createFileRoute("/")({
       },
       { property: "og:image", content: ogImageUrl },
       { name: "twitter:image", content: ogImageUrl },
-      { property: "og:url", content: "https://efficiency-elegance.lovable.app/" },
+      { property: "og:url", content: "https://ifeoma-tochukwu.lovable.app/" },
     ],
     scripts: [
       {
@@ -56,7 +56,7 @@ export const Route = createFileRoute("/")({
         }),
       },
     ],
-    links: [{ rel: "canonical", href: "https://efficiency-elegance.lovable.app/" }],
+    links: [{ rel: "canonical", href: "https://ifeoma-tochukwu.lovable.app/" }],
   }),
   component: Home,
 });

@@ -33,7 +33,7 @@ export const Route = createFileRoute("/services")({
       },
       { property: "og:image", content: ogImageUrl },
       { name: "twitter:image", content: ogImageUrl },
-      { property: "og:url", content: "https://efficiency-elegance.lovable.app/services" },
+      { property: "og:url", content: "https://ifeoma-tochukwu.lovable.app/services" },
     ],
     scripts: [
       {
@@ -45,16 +45,16 @@ export const Route = createFileRoute("/services")({
           provider: {
             "@type": "Person",
             name: "Ifeoma Ossai Tochukwu",
-            url: "https://efficiency-elegance.lovable.app",
+            url: "https://ifeoma-tochukwu.lovable.app",
           },
           areaServed: "Worldwide",
-          url: "https://efficiency-elegance.lovable.app/services",
+          url: "https://ifeoma-tochukwu.lovable.app/services",
           description:
             "Workflow automation, CRM and lead management, email automation, API integrations and automation consulting.",
         }),
       },
     ],
-    links: [{ rel: "canonical", href: "https://efficiency-elegance.lovable.app/services" }],
+    links: [{ rel: "canonical", href: "https://ifeoma-tochukwu.lovable.app/services" }],
   }),
   component: Services,
 });

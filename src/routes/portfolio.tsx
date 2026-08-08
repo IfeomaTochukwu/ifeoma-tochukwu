@@ -31,7 +31,7 @@ export const Route = createFileRoute("/portfolio")({
       },
       { property: "og:image", content: ogImageUrl },
       { name: "twitter:image", content: ogImageUrl },
-      { property: "og:url", content: "https://efficiency-elegance.lovable.app/portfolio" },
+      { property: "og:url", content: "https://ifeoma-tochukwu.lovable.app/portfolio" },
     ],
     scripts: [
       {
@@ -40,7 +40,7 @@ export const Route = createFileRoute("/portfolio")({
           "@context": "https://schema.org",
           "@type": "CollectionPage",
           name: "Automation case studies",
-          url: "https://efficiency-elegance.lovable.app/portfolio",
+          url: "https://ifeoma-tochukwu.lovable.app/portfolio",
           description:
             "Automation case studies covering the business challenge, workflow design, tools used and measured impact.",
           hasPart: caseStudies.map((c) => ({
@@ -52,7 +52,7 @@ export const Route = createFileRoute("/portfolio")({
         }),
       },
     ],
-    links: [{ rel: "canonical", href: "https://efficiency-elegance.lovable.app/portfolio" }],
+    links: [{ rel: "canonical", href: "https://ifeoma-tochukwu.lovable.app/portfolio" }],
   }),
   component: Portfolio,
 });
