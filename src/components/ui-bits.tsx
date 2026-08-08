@@ -13,7 +13,7 @@ export function Section({
   id?: string;
 }) {
   return (
-    <section id={id} className={`py-28 md:py-40 ${className}`}>
+    <section id={id} className={`py-20 md:py-28 ${className}`}>
       <div className="shell">{children}</div>
     </section>
   );
@@ -100,7 +100,7 @@ export function PageHero({
       <div className="pointer-events-none absolute -right-32 -top-40 size-[38rem] rounded-full bg-primary/15 blur-[140px]" />
       <div className="pointer-events-none absolute -bottom-48 -left-24 size-[28rem] rounded-full bg-primary/8 blur-[120px]" />
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[image:var(--gradient-warm)] opacity-40" />
-      <div className="shell relative py-28 md:py-36">
+      <div className="shell relative py-20 md:py-24">
         <p className="eyebrow">
           <span className="eyebrow-dot" style={{ color: "var(--primary)" }}>{eyebrow}</span>
         </p>
@@ -121,9 +121,9 @@ export function ClosingCTA({
   body?: string;
 }) {
   return (
-    <section className="py-28 md:py-40">
+    <section className="py-20 md:py-28">
       <div className="shell">
-        <div className="reveal relative overflow-hidden rounded-[2rem] border border-primary/12 bg-[image:var(--gradient-ink-deep)] px-8 py-24 text-secondary-foreground shadow-[var(--shadow-lift)] md:px-24 md:py-28">
+        <div className="reveal relative overflow-hidden rounded-[2rem] border border-primary/12 bg-[image:var(--gradient-ink-deep)] px-8 py-16 text-secondary-foreground shadow-[var(--shadow-lift)] md:px-16 md:py-20">
           <div className="pointer-events-none absolute -right-24 -top-24 size-[30rem] rounded-full bg-primary/20 blur-[130px]" />
           <div className="pointer-events-none absolute -bottom-32 -left-20 size-[24rem] rounded-full bg-primary/8 blur-[110px]" />
           <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[image:var(--gradient-warm)] opacity-60" />

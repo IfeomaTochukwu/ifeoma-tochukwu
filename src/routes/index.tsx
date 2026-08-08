@@ -324,7 +324,7 @@ function Home() {
       </Section>
 
       {/* Services */}
-      <section className="bg-sand/50 py-28 md:py-40">
+      <section className="bg-sand/50 py-20 md:py-28">
         <div className="shell">
           <SectionHeading
             eyebrow="My services"
@@ -383,7 +383,7 @@ function Home() {
       </Section>
 
       {/* Process */}
-      <section className="bg-[image:var(--gradient-ink-deep)] py-28 text-secondary-foreground md:py-40">
+      <section className="bg-[image:var(--gradient-ink-deep)] py-20 text-secondary-foreground md:py-28">
         <div className="shell">
           <p className="eyebrow">
             <span className="eyebrow-dot" style={{ color: "var(--primary)" }}>My process</span>
@@ -430,7 +430,7 @@ function Home() {
       </Section>
 
       {/* FAQ */}
-      <section className="bg-sand/50 py-28 md:py-40">
+      <section className="bg-sand/50 py-20 md:py-28">
         <div className="shell grid gap-16 lg:grid-cols-[0.8fr_1.2fr]">
           <SectionHeading
             eyebrow="Frequently asked questions"

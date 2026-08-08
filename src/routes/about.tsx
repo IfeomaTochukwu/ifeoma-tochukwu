@@ -122,7 +122,7 @@ function About() {
         </div>
       </Section>
 
-      <section className="bg-sand/50 py-28 md:py-40">
+      <section className="bg-sand/50 py-20 md:py-28">
         <div className="shell">
           <h2 className="text-[2rem] md:text-[2.5rem]">How I <span className="text-primary">work</span></h2>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
