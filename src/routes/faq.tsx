@@ -111,7 +111,7 @@ function FaqPage() {
               Reach out and I'll respond within one business day.
             </p>
             <a
-              href={site.calendlyUrl}
+              href="https://calendly.com/ifeomaossai01/free-ai-automation-discovery-call"
               target="_blank"
               rel="noopener noreferrer external"
               className="mt-5 inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 font-display text-sm font-semibold text-primary-foreground transition-all duration-300 hover:brightness-110"
