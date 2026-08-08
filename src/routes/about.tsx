@@ -52,7 +52,7 @@ function About() {
       />
 
       <Section>
-        <div className="grid gap-16 lg:grid-cols-[1.15fr_0.85fr]">
+        <div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr]">
           <div className="space-y-7 text-lg leading-relaxed text-muted-foreground">
             <p>
               I build automated workflows and AI agents for small teams that are still running on
@@ -122,9 +122,9 @@ function About() {
         </div>
       </Section>
 
-      <section className="bg-sand/50 py-28 md:py-40">
+      <section className="bg-sand/50 py-20 md:py-28">
         <div className="shell">
-          <h2 className="text-[2rem] md:text-[2.5rem]">How I <span className="text-primary">work</span></h2>
+          <h2 className="text-[1.75rem] md:text-[2.25rem]">How I <span className="text-primary">work</span></h2>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
           {values.map((v) => (
             <div key={v.title} className="card-premium reveal p-8">
