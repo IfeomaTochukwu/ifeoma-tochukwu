@@ -175,7 +175,7 @@ function Services() {
         </div>
       </Section>
 
-      <section className="bg-sand/60 py-24 md:py-32">
+      <section className="bg-sand/50 py-28 md:py-40">
         <div className="shell">
           <SectionHeading
             eyebrow="Ways to work together"
