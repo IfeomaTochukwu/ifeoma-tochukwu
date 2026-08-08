@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ChevronDown, MessagesSquare } from "lucide-react";
-import { ogImageUrl, site } from "@/lib/site-config";
+import { ogImageUrl } from "@/lib/site-config";
 import { ClosingCTA, PageHero, Section } from "@/components/ui-bits";
 
 const faqs = [
