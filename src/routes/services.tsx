@@ -152,6 +152,29 @@ const engagements = [
   },
 ];
 
+const process = [
+  {
+    step: "01",
+    title: "Discovery",
+    body: "A focused conversation about where the friction is, what it costs you, and which processes are worth automating first.",
+  },
+  {
+    step: "02",
+    title: "Process mapping",
+    body: "I document the workflow as it exists today, including edge cases, and design the version that runs without manual steps.",
+  },
+  {
+    step: "03",
+    title: "Build & test",
+    body: "The automation is built in stages and tested against real data until it behaves correctly, including when things go wrong.",
+  },
+  {
+    step: "04",
+    title: "Handover & support",
+    body: "Documentation, a walkthrough with your team, and a support window while the system settles into daily use.",
+  },
+];
+
 function Services() {
   return (
     <>
@@ -188,6 +211,28 @@ function Services() {
                 <p className="eyebrow">{e.fit}</p>
                 <h3 className="mt-4 text-2xl">{e.name}</h3>
                 <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{e.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-[image:var(--gradient-ink-deep)] py-20 text-secondary-foreground md:py-28">
+        <div className="shell">
+          <p className="eyebrow">
+            <span className="eyebrow-dot" style={{ color: "var(--primary)" }}>My process</span>
+          </p>
+          <h2 className="mt-4 max-w-2xl text-[1.75rem] leading-[1.12] md:text-[2.25rem]">
+            Four steps, <span className="text-primary">no surprises</span> along the way
+          </h2>
+          <div className="mt-14 grid gap-8 md:grid-cols-4">
+            {process.map((p) => (
+              <div key={p.step} className="reveal border-t border-secondary-foreground/12 pt-7">
+                <span className="font-display text-sm font-bold text-primary">{p.step}</span>
+                <h3 className="mt-5 text-xl">{p.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-secondary-foreground/60">
+                  {p.body}
+                </p>
               </div>
             ))}
           </div>
