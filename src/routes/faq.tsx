@@ -72,7 +72,7 @@ export const Route = createFileRoute("/faq")({
       },
       { property: "og:image", content: ogImageUrl },
       { name: "twitter:image", content: ogImageUrl },
-      { property: "og:url", content: "https://efficiency-elegance.lovable.app/faq" },
+      { property: "og:url", content: "https://ifeoma-tochukwu.lovable.app/faq" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -90,7 +90,7 @@ export const Route = createFileRoute("/faq")({
         }),
       },
     ],
-    links: [{ rel: "canonical", href: "https://efficiency-elegance.lovable.app/faq" }],
+    links: [{ rel: "canonical", href: "https://ifeoma-tochukwu.lovable.app/faq" }],
   }),
   component: FaqPage,
 });

@@ -3,7 +3,6 @@ import { ogImageUrl } from "@/lib/site-config";
 import {
   ArrowUpRight,
   Compass,
-  GitBranch,
   Handshake,
   Layers,
   LineChart,
@@ -40,23 +39,9 @@ export const Route = createFileRoute("/")({
       },
       { property: "og:image", content: ogImageUrl },
       { name: "twitter:image", content: ogImageUrl },
-      { property: "og:url", content: "https://efficiency-elegance.lovable.app/" },
+      { property: "og:url", content: "https://ifeoma-tochukwu.lovable.app/" },
     ],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: faqs.map((f) => ({
-            "@type": "Question",
-            name: f.q,
-            acceptedAnswer: { "@type": "Answer", text: f.a },
-          })),
-        }),
-      },
-    ],
-    links: [{ rel: "canonical", href: "https://efficiency-elegance.lovable.app/" }],
+    links: [{ rel: "canonical", href: "https://ifeoma-tochukwu.lovable.app/" }],
   }),
   component: Home,
 });
@@ -173,33 +158,6 @@ const stack = [
   "JSON",
 ];
 
-const faqs = [
-  {
-    q: "How long does a project usually take?",
-    a: "A simple two-app workflow is usually delivered in 1 to 3 days. A multi-step workflow connecting several tools with AI steps and error handling takes 4 to 7 days. A larger operations build across several departments runs 2 to 4 weeks, delivered in stages so you see value early.",
-  },
-  {
-    q: "What do you need from me to get started?",
-    a: "A clear picture of the outcome you want, a quick walkthrough of how the process runs today, and access to the tools involved. If you are not sure what you need, just describe the problem in plain English and I will map the workflow for you before anything is built.",
-  },
-  {
-    q: "I have never used n8n or automation tools before. Is that a problem?",
-    a: "Not at all. I build, test and hand everything over with documentation and a short video walkthrough, so you can run, monitor and adjust it without a technical background.",
-  },
-  {
-    q: "Do I need to change the tools my team already uses?",
-    a: "Almost never. Most of my work connects the tools you have. If something genuinely cannot do what you need, I will say so and explain the trade-offs before anything is replaced.",
-  },
-  {
-    q: "What happens if an automation breaks?",
-    a: "Every build includes error handling, retries and alerts, so failures surface immediately rather than silently. You will know something needs attention before your customers do.",
-  },
-  {
-    q: "Is my business data safe?",
-    a: "Automations run inside your own accounts and workspaces wherever possible, with access scoped to only what a workflow needs. I document every connection so you always know what talks to what.",
-  },
-];
-
 
 function Home() {
   return (
@@ -224,18 +182,15 @@ function Home() {
               </span>
             </p>
             <h1 className="mt-5 max-w-2xl text-[2rem] leading-[1.06] md:text-[2.9rem] lg:text-[3.25rem]">
-              Helping Businesses Work Smarter Through{" "}
+              Custom workflows and AI agents that{" "}
               <span className="block bg-gradient-to-r from-primary to-primary-bright bg-clip-text text-transparent">
-                AI-Powered Automation
+                run your business on autopilot
               </span>
             </h1>
             <p className="mt-6 max-w-xl text-base leading-[1.7] text-secondary-foreground/55">
-              I'm Ifeoma Ossai Tochukwu. I help businesses replace repetitive manual work with{" "}
+              I'm Ifeoma Ossai Tochukwu. I replace the repetitive manual work in your business with{" "}
               <span className="text-primary">intelligent automation</span>, from lead capture to
               client onboarding to the everyday tools that never quite talk to each other.
-            </p>
-            <p className="mt-6 font-display text-base font-extrabold uppercase tracking-[0.04em] text-primary">
-              Automation that runs your busywork.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <CTAButton to="/portfolio">Explore my work</CTAButton>
@@ -249,14 +204,14 @@ function Home() {
             </div>
           </div>
 
-          <dl className="mt-12 grid max-w-2xl grid-cols-3 gap-px overflow-hidden rounded-2xl border border-secondary-foreground/10 bg-secondary-foreground/8">
+          <dl className="mt-12 grid max-w-3xl gap-px overflow-hidden rounded-2xl border border-secondary-foreground/10 bg-secondary-foreground/8 sm:grid-cols-3">
             {[
-              ["15+", "Workflows Built"],
-              ["10+", "Business Systems Integrated"],
-              ["100%", "Custom Solutions"],
+              ["2 to 7 days", "Typical delivery for a single workflow"],
+              ["Within 1 business day", "Reply to every enquiry"],
+              ["Documented", "Walkthrough and handover with every build"],
             ].map(([n, l]) => (
               <div key={l} className="bg-secondary/80 px-6 py-6 backdrop-blur-sm sm:px-7">
-                <dt className="font-display text-3xl leading-none text-primary md:text-4xl">
+                <dt className="font-display text-xl leading-tight text-primary md:text-2xl">
                   {n}
                 </dt>
                 <dd className="mt-3 text-[0.7rem] uppercase leading-relaxed tracking-[0.14em] text-secondary-foreground/50">
@@ -265,6 +220,7 @@ function Home() {
               </div>
             ))}
           </dl>
+
 
         </div>
       </section>
@@ -404,51 +360,36 @@ function Home() {
       </section>
 
       {/* Tech */}
-      <Section>
-        <SectionHeading
-          eyebrow="Technologies I use"
-          title={<>Tools chosen for the job, <span className="text-primary">not for the logo</span></>}
-          intro="I work across the automation platforms and APIs most businesses already touch, and pick whichever keeps your system simplest to maintain."
-        />
-        <div className="mt-10 flex flex-wrap gap-3">
-          {stack.map((t) => (
-            <span
-              key={t}
-              className="rounded-full border border-border bg-card px-5 py-2.5 text-sm text-muted-foreground transition-all duration-300 hover:-translate-y-0.5 hover:border-primary hover:text-foreground hover:shadow-[var(--shadow-soft)]"
-            >
-              {t}
-            </span>
-          ))}
-        </div>
-        <div className="mt-12">
-          <CTAButton to="/tech-stack" variant="ghost">
-            Explore the full stack
-          </CTAButton>
-        </div>
-      </Section>
-
-      {/* FAQ */}
       <section className="bg-sand/50 py-20 md:py-28">
-        <div className="shell grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+        <div className="shell grid items-center gap-12 lg:grid-cols-[0.85fr_1.15fr]">
           <SectionHeading
-            eyebrow="Frequently asked questions"
-            title={<>The things founders usually <span className="text-primary">ask first</span></>}
+            eyebrow="Technologies I use"
+            title={<>Tools chosen for the job, <span className="text-primary">not for the logo</span></>}
+            intro="I work across the automation platforms and APIs most businesses already touch, and pick whichever keeps your system simplest to maintain."
           />
-          <div className="divide-y divide-border">
-            {faqs.map((f) => (
-              <details key={f.q} className="group py-7">
-                <summary className="flex cursor-pointer list-none items-start justify-between gap-6 text-lg transition-colors group-hover:text-primary">
-                  <span className="font-display font-semibold">{f.q}</span>
-                  <GitBranch className="mt-1 size-4 shrink-0 text-primary transition-transform duration-400 group-open:rotate-90" />
-                </summary>
-                <p className="mt-5 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-                  {f.a}
-                </p>
-              </details>
-            ))}
+          <div>
+            <div className="flex flex-wrap gap-3">
+              {stack.map((t) => (
+                <span
+                  key={t}
+                  className="rounded-full border border-border bg-card px-5 py-2.5 text-sm text-muted-foreground transition-all duration-300 hover:-translate-y-0.5 hover:border-primary hover:text-foreground hover:shadow-[var(--shadow-soft)]"
+                >
+                  {t}
+                </span>
+              ))}
+            </div>
+            <div className="mt-10 flex flex-wrap gap-4">
+              <CTAButton to="/tech-stack" variant="ghost">
+                Explore the full stack
+              </CTAButton>
+              <CTAButton to="/faq" variant="ghost">
+                Read the FAQ
+              </CTAButton>
+            </div>
           </div>
         </div>
       </section>
+
 
       <ClosingCTA />
     </>

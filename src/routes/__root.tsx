@@ -117,10 +117,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "@graph": [
             {
               "@type": "Person",
-              "@id": "https://efficiency-elegance.lovable.app/#person",
+              "@id": "https://ifeoma-tochukwu.lovable.app/#person",
               name: "Ifeoma Ossai Tochukwu",
               jobTitle: "AI Automation Specialist and Workflow Consultant",
-              url: "https://efficiency-elegance.lovable.app",
+              url: "https://ifeoma-tochukwu.lovable.app",
               email: "mailto:ifeomaossai01@gmail.com",
               telephone: "+2348101791759",
               sameAs: [
@@ -139,10 +139,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
             },
             {
               "@type": "WebSite",
-              "@id": "https://efficiency-elegance.lovable.app/#website",
-              url: "https://efficiency-elegance.lovable.app",
+              "@id": "https://ifeoma-tochukwu.lovable.app/#website",
+              url: "https://ifeoma-tochukwu.lovable.app",
               name: "Ifeoma Ossai Tochukwu | AI Automation Specialist",
-              publisher: { "@id": "https://efficiency-elegance.lovable.app/#person" },
+              publisher: { "@id": "https://ifeoma-tochukwu.lovable.app/#person" },
             },
           ],
         }),
