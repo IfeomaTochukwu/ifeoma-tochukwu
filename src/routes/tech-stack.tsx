@@ -130,7 +130,7 @@ function TechStack() {
     <>
       <PageHero
         eyebrow="Tech stack"
-        title="The tools behind the systems"
+        title={<>The tools behind the <span className="text-primary">systems</span></>}
         intro="I choose platforms based on what your workflow needs and what your team can maintain, not on preference. Here's what I work with most."
       />
 
@@ -155,7 +155,7 @@ function TechStack() {
 
 
       <ClosingCTA
-        title="Already using some of these?"
+        title={<>Already using <span className="text-primary">some of these</span>?</>}
         body="Then most of the groundwork is done. Tell me what's in place and I'll show you what could be connected."
       />
     </>

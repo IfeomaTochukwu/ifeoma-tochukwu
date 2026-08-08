@@ -46,7 +46,7 @@ function Contact() {
     <>
       <PageHero
         eyebrow="Contact"
-        title="Let's build a smarter workflow"
+        title={<>Let's build a <span className="text-primary">smarter workflow</span></>}
         intro="Share a few details about what you'd like to automate, and I'll be in touch within one business day."
       />
 
