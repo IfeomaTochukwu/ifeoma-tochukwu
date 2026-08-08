@@ -323,23 +323,25 @@ function Home() {
       </Section>
 
       {/* Services */}
-      <section className="bg-sand/60 py-24 md:py-32">
+      <section className="bg-sand/50 py-28 md:py-40">
         <div className="shell">
           <SectionHeading
             eyebrow="My services"
             title={<>Practical automation, built around <span className="text-primary">how your business actually runs</span></>}
             intro="Every engagement starts the same way: understand the process, remove the manual steps, leave behind something your team can trust."
           />
-          <div className="mt-14 grid gap-6 sm:grid-cols-2">
+          <div className="mt-16 grid gap-6 sm:grid-cols-2">
             {services.map((s) => (
-              <div key={s.title} className="card-premium reveal p-8">
-                <s.icon className="size-6 text-primary" strokeWidth={1.4} />
-                <h3 className="mt-6 text-2xl">{s.title}</h3>
+              <div key={s.title} className="card-premium reveal p-9">
+                <div className="flex size-12 items-center justify-center rounded-xl bg-primary/8">
+                  <s.icon className="size-6 text-primary" strokeWidth={1.4} />
+                </div>
+                <h3 className="mt-7 text-2xl">{s.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{s.body}</p>
               </div>
             ))}
           </div>
-          <div className="mt-10">
+          <div className="mt-12">
             <CTAButton to="/services" variant="ghost">
               See all services
             </CTAButton>
@@ -349,14 +351,14 @@ function Home() {
 
       {/* Why work with me */}
       <Section>
-        <div className="grid gap-16 lg:grid-cols-[0.9fr_1.1fr]">
+        <div className="grid gap-20 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
             <SectionHeading
               eyebrow="Why work with me"
               title={<>Careful systems, <span className="text-primary">clearly explained</span></>}
               intro="Automation only helps when people trust it. That trust comes from work that is documented, tested and honest about its limits."
             />
-            <div className="mt-10 overflow-hidden rounded-3xl border border-border">
+            <div className="mt-12 overflow-hidden rounded-[1.5rem] border border-border shadow-[var(--shadow-soft)]">
               <img
                 src={dashboardArt}
                 alt="Abstract dashboard illustration showing charts and connected nodes"
@@ -369,9 +371,11 @@ function Home() {
           </div>
           <div className="grid gap-6 sm:grid-cols-2">
             {reasons.map((r) => (
-              <div key={r.title} className="card-premium reveal p-7">
-                <r.icon className="size-5 text-primary" strokeWidth={1.4} />
-                <h3 className="mt-5 text-lg">{r.title}</h3>
+              <div key={r.title} className="card-premium reveal p-8">
+                <div className="flex size-10 items-center justify-center rounded-lg bg-primary/8">
+                  <r.icon className="size-5 text-primary" strokeWidth={1.4} />
+                </div>
+                <h3 className="mt-6 text-lg">{r.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{r.body}</p>
               </div>
             ))}
@@ -380,18 +384,20 @@ function Home() {
       </Section>
 
       {/* Process */}
-      <section className="bg-secondary py-24 text-secondary-foreground md:py-32">
+      <section className="bg-[image:var(--gradient-ink-deep)] py-28 text-secondary-foreground md:py-40">
         <div className="shell">
-          <p className="eyebrow">My process</p>
-          <h2 className="mt-4 max-w-2xl text-3xl leading-tight md:text-5xl">
+          <p className="eyebrow">
+            <span className="eyebrow-dot" style={{ color: "var(--primary)" }}>My process</span>
+          </p>
+          <h2 className="mt-5 max-w-2xl text-[2.1rem] leading-[1.05] md:text-[2.9rem]">
             Four steps, <span className="text-primary">no surprises</span> along the way
           </h2>
-          <div className="mt-16 grid gap-10 md:grid-cols-4">
+          <div className="mt-20 grid gap-10 md:grid-cols-4">
             {process.map((p) => (
-              <div key={p.step} className="reveal border-t border-secondary-foreground/20 pt-6">
-                <span className="font-display text-sm text-primary">{p.step}</span>
-                <h3 className="mt-4 text-xl">{p.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-secondary-foreground/70">
+              <div key={p.step} className="reveal border-t border-secondary-foreground/12 pt-7">
+                <span className="font-display text-sm font-bold text-primary">{p.step}</span>
+                <h3 className="mt-5 text-xl">{p.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-secondary-foreground/60">
                   {p.body}
                 </p>
               </div>
