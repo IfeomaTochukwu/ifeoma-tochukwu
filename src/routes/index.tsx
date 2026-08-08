@@ -16,6 +16,7 @@ import enquiryShot from "@/assets/enquiry-management-workflow.jpg.asset.json";
 import resumeShot from "@/assets/resume-screening-workflow.jpg.asset.json";
 
 import dashboardArt from "@/assets/dashboard-abstract.jpg";
+import portraitImg from "@/assets/portrait-ifeoma.jpg.asset.json";
 import { CTAButton, ClosingCTA, Section, SectionHeading } from "@/components/ui-bits";
 import { WorkflowImage } from "@/components/workflow-lightbox";
 
@@ -358,14 +359,12 @@ function Home() {
               title={<>Careful systems, <span className="text-primary">clearly explained</span></>}
               intro="Automation only helps when people trust it. That trust comes from work that is documented, tested and honest about its limits."
             />
-            <div className="mt-12 overflow-hidden rounded-[1.5rem] border border-border shadow-[var(--shadow-soft)]">
+            <div className="card-premium reveal mt-12 overflow-hidden rounded-[1.5rem] border border-border p-0 shadow-[var(--shadow-soft)]">
               <img
-                src={dashboardArt}
-                alt="Abstract dashboard illustration showing charts and connected nodes"
+                src={portraitImg.url}
+                alt="Portrait of Ifeoma Ossai Tochukwu, AI Automation Specialist"
                 loading="lazy"
-                width={1408}
-                height={912}
-                className="w-full object-cover"
+                className="aspect-[4/5] w-full object-cover"
               />
             </div>
           </div>
