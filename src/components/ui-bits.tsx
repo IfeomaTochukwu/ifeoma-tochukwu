@@ -13,7 +13,7 @@ export function Section({
   id?: string;
 }) {
   return (
-    <section id={id} className={`py-24 md:py-32 ${className}`}>
+    <section id={id} className={`py-28 md:py-40 ${className}`}>
       <div className="shell">{children}</div>
     </section>
   );
@@ -34,10 +34,14 @@ export function SectionHeading({
     <div
       className={`reveal max-w-2xl ${align === "center" ? "mx-auto text-center" : ""}`}
     >
-      {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-      <h2 className="mt-4 text-[2rem] md:text-[2.75rem]">{title}</h2>
+      {eyebrow && (
+        <p className={`eyebrow ${align === "center" ? "justify-center" : ""}`}>
+          <span className="eyebrow-dot" style={{ color: "var(--primary)" }}>{eyebrow}</span>
+        </p>
+      )}
+      <h2 className="mt-5 text-[2.1rem] leading-[1.05] md:text-[2.9rem]">{title}</h2>
       {intro && (
-        <p className="mt-6 text-[1.0625rem] leading-[1.75] text-muted-foreground md:text-lg">
+        <p className="mt-7 text-[1.0625rem] leading-[1.75] text-muted-foreground md:text-lg">
           {intro}
         </p>
       )}
