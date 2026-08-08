@@ -413,17 +413,17 @@ function Home() {
           title={<>Tools chosen for the job, <span className="text-primary">not for the logo</span></>}
           intro="I work across the automation platforms and APIs most businesses already touch, and pick whichever keeps your system simplest to maintain."
         />
-        <div className="mt-12 flex flex-wrap gap-3">
+        <div className="mt-14 flex flex-wrap gap-3">
           {stack.map((t) => (
             <span
               key={t}
-              className="rounded-full border border-border bg-card px-5 py-2.5 text-sm text-muted-foreground transition-colors hover:border-primary hover:text-foreground"
+              className="rounded-full border border-border bg-card px-5 py-2.5 text-sm text-muted-foreground transition-all duration-300 hover:-translate-y-0.5 hover:border-primary hover:text-foreground hover:shadow-[var(--shadow-soft)]"
             >
               {t}
             </span>
           ))}
         </div>
-        <div className="mt-10">
+        <div className="mt-12">
           <CTAButton to="/tech-stack" variant="ghost">
             Explore the full stack
           </CTAButton>
