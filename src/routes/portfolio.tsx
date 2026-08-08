@@ -21,7 +21,7 @@ export const Route = createFileRoute("/portfolio")({
       {
         name: "description",
         content:
-          "In-depth automation case studies: the business challenge, the workflow design, the tools used and the measured impact on hours, accuracy and response time.",
+          "Automation case studies: the business challenge, the workflow design, the tools used and the measured impact on hours and response time.",
       },
       { property: "og:title", content: "Automation Case Studies | Ifeoma Ossai Tochukwu" },
       {
@@ -31,7 +31,28 @@ export const Route = createFileRoute("/portfolio")({
       },
       { property: "og:image", content: ogImageUrl },
       { name: "twitter:image", content: ogImageUrl },
+      { property: "og:url", content: "https://efficiency-elegance.lovable.app/portfolio" },
     ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          name: "Automation case studies",
+          url: "https://efficiency-elegance.lovable.app/portfolio",
+          description:
+            "Automation case studies covering the business challenge, workflow design, tools used and measured impact.",
+          hasPart: caseStudies.map((c) => ({
+            "@type": "Article",
+            headline: c.title,
+            description: c.summary,
+            author: { "@type": "Person", name: "Ifeoma Ossai Tochukwu" },
+          })),
+        }),
+      },
+    ],
+    links: [{ rel: "canonical", href: "https://efficiency-elegance.lovable.app/portfolio" }],
   }),
   component: Portfolio,
 });

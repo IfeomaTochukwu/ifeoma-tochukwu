@@ -22,11 +22,11 @@ import { WorkflowImage } from "@/components/workflow-lightbox";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Ifeoma Ossai Tochukwu | AI Automation Specialist & Workflow Consultant" },
+      { title: "Ifeoma Ossai Tochukwu | AI Automation Specialist" },
       {
         name: "description",
         content:
-          "I help founders, agencies and operations teams replace repetitive manual work with dependable automated workflows built in Make.com, n8n, Zapier and the tools you already use.",
+          "I help founders and operations teams replace repetitive manual work with dependable automated workflows in Make.com, n8n and Zapier.",
       },
       {
         property: "og:title",
@@ -39,7 +39,23 @@ export const Route = createFileRoute("/")({
       },
       { property: "og:image", content: ogImageUrl },
       { name: "twitter:image", content: ogImageUrl },
+      { property: "og:url", content: "https://efficiency-elegance.lovable.app/" },
     ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqs.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        }),
+      },
+    ],
+    links: [{ rel: "canonical", href: "https://efficiency-elegance.lovable.app/" }],
   }),
   component: Home,
 });

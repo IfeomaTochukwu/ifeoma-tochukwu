@@ -12,11 +12,11 @@ import pipedriveLogo from "@/assets/pipedrive-logo.png.asset.json";
 export const Route = createFileRoute("/tech-stack")({
   head: () => ({
     meta: [
-      { title: "Tech Stack | Automation Tools I Build With | Ifeoma Ossai Tochukwu" },
+      { title: "Tech Stack | Ifeoma Ossai Tochukwu" },
       {
         name: "description",
         content:
-          "Make.com, n8n, Zapier, GoHighLevel, Airtable, Asana, ClickUp, Notion, HubSpot, Calendly, Stripe, JavaScript and REST APIs: the tools behind the automation systems I build.",
+          "Make.com, n8n, Zapier, GoHighLevel, Airtable, Notion, HubSpot, Stripe, JavaScript and REST APIs: the tools behind the systems I build.",
       },
       { property: "og:title", content: "Tech Stack | Ifeoma Ossai Tochukwu" },
       {
@@ -26,7 +26,9 @@ export const Route = createFileRoute("/tech-stack")({
       },
       { property: "og:image", content: ogImageUrl },
       { name: "twitter:image", content: ogImageUrl },
+      { property: "og:url", content: "https://efficiency-elegance.lovable.app/tech-stack" },
     ],
+    links: [{ rel: "canonical", href: "https://efficiency-elegance.lovable.app/tech-stack" }],
   }),
   component: TechStack,
 });
@@ -103,7 +105,7 @@ function ToolMark({ tool }: { tool: Tool }) {
     return (
       <img
         src={tool.logoUrl}
-        alt={`${tool.name} logo`}
+        alt={tool.name}
         loading="lazy"
         className="size-8 object-contain"
       />
@@ -113,7 +115,7 @@ function ToolMark({ tool }: { tool: Tool }) {
     return (
       <img
         src={`https://cdn.simpleicons.org/${tool.slug}`}
-        alt={`${tool.name} logo`}
+        alt={tool.name}
         loading="lazy"
         className="size-8 object-contain"
       />

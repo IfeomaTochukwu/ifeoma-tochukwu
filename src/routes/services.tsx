@@ -33,7 +33,28 @@ export const Route = createFileRoute("/services")({
       },
       { property: "og:image", content: ogImageUrl },
       { name: "twitter:image", content: ogImageUrl },
+      { property: "og:url", content: "https://efficiency-elegance.lovable.app/services" },
     ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Service",
+          serviceType: "AI workflow automation and integration consulting",
+          provider: {
+            "@type": "Person",
+            name: "Ifeoma Ossai Tochukwu",
+            url: "https://efficiency-elegance.lovable.app",
+          },
+          areaServed: "Worldwide",
+          url: "https://efficiency-elegance.lovable.app/services",
+          description:
+            "Workflow automation, CRM and lead management, email automation, API integrations and automation consulting.",
+        }),
+      },
+    ],
+    links: [{ rel: "canonical", href: "https://efficiency-elegance.lovable.app/services" }],
   }),
   component: Services,
 });

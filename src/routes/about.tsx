@@ -6,7 +6,7 @@ import portraitAsset from "@/assets/portrait-ifeoma.jpg.asset.json";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About Ifeoma Ossai Tochukwu | Automation & Workflow Consultant" },
+      { title: "About Ifeoma Ossai Tochukwu | Workflow Consultant" },
       {
         name: "description",
         content:
@@ -20,7 +20,9 @@ export const Route = createFileRoute("/about")({
       },
       { property: "og:image", content: ogImageUrl },
       { name: "twitter:image", content: ogImageUrl },
+      { property: "og:url", content: "https://efficiency-elegance.lovable.app/about" },
     ],
+    links: [{ rel: "canonical", href: "https://efficiency-elegance.lovable.app/about" }],
   }),
   component: About,
 });
@@ -116,13 +118,16 @@ function About() {
       </Section>
 
       <section className="bg-sand/60 py-24 md:py-32">
-        <div className="shell grid gap-6 md:grid-cols-3">
+        <div className="shell">
+          <h2 className="text-[2rem] md:text-[2.5rem]">How I work</h2>
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
           {values.map((v) => (
             <div key={v.title} className="card-premium reveal p-8">
               <h3 className="text-2xl">{v.title}</h3>
               <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{v.body}</p>
             </div>
           ))}
+          </div>
         </div>
       </section>
 
