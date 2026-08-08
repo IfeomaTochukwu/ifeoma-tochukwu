@@ -85,7 +85,7 @@ function FaqPage() {
             <span className="text-primary">ask first</span>
           </>
         }
-        subtitle="Everything you need to know before we start working together. Still have a question? Send an enquiry and I'll get back to you within one business day."
+        intro="Everything you need to know before we start working together. Still have a question? Send an enquiry and I'll get back to you within one business day."
       />
 
       <Section className="bg-sand/60">
