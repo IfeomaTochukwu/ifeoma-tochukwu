@@ -135,7 +135,7 @@ function TechStack() {
       />
 
       {groups.map((g, i) => (
-        <Section key={g.label} className={i % 2 === 1 ? "bg-sand/60" : ""}>
+        <Section key={g.label} className={i % 2 === 1 ? "bg-sand/50" : ""}>
           <SectionHeading eyebrow={`0${i + 1}`} title={g.label} />
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {g.items.map((t) => (

@@ -109,7 +109,7 @@ function FaqPage() {
         intro="Everything you need to know before we start working together. Still have a question? Send an enquiry and I'll get back to you within one business day."
       />
 
-      <Section className="bg-sand/60">
+      <Section className="bg-sand/50">
         <div className="mx-auto max-w-3xl">
           <div className="divide-y divide-border">
             {faqs.map((f) => (

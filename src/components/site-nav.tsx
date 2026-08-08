@@ -26,33 +26,35 @@ export function SiteNav() {
   return (
     <header
       className={`sticky top-0 z-50 bg-secondary text-secondary-foreground transition-all duration-500 ${
-        scrolled ? "border-b border-secondary-foreground/10 bg-secondary/95 backdrop-blur-xl" : ""
+        scrolled
+          ? "border-b border-secondary-foreground/8 bg-secondary/85 backdrop-blur-2xl shadow-[0_8px_32px_-16px_oklch(0_0_0/0.3)]"
+          : "border-b border-transparent"
       }`}
     >
-      <nav className="shell flex h-16 items-center justify-between gap-6 md:h-[4.5rem]">
+      <nav className="shell flex h-[4.5rem] items-center justify-between gap-6 md:h-[5rem]">
         <Link to="/" className="group flex items-center gap-3" onClick={() => setOpen(false)}>
-          <span className="flex size-8 items-center justify-center rounded-md bg-primary font-display text-sm font-extrabold text-primary-foreground">
+          <span className="flex size-9 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-primary-bright font-display text-sm font-extrabold text-primary-foreground shadow-[var(--shadow-glow)] transition-transform duration-400 group-hover:scale-105">
             IO
           </span>
-          <span className="font-display text-base font-bold tracking-[-0.02em]">
+          <span className="font-display text-base font-bold tracking-[-0.025em]">
             Ifeoma Ossai
           </span>
         </Link>
 
-        <div className="hidden items-center gap-8 md:flex">
+        <div className="hidden items-center gap-9 md:flex">
           {links.slice(1, 6).map((l) => (
             <Link
               key={l.to}
               to={l.to}
-              className="relative text-[0.9rem] text-secondary-foreground/70 transition-colors hover:text-secondary-foreground after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-full after:origin-right after:scale-x-0 after:bg-primary after:transition-transform after:duration-300 hover:after:origin-left hover:after:scale-x-100"
-              activeProps={{ className: "text-secondary-foreground" }}
+              className="relative text-[0.9rem] font-medium text-secondary-foreground/60 transition-colors duration-300 hover:text-secondary-foreground after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-full after:origin-right after:scale-x-0 after:bg-primary after:transition-transform after:duration-400 after:content-[''] hover:after:origin-left hover:after:scale-x-100"
+              activeProps={{ className: "text-secondary-foreground after:origin-left after:scale-x-100" }}
             >
               {l.label}
             </Link>
           ))}
           <Link
             to="/contact"
-            className="rounded-lg bg-primary px-5 py-2.5 font-display text-sm font-semibold text-primary-foreground transition-all duration-300 hover:brightness-110"
+            className="shimmer rounded-xl bg-gradient-to-br from-primary to-primary-bright px-6 py-3 font-display text-sm font-semibold text-primary-foreground shadow-[var(--shadow-glow)] transition-all duration-400 hover:-translate-y-0.5 hover:shadow-[var(--shadow-glow-lg)]"
           >
             Start a conversation
           </Link>
@@ -62,7 +64,7 @@ export function SiteNav() {
           type="button"
           aria-label="Toggle menu"
           onClick={() => setOpen((v) => !v)}
-          className="rounded-lg border border-secondary-foreground/25 p-2.5 text-secondary-foreground transition-colors hover:bg-secondary-foreground/10 md:hidden"
+          className="rounded-xl border border-secondary-foreground/20 p-2.5 text-secondary-foreground transition-colors hover:bg-secondary-foreground/10 md:hidden"
         >
           {open ? <X className="size-4" /> : <Menu className="size-4" />}
         </button>
@@ -70,15 +72,15 @@ export function SiteNav() {
 
 
       {open && (
-        <div className="border-t border-secondary-foreground/10 bg-secondary md:hidden">
+        <div className="border-t border-secondary-foreground/8 bg-secondary/95 backdrop-blur-2xl md:hidden">
           <div className="shell flex flex-col py-4">
             {links.map((l) => (
               <Link
                 key={l.to}
                 to={l.to}
                 onClick={() => setOpen(false)}
-                className="border-b border-secondary-foreground/10 py-3.5 text-base text-secondary-foreground/70 last:border-0"
-                activeProps={{ className: "text-secondary-foreground" }}
+                className="border-b border-secondary-foreground/8 py-4 text-base text-secondary-foreground/65 transition-colors hover:text-primary last:border-0"
+                activeProps={{ className: "text-primary" }}
               >
                 {l.label}
               </Link>

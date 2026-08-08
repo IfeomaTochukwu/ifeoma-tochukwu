@@ -204,54 +204,63 @@ function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="relative isolate overflow-hidden bg-secondary text-secondary-foreground">
+      <section className="relative isolate overflow-hidden bg-[image:var(--gradient-ink-deep)] text-secondary-foreground">
         <img
           src={dashboardArt}
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 size-full object-cover opacity-[0.14]"
+          className="pointer-events-none absolute inset-0 -z-10 size-full object-cover opacity-[0.12]"
         />
-        <div className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(90deg,var(--secondary)_38%,transparent_100%)]" />
-        <div className="pointer-events-none absolute -right-32 -top-40 -z-10 size-[34rem] rounded-full bg-primary/20 blur-3xl" />
-        <div className="shell relative pb-20 pt-20 md:pt-28">
+        <div className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(100deg,var(--secondary)_42%,transparent_100%)]" />
+        <div className="pointer-events-none absolute -right-32 -top-40 -z-10 size-[38rem] rounded-full bg-primary/15 blur-[140px]" />
+        <div className="pointer-events-none absolute -bottom-48 left-1/3 -z-10 size-[28rem] rounded-full bg-primary/8 blur-[120px]" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
+        <div className="shell relative pb-24 pt-24 md:pb-32 md:pt-32">
           <div className="max-w-3xl">
-            <p className="eyebrow">AI Automation Specialist · Workflow Consultant</p>
-            <h1 className="mt-5 max-w-2xl text-[2.25rem] md:text-[3.25rem] lg:text-[3.6rem]">
+            <p className="eyebrow">
+              <span className="eyebrow-dot" style={{ color: "var(--primary)" }}>
+                AI Automation Specialist · Workflow Consultant
+              </span>
+            </p>
+            <h1 className="mt-7 max-w-2xl text-[2.4rem] leading-[1.02] md:text-[3.5rem] lg:text-[4rem]">
               Helping Businesses Work Smarter Through{" "}
-              <span className="block text-primary">AI-Powered Automation</span>
+              <span className="block bg-gradient-to-r from-primary to-primary-bright bg-clip-text text-transparent">
+                AI-Powered Automation
+              </span>
             </h1>
-            <p className="mt-6 max-w-xl text-base leading-[1.75] text-secondary-foreground/65">
+            <p className="mt-8 max-w-xl text-base leading-[1.8] text-secondary-foreground/55 md:text-lg">
               I'm Ifeoma Ossai Tochukwu, an AI Automation Specialist. I work with businesses to
               simplify the way they operate by replacing repetitive processes with{" "}
               <span className="text-primary">intelligent automation</span>. Whether it's capturing
               leads, managing client onboarding, or connecting everyday business tools, I build
               reliable systems that save time and keep operations running smoothly.
             </p>
-            <p className="mt-7 font-display text-lg font-extrabold uppercase tracking-[0.02em] text-primary md:text-xl">
+            <p className="mt-8 font-display text-lg font-extrabold uppercase tracking-[0.04em] text-primary md:text-xl">
               Automation that runs your busywork.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="mt-10 flex flex-wrap items-center gap-5">
               <CTAButton to="/portfolio">Explore my work</CTAButton>
               <Link
                 to="/services"
-                className="inline-flex items-center gap-2 rounded-lg border border-secondary-foreground/30 px-6 py-3.5 font-display text-sm font-semibold text-secondary-foreground transition-colors duration-300 hover:border-primary hover:text-primary"
+                className="group inline-flex items-center gap-2 rounded-xl border border-secondary-foreground/20 px-7 py-4 font-display text-sm font-semibold text-secondary-foreground/90 transition-all duration-400 hover:-translate-y-0.5 hover:border-primary hover:text-primary"
               >
                 See how I help
+                <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Link>
             </div>
           </div>
 
-          <dl className="mt-14 grid max-w-2xl grid-cols-3 gap-px overflow-hidden rounded-2xl border border-secondary-foreground/15 bg-secondary-foreground/15">
+          <dl className="mt-16 grid max-w-2xl grid-cols-3 gap-px overflow-hidden rounded-2xl border border-secondary-foreground/10 bg-secondary-foreground/8">
             {[
               ["15+", "Workflows Built"],
               ["10+", "Business Systems Integrated"],
               ["100%", "Custom Solutions"],
             ].map(([n, l]) => (
-              <div key={l} className="bg-secondary px-5 py-6 sm:px-7 sm:py-7">
+              <div key={l} className="bg-secondary/80 px-6 py-7 backdrop-blur-sm sm:px-8 sm:py-8">
                 <dt className="font-display text-3xl leading-none text-primary md:text-4xl lg:text-5xl">
                   {n}
                 </dt>
-                <dd className="mt-3 text-[0.7rem] uppercase leading-relaxed tracking-[0.12em] text-secondary-foreground/60">
+                <dd className="mt-3 text-[0.7rem] uppercase leading-relaxed tracking-[0.14em] text-secondary-foreground/50">
                   {l}
                 </dd>
               </div>
@@ -314,23 +323,25 @@ function Home() {
       </Section>
 
       {/* Services */}
-      <section className="bg-sand/60 py-24 md:py-32">
+      <section className="bg-sand/50 py-28 md:py-40">
         <div className="shell">
           <SectionHeading
             eyebrow="My services"
             title={<>Practical automation, built around <span className="text-primary">how your business actually runs</span></>}
             intro="Every engagement starts the same way: understand the process, remove the manual steps, leave behind something your team can trust."
           />
-          <div className="mt-14 grid gap-6 sm:grid-cols-2">
+          <div className="mt-16 grid gap-6 sm:grid-cols-2">
             {services.map((s) => (
-              <div key={s.title} className="card-premium reveal p-8">
-                <s.icon className="size-6 text-primary" strokeWidth={1.4} />
-                <h3 className="mt-6 text-2xl">{s.title}</h3>
+              <div key={s.title} className="card-premium reveal p-9">
+                <div className="flex size-12 items-center justify-center rounded-xl bg-primary/8">
+                  <s.icon className="size-6 text-primary" strokeWidth={1.4} />
+                </div>
+                <h3 className="mt-7 text-2xl">{s.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{s.body}</p>
               </div>
             ))}
           </div>
-          <div className="mt-10">
+          <div className="mt-12">
             <CTAButton to="/services" variant="ghost">
               See all services
             </CTAButton>
@@ -340,14 +351,14 @@ function Home() {
 
       {/* Why work with me */}
       <Section>
-        <div className="grid gap-16 lg:grid-cols-[0.9fr_1.1fr]">
+        <div className="grid gap-20 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
             <SectionHeading
               eyebrow="Why work with me"
               title={<>Careful systems, <span className="text-primary">clearly explained</span></>}
               intro="Automation only helps when people trust it. That trust comes from work that is documented, tested and honest about its limits."
             />
-            <div className="mt-10 overflow-hidden rounded-3xl border border-border">
+            <div className="mt-12 overflow-hidden rounded-[1.5rem] border border-border shadow-[var(--shadow-soft)]">
               <img
                 src={dashboardArt}
                 alt="Abstract dashboard illustration showing charts and connected nodes"
@@ -360,9 +371,11 @@ function Home() {
           </div>
           <div className="grid gap-6 sm:grid-cols-2">
             {reasons.map((r) => (
-              <div key={r.title} className="card-premium reveal p-7">
-                <r.icon className="size-5 text-primary" strokeWidth={1.4} />
-                <h3 className="mt-5 text-lg">{r.title}</h3>
+              <div key={r.title} className="card-premium reveal p-8">
+                <div className="flex size-10 items-center justify-center rounded-lg bg-primary/8">
+                  <r.icon className="size-5 text-primary" strokeWidth={1.4} />
+                </div>
+                <h3 className="mt-6 text-lg">{r.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{r.body}</p>
               </div>
             ))}
@@ -371,18 +384,20 @@ function Home() {
       </Section>
 
       {/* Process */}
-      <section className="bg-secondary py-24 text-secondary-foreground md:py-32">
+      <section className="bg-[image:var(--gradient-ink-deep)] py-28 text-secondary-foreground md:py-40">
         <div className="shell">
-          <p className="eyebrow">My process</p>
-          <h2 className="mt-4 max-w-2xl text-3xl leading-tight md:text-5xl">
+          <p className="eyebrow">
+            <span className="eyebrow-dot" style={{ color: "var(--primary)" }}>My process</span>
+          </p>
+          <h2 className="mt-5 max-w-2xl text-[2.1rem] leading-[1.05] md:text-[2.9rem]">
             Four steps, <span className="text-primary">no surprises</span> along the way
           </h2>
-          <div className="mt-16 grid gap-10 md:grid-cols-4">
+          <div className="mt-20 grid gap-10 md:grid-cols-4">
             {process.map((p) => (
-              <div key={p.step} className="reveal border-t border-secondary-foreground/20 pt-6">
-                <span className="font-display text-sm text-primary">{p.step}</span>
-                <h3 className="mt-4 text-xl">{p.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-secondary-foreground/70">
+              <div key={p.step} className="reveal border-t border-secondary-foreground/12 pt-7">
+                <span className="font-display text-sm font-bold text-primary">{p.step}</span>
+                <h3 className="mt-5 text-xl">{p.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-secondary-foreground/60">
                   {p.body}
                 </p>
               </div>
@@ -398,17 +413,17 @@ function Home() {
           title={<>Tools chosen for the job, <span className="text-primary">not for the logo</span></>}
           intro="I work across the automation platforms and APIs most businesses already touch, and pick whichever keeps your system simplest to maintain."
         />
-        <div className="mt-12 flex flex-wrap gap-3">
+        <div className="mt-14 flex flex-wrap gap-3">
           {stack.map((t) => (
             <span
               key={t}
-              className="rounded-full border border-border bg-card px-5 py-2.5 text-sm text-muted-foreground transition-colors hover:border-primary hover:text-foreground"
+              className="rounded-full border border-border bg-card px-5 py-2.5 text-sm text-muted-foreground transition-all duration-300 hover:-translate-y-0.5 hover:border-primary hover:text-foreground hover:shadow-[var(--shadow-soft)]"
             >
               {t}
             </span>
           ))}
         </div>
-        <div className="mt-10">
+        <div className="mt-12">
           <CTAButton to="/tech-stack" variant="ghost">
             Explore the full stack
           </CTAButton>
@@ -416,20 +431,20 @@ function Home() {
       </Section>
 
       {/* FAQ */}
-      <section className="bg-sand/60 py-24 md:py-32">
-        <div className="shell grid gap-14 lg:grid-cols-[0.8fr_1.2fr]">
+      <section className="bg-sand/50 py-28 md:py-40">
+        <div className="shell grid gap-16 lg:grid-cols-[0.8fr_1.2fr]">
           <SectionHeading
             eyebrow="Frequently asked questions"
             title={<>The things founders usually <span className="text-primary">ask first</span></>}
           />
           <div className="divide-y divide-border">
             {faqs.map((f) => (
-              <details key={f.q} className="group py-6">
-                <summary className="flex cursor-pointer list-none items-start justify-between gap-6 text-lg">
-                  <span className="font-display">{f.q}</span>
-                  <GitBranch className="mt-1 size-4 shrink-0 text-primary transition-transform duration-300 group-open:rotate-90" />
+              <details key={f.q} className="group py-7">
+                <summary className="flex cursor-pointer list-none items-start justify-between gap-6 text-lg transition-colors group-hover:text-primary">
+                  <span className="font-display font-semibold">{f.q}</span>
+                  <GitBranch className="mt-1 size-4 shrink-0 text-primary transition-transform duration-400 group-open:rotate-90" />
                 </summary>
-                <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+                <p className="mt-5 max-w-2xl text-sm leading-relaxed text-muted-foreground">
                   {f.a}
                 </p>
               </details>
