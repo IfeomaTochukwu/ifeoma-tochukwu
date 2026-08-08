@@ -138,7 +138,7 @@ const engagements = [
   {
     name: "Focused build",
     fit: "One process, one workflow",
-    body: "Best when you know exactly which task is costing you time. Discovery, build, test and handover, usually live in one to three days for a simple flow, four to seven days if it spans several tools.",
+    body: "Best when you know exactly which task is costing you time. Discovery, build, test and handover, usually live in 1 to 3 days for a simple flow, 4 to 7 days if it spans several tools.",
   },
   {
     name: "Operations rebuild",
