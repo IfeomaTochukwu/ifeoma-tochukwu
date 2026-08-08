@@ -21,7 +21,7 @@ export const Route = createFileRoute("/portfolio")({
       {
         name: "description",
         content:
-          "In-depth automation case studies: the business challenge, the workflow design, the tools used and the measured impact on hours, accuracy and response time.",
+          "Automation case studies: the business challenge, the workflow design, the tools used and the measured impact on hours and response time.",
       },
       { property: "og:title", content: "Automation Case Studies | Ifeoma Ossai Tochukwu" },
       {

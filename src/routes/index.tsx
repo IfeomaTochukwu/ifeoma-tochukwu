@@ -22,11 +22,11 @@ import { WorkflowImage } from "@/components/workflow-lightbox";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Ifeoma Ossai Tochukwu | AI Automation Specialist & Workflow Consultant" },
+      { title: "Ifeoma Ossai Tochukwu | AI Automation Specialist" },
       {
         name: "description",
         content:
-          "I help founders, agencies and operations teams replace repetitive manual work with dependable automated workflows built in Make.com, n8n, Zapier and the tools you already use.",
+          "I help founders and operations teams replace repetitive manual work with dependable automated workflows in Make.com, n8n and Zapier.",
       },
       {
         property: "og:title",
