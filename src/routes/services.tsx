@@ -138,7 +138,7 @@ const engagements = [
   {
     name: "Focused build",
     fit: "One process, one workflow",
-    body: "Best when you know exactly which task is costing you time. Discovery, build, test and handover, typically one to two weeks.",
+    body: "Best when you know exactly which task is costing you time. Discovery, build, test and handover, usually live in one to three days for a simple flow, four to seven days if it spans several tools.",
   },
   {
     name: "Operations rebuild",
@@ -157,9 +157,10 @@ function Services() {
     <>
       <PageHero
         eyebrow="What I do"
-        title={<>Work that runs itself, so your <span className="text-primary">team doesn't have to</span></>}
-        intro="You already know which tasks are draining your week. The ones where you're just moving data from one place to another, typing the same thing twice, chasing someone for a reply. That's the work I take off your plate. I build the workflows that handle it, document them so your team actually understands what's happening, and stay around if anything needs adjusting. If you can't step away for a week without everything piling up, something here can probably help."
+        title={<>Still running your business <span className="text-primary">by hand every day</span>?</>}
+        intro="Most small teams lose ten to twenty hours a week to work a system could be doing: copying data between tools, retyping the same details, chasing people for replies, sending the follow up that everyone forgot. I build the workflows and AI agents that take that off your plate, connect the tools you already pay for, and keep running while you sleep. Every build is tested before handover, documented in plain English, and comes with error alerts so you know the moment something needs a look. Not sure what to automate first? Tell me what your week looks like and I'll point at the highest impact place to start, free."
       />
+
 
       <Section>
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
