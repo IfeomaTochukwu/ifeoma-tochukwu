@@ -55,15 +55,20 @@ function About() {
         <div className="grid gap-16 lg:grid-cols-[1.15fr_0.85fr]">
           <div className="space-y-7 text-lg leading-relaxed text-muted-foreground">
             <p>
-              It started with a spreadsheet. I was spending an entire afternoon moving customer names
-              from one sheet to another, and at some point I caught myself thinking, "I'm really
-              spending my Tuesday doing this?" The work needed to be done, but I couldn't shake the
-              feeling that there had to be a better use of my time. That made me start paying attention to
-              all the little things we do over and over again, simply because that's how we've always done
-              them. And that's what first pulled me into automation.
+              Most people don't come to me saying "I need automation." They say something closer to
+              "I'm drowning." Enquiries sitting unanswered overnight. The same details typed into
+              three different tools. Invoices going unpaid because nobody had time to chase them.
+              That's the work I take off people's plates, and once it's gone, it stays gone.
             </p>
             <p>
-              These days that's the whole job. Lead enquiries answered in seconds instead of hours.
+              I found my way here the way most operators do, by being the person things kept falling
+              on. I was the one keeping the sheets updated, the one sending the reminders, the one
+              noticing that half of my week was spent moving information from one place to another.
+              So I started building small systems to handle it. Then I built them for other people.
+              Now that's the whole job.
+            </p>
+            <p>
+              What that looks like in practice: lead enquiries answered in seconds instead of hours.
               Bookings confirmed and reminded without anyone touching a calendar. Invoices chased
               politely until they get paid. CVs screened and ranked before you open your laptop.
               Orders routed to the right person the moment they land. If a task happens more than
@@ -83,18 +88,18 @@ function About() {
               you hear it from the system, not from an angry customer.
             </p>
             <p>
-              I don't automate everything for the sake of it. Some conversations need a real voice.
+              I won't automate everything for the sake of it. Some conversations need a real voice.
               Some decisions need a real brain. But the scheduling, sorting, reminding and copying is
               better handled by something calm and reliable that never forgets and never needs a
               second cup of coffee.
             </p>
             <p>
-              What I love most is the moment a client realises they have their time back. They stop
-              checking the same inbox thread at 10pm. They stop chasing people for updates. If your
-              week feels heavier than it should, there is almost certainly one task on your plate that
-              doesn't need to be there. Tell me what your week looks like and I'll show you where to
-              start.
+              The part I like most is the week after handover, when a client tells me they forgot the
+              task existed. That's the goal. If your week feels heavier than it should, there is
+              almost certainly something on your plate right now that doesn't need to be there. Tell
+              me what your week looks like and I'll show you where to start.
             </p>
+
           </div>
 
 
