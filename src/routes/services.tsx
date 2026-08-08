@@ -157,7 +157,7 @@ function Services() {
     <>
       <PageHero
         eyebrow="What I do"
-        title={<>Custom n8n workflows and AI agents that run your business <span className="text-primary">on autopilot</span></>}
+        title={<>Custom workflows and AI agents that run your business <span className="text-primary">on autopilot</span></>}
         intro="Most small teams lose ten to twenty hours a week to work a system could be doing: copying data between tools, retyping the same details, chasing people for replies, sending the follow up that everyone forgot. I build the workflows and AI agents that take that off your plate, connect the tools you already pay for, and keep running while you sleep. Every build is tested before handover, documented in plain English, and comes with error alerts so you know the moment something needs a look. Not sure what to automate first? Tell me what your week looks like and I'll point at the highest impact place to start, free."
       />
 
