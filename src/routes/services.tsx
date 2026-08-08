@@ -156,9 +156,9 @@ function Services() {
   return (
     <>
       <PageHero
-        eyebrow="Services"
-        title={<>Automation, described in the <span className="text-primary">outcomes you actually want</span></>}
-        intro="You're not buying scenarios and webhooks. You're buying quieter weeks, faster responses, cleaner data and fewer things depending on someone remembering."
+        eyebrow="What I do"
+        title={<>Work that runs itself, so your <span className="text-primary">team doesn't have to</span></>}
+        intro="Every repetitive task that quietly eats your week is a candidate for automation. I map the process, build the workflow and hand it back running on its own, with clear documentation so your team understands exactly what it does and why. No black boxes, no fragile stacks, just fewer manual steps and more hours back for the work that actually needs a person."
       />
 
       <Section>
