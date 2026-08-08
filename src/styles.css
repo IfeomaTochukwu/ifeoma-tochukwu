@@ -300,10 +300,10 @@
 
 @utility reveal {
   opacity: 0;
-  transform: translateY(18px);
-  animation: reveal-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transform: translateY(24px);
+  animation: reveal-in 1s var(--ease-premium) forwards;
   animation-timeline: view();
-  animation-range: entry 0% cover 28%;
+  animation-range: entry 0% cover 25%;
 }
 
 @keyframes reveal-in {
@@ -313,8 +313,62 @@
   }
 }
 
+@utility reveal-stagger > * {
+  opacity: 0;
+  transform: translateY(24px);
+  animation: reveal-in 1s var(--ease-premium) forwards;
+  animation-timeline: view();
+  animation-range: entry 0% cover 25%;
+}
+
+/* Shimmer sweep for premium buttons */
+@utility shimmer {
+  position: relative;
+  overflow: hidden;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      105deg,
+      transparent 35%,
+      oklch(1 0 0 / 0.25) 50%,
+      transparent 65%
+    );
+    transform: translateX(-120%);
+    transition: transform 0.8s var(--ease-premium);
+    pointer-events: none;
+  }
+
+  &:hover::after {
+    transform: translateX(120%);
+  }
+}
+
+/* Premium hairline divider */
+@utility hairline {
+  border: none;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--border) 20%,
+    var(--border) 80%,
+    transparent 100%
+  );
+}
+
+/* Glass surface for dark sections */
+@utility glass-dark {
+  background: oklch(0.28 0.05 258 / 0.6);
+  backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid oklch(0.97 0.005 250 / 0.08);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .reveal {
+  .reveal,
+  .reveal-stagger > * {
     opacity: 1;
     transform: none;
     animation: none;
