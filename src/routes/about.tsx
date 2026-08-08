@@ -72,11 +72,12 @@ function About() {
               So I went all in on it. I trained properly, built workflow after workflow, broke them
               on purpose to learn how they fail, and rebuilt them until they held. The projects on my
               portfolio page are real, working builds: customer enquiry response, appointment
-              booking, resume screening, payment follow-up, smart order routing. You can open them
-              and see exactly how each one is wired.
+              booking, resume screening, payment follow-up, smart order routing, and so on. New ones
+              get added as I build them, so the list keeps growing. You can open any of them and see
+              exactly how each one is wired.
             </p>
             <p>
-              I work in n8n, Make and Zapier, with OpenAI and Claude for the parts that need
+              I work in n8n, Make and Zapier, with a range of AI models for the parts that need
               judgement, and I connect whatever you already pay for: your CRM, your inbox, your
               sheets, your forms, your payment tool. When something has no native integration, I
               build the connection with APIs and webhooks rather than telling you it can't be done.
