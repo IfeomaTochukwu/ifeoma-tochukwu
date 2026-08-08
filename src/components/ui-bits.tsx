@@ -96,13 +96,16 @@ export function PageHero({
   intro: string;
 }) {
   return (
-    <section className="relative isolate overflow-hidden bg-[image:var(--gradient-ink)] text-secondary-foreground">
-      <div className="pointer-events-none absolute -right-32 -top-40 size-[34rem] rounded-full bg-primary/20 blur-[120px]" />
-      <div className="pointer-events-none absolute -bottom-48 -left-24 size-[26rem] rounded-full bg-primary/10 blur-[110px]" />
-      <div className="shell relative py-24 md:py-32">
-        <p className="eyebrow">{eyebrow}</p>
-        <h1 className="mt-5 max-w-3xl text-[2.25rem] md:text-[3.25rem]">{title}</h1>
-        <p className="mt-6 max-w-2xl text-base leading-[1.75] text-secondary-foreground/65 md:text-lg">
+    <section className="relative isolate overflow-hidden bg-[image:var(--gradient-ink-deep)] text-secondary-foreground">
+      <div className="pointer-events-none absolute -right-32 -top-40 size-[38rem] rounded-full bg-primary/15 blur-[140px]" />
+      <div className="pointer-events-none absolute -bottom-48 -left-24 size-[28rem] rounded-full bg-primary/8 blur-[120px]" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[image:var(--gradient-warm)] opacity-40" />
+      <div className="shell relative py-28 md:py-36">
+        <p className="eyebrow">
+          <span className="eyebrow-dot" style={{ color: "var(--primary)" }}>{eyebrow}</span>
+        </p>
+        <h1 className="mt-6 max-w-3xl text-[2.4rem] leading-[1.02] md:text-[3.5rem]">{title}</h1>
+        <p className="mt-7 max-w-2xl text-base leading-[1.75] text-secondary-foreground/60 md:text-lg">
           {intro}
         </p>
       </div>
@@ -118,17 +121,18 @@ export function ClosingCTA({
   body?: string;
 }) {
   return (
-    <section className="py-24 md:py-32">
+    <section className="py-28 md:py-40">
       <div className="shell">
-        <div className="reveal relative overflow-hidden rounded-3xl border border-primary/15 bg-[image:var(--gradient-ink)] px-8 py-20 text-secondary-foreground shadow-[var(--shadow-lift)] md:px-20 md:py-24">
-          <div className="pointer-events-none absolute -right-24 -top-24 size-96 rounded-full bg-primary/25 blur-[110px]" />
+        <div className="reveal relative overflow-hidden rounded-[2rem] border border-primary/12 bg-[image:var(--gradient-ink-deep)] px-8 py-24 text-secondary-foreground shadow-[var(--shadow-lift)] md:px-24 md:py-28">
+          <div className="pointer-events-none absolute -right-24 -top-24 size-[30rem] rounded-full bg-primary/20 blur-[130px]" />
+          <div className="pointer-events-none absolute -bottom-32 -left-20 size-[24rem] rounded-full bg-primary/8 blur-[110px]" />
           <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[image:var(--gradient-warm)] opacity-60" />
           <div className="relative max-w-2xl">
-            <h2 className="text-[2rem] md:text-[3rem]">{title}</h2>
-            <p className="mt-6 text-[1.0625rem] leading-[1.75] text-secondary-foreground/70">
+            <h2 className="text-[2.1rem] leading-[1.05] md:text-[3.1rem]">{title}</h2>
+            <p className="mt-7 text-[1.0625rem] leading-[1.75] text-secondary-foreground/65">
               {body}
             </p>
-            <div className="mt-10">
+            <div className="mt-12">
               <CTAButton to="/contact">Start a conversation</CTAButton>
             </div>
           </div>
