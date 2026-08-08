@@ -404,51 +404,36 @@ function Home() {
       </section>
 
       {/* Tech */}
-      <Section>
-        <SectionHeading
-          eyebrow="Technologies I use"
-          title={<>Tools chosen for the job, <span className="text-primary">not for the logo</span></>}
-          intro="I work across the automation platforms and APIs most businesses already touch, and pick whichever keeps your system simplest to maintain."
-        />
-        <div className="mt-10 flex flex-wrap gap-3">
-          {stack.map((t) => (
-            <span
-              key={t}
-              className="rounded-full border border-border bg-card px-5 py-2.5 text-sm text-muted-foreground transition-all duration-300 hover:-translate-y-0.5 hover:border-primary hover:text-foreground hover:shadow-[var(--shadow-soft)]"
-            >
-              {t}
-            </span>
-          ))}
-        </div>
-        <div className="mt-12">
-          <CTAButton to="/tech-stack" variant="ghost">
-            Explore the full stack
-          </CTAButton>
-        </div>
-      </Section>
-
-      {/* FAQ */}
       <section className="bg-sand/50 py-20 md:py-28">
-        <div className="shell grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+        <div className="shell grid items-center gap-12 lg:grid-cols-[0.85fr_1.15fr]">
           <SectionHeading
-            eyebrow="Frequently asked questions"
-            title={<>The things founders usually <span className="text-primary">ask first</span></>}
+            eyebrow="Technologies I use"
+            title={<>Tools chosen for the job, <span className="text-primary">not for the logo</span></>}
+            intro="I work across the automation platforms and APIs most businesses already touch, and pick whichever keeps your system simplest to maintain."
           />
-          <div className="divide-y divide-border">
-            {faqs.map((f) => (
-              <details key={f.q} className="group py-7">
-                <summary className="flex cursor-pointer list-none items-start justify-between gap-6 text-lg transition-colors group-hover:text-primary">
-                  <span className="font-display font-semibold">{f.q}</span>
-                  <GitBranch className="mt-1 size-4 shrink-0 text-primary transition-transform duration-400 group-open:rotate-90" />
-                </summary>
-                <p className="mt-5 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-                  {f.a}
-                </p>
-              </details>
-            ))}
+          <div>
+            <div className="flex flex-wrap gap-3">
+              {stack.map((t) => (
+                <span
+                  key={t}
+                  className="rounded-full border border-border bg-card px-5 py-2.5 text-sm text-muted-foreground transition-all duration-300 hover:-translate-y-0.5 hover:border-primary hover:text-foreground hover:shadow-[var(--shadow-soft)]"
+                >
+                  {t}
+                </span>
+              ))}
+            </div>
+            <div className="mt-10 flex flex-wrap gap-4">
+              <CTAButton to="/tech-stack" variant="ghost">
+                Explore the full stack
+              </CTAButton>
+              <CTAButton to="/faq" variant="ghost">
+                Read the FAQ
+              </CTAButton>
+            </div>
           </div>
         </div>
       </section>
+
 
       <ClosingCTA />
     </>
