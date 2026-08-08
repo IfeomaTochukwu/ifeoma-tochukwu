@@ -314,12 +314,14 @@
   }
 }
 
-@utility reveal-stagger > * {
-  opacity: 0;
-  transform: translateY(24px);
-  animation: reveal-in 1s var(--ease-premium) forwards;
-  animation-timeline: view();
-  animation-range: entry 0% cover 25%;
+@utility reveal-stagger {
+  & > * {
+    opacity: 0;
+    transform: translateY(24px);
+    animation: reveal-in 1s var(--ease-premium) forwards;
+    animation-timeline: view();
+    animation-range: entry 0% cover 25%;
+  }
 }
 
 /* Shimmer sweep for premium buttons */
