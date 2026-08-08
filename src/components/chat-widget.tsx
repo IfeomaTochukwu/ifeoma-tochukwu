@@ -93,7 +93,7 @@ export function ChatWidget() {
       {open && (
         <div
           role="dialog"
-          aria-label="Chat with Ifeoma's automation assistant"
+          aria-label="Chat with Ifeoma's assistant"
           className="fixed inset-x-0 bottom-0 top-0 z-[61] flex flex-col overflow-hidden border border-border bg-background shadow-[var(--shadow-lift)] sm:inset-x-auto sm:inset-y-auto sm:bottom-24 sm:right-5 sm:top-auto sm:h-[32rem] sm:w-[24rem] sm:rounded-3xl md:bottom-28 md:right-8"
         >
           <header className="flex items-start justify-between gap-4 border-b border-border bg-sand/60 px-5 py-4">
