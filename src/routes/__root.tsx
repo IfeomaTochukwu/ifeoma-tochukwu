@@ -109,6 +109,45 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Person",
+              "@id": "https://efficiency-elegance.lovable.app/#person",
+              name: "Ifeoma Ossai Tochukwu",
+              jobTitle: "AI Automation Specialist and Workflow Consultant",
+              url: "https://efficiency-elegance.lovable.app",
+              email: "mailto:ifeomaossai01@gmail.com",
+              telephone: "+2348101791759",
+              sameAs: [
+                "https://www.linkedin.com/in/ifeoma-ossai",
+                "https://www.upwork.com/freelancers/~01874046ed11a95a09",
+              ],
+              knowsAbout: [
+                "Workflow automation",
+                "AI automation",
+                "n8n",
+                "Make.com",
+                "Zapier",
+                "CRM automation",
+                "API integration",
+              ],
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://efficiency-elegance.lovable.app/#website",
+              url: "https://efficiency-elegance.lovable.app",
+              name: "Ifeoma Ossai Tochukwu | AI Automation Specialist",
+              publisher: { "@id": "https://efficiency-elegance.lovable.app/#person" },
+            },
+          ],
+        }),
+      },
+    ],
   }),
 
   shellComponent: RootShell,
