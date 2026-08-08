@@ -65,7 +65,7 @@ const projects: {
   result: string;
   summary: string;
   tools: string;
-  image?: string;
+  image: string;
   imageAlt?: string;
 }[] = [
   {
@@ -277,26 +277,20 @@ function Home() {
         <div className="mt-14 grid gap-8">
           {projects.map((p) => (
             <article key={p.name} className="card-premium reveal overflow-hidden p-0">
-              {p.image ? (
-                <WorkflowImage
-                  src={p.image}
-                  alt={p.imageAlt ?? p.name}
-                  caption={p.name}
-                >
-                  <div className="flex items-center justify-center overflow-hidden border-b border-border bg-secondary p-4 sm:p-6 lg:p-8">
-                    <img
-                      src={p.image}
-                      alt={p.imageAlt ?? p.name}
-                      loading="lazy"
-                      className="w-full rounded-lg object-contain"
-                    />
-                  </div>
-                </WorkflowImage>
-              ) : (
-                <div className="placeholder-frame flex items-center justify-center border-b border-border p-8">
-                  <span className="px-6">Project cover image</span>
+              <WorkflowImage
+                src={p.image}
+                alt={p.imageAlt ?? p.name}
+                caption={p.name}
+              >
+                <div className="flex items-center justify-center overflow-hidden border-b border-border bg-secondary p-4 sm:p-6 lg:p-8">
+                  <img
+                    src={p.image}
+                    alt={p.imageAlt ?? p.name}
+                    loading="lazy"
+                    className="w-full rounded-lg object-contain"
+                  />
                 </div>
-              )}
+              </WorkflowImage>
               <div className="p-7 sm:p-9 lg:p-10">
                 <p className="text-xs uppercase tracking-[0.14em] text-primary">
                   {p.result}
