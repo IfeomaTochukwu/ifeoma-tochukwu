@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
 
+
 export function Section({
   children,
   className = "",
@@ -25,7 +26,7 @@ export function SectionHeading({
   align = "center",
 }: {
   eyebrow?: string;
-  title: string;
+  title: ReactNode;
   intro?: string;
   align?: "left" | "center";
 }) {
@@ -87,7 +88,7 @@ export function PageHero({
   intro,
 }: {
   eyebrow: string;
-  title: string;
+  title: ReactNode;
   intro: string;
 }) {
   return (
@@ -109,7 +110,7 @@ export function ClosingCTA({
   title = "Let's look at what your business is doing manually.",
   body = "Send over a short description of the process that keeps eating your team's hours. I'll tell you honestly whether automation is the right answer, and what it would take.",
 }: {
-  title?: string;
+  title?: ReactNode;
   body?: string;
 }) {
   return (
