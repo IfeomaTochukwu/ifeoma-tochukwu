@@ -327,10 +327,10 @@ function Portfolio() {
                 {cs.client}
               </span>
             </div>
-            <h2 className="mt-7 max-w-4xl text-[2.1rem] leading-[1.06] md:text-[3.4rem]">
+            <h2 className="mt-5 max-w-4xl text-[1.85rem] leading-[1.1] md:text-[2.6rem]">
               {cs.title}
             </h2>
-            <p className="mt-6 max-w-2xl text-[1.0625rem] leading-[1.75] text-muted-foreground md:text-lg">
+            <p className="mt-5 max-w-2xl text-base leading-[1.7] text-muted-foreground">
               {cs.summary}
             </p>
 

@@ -51,7 +51,7 @@ function Contact() {
       />
 
       <Section>
-        <div className="grid gap-14 lg:grid-cols-[1.05fr_0.95fr]">
+        <div className="grid gap-12 lg:grid-cols-[1.05fr_0.95fr]">
           {/* Form */}
           <div className="card-premium p-8 md:p-10">
             {sent ? (
