@@ -152,6 +152,29 @@ const engagements = [
   },
 ];
 
+const process = [
+  {
+    step: "01",
+    title: "Discovery",
+    body: "A focused conversation about where the friction is, what it costs you, and which processes are worth automating first.",
+  },
+  {
+    step: "02",
+    title: "Process mapping",
+    body: "I document the workflow as it exists today, including edge cases, and design the version that runs without manual steps.",
+  },
+  {
+    step: "03",
+    title: "Build & test",
+    body: "The automation is built in stages and tested against real data until it behaves correctly, including when things go wrong.",
+  },
+  {
+    step: "04",
+    title: "Handover & support",
+    body: "Documentation, a walkthrough with your team, and a support window while the system settles into daily use.",
+  },
+];
+
 function Services() {
   return (
     <>
