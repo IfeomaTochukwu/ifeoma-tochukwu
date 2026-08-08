@@ -5,20 +5,40 @@ import { ClosingCTA, PageHero, Section } from "@/components/ui-bits";
 
 const faqs = [
   {
+    q: "How long does a project usually take?",
+    a: "A simple two-app workflow is usually delivered in 1 to 3 days. A multi-step workflow connecting several tools with AI steps and error handling takes 4 to 7 days. A larger operations build across several departments runs 2 to 4 weeks, delivered in stages so you see value early.",
+  },
+  {
+    q: "What do you need from me to get started?",
+    a: "A clear picture of the outcome you want, a quick walkthrough of how the process runs today, and access to the tools involved. If you are not sure what you need, just describe the problem in plain English and I will map the workflow for you before anything is built.",
+  },
+  {
+    q: "I have never used n8n or automation tools before. Is that a problem?",
+    a: "Not at all. I build, test and hand everything over with documentation and a short video walkthrough, so you can run, monitor and adjust it without a technical background.",
+  },
+  {
     q: "How do I know which processes are worth automating?",
-    a: "That's the first thing we work out together. Generally, anything repetitive, rule-based and done more than a few times a week is a strong candidate. If a process is still changing week to week, I'll usually recommend stabilising it before we automate it.",
+    a: "That is the first thing we work out together. Anything repetitive, rule-based and done more than a few times a week is a strong candidate. If a process is still changing week to week, I will usually recommend stabilising it before we automate it.",
+  },
+  {
+    q: "Can you connect a tool that is not on your list?",
+    a: "Usually yes. If a platform has an API or webhook, it can be connected, even without a native integration. Send me the tools you use and I will confirm before we start.",
   },
   {
     q: "Do I need to change the tools my team already uses?",
-    a: "Almost never. Most of my work connects the tools you have. If something genuinely can't do what you need, I'll say so and explain the trade-offs before anything is replaced.",
+    a: "Almost never. Most of my work connects the tools you have. If something genuinely cannot do what you need, I will say so and explain the trade-offs before anything is replaced.",
   },
   {
-    q: "How long does a project usually take?",
-    a: "A simple single workflow can be live in two to seven days. A multi-step workflow connecting several tools takes two to four weeks. A larger operations overhaul across several departments runs four to eight weeks, delivered in stages so you see value early.",
+    q: "Do you include revisions and support after delivery?",
+    a: "Yes. Every build includes revisions until the workflow behaves the way we agreed, plus a support window after handover. Ongoing maintenance is available if you would rather someone kept watch on it for you.",
   },
   {
     q: "What happens if an automation breaks?",
-    a: "Every build includes error handling and alerts, so failures surface immediately rather than silently. After handover there's a support window, and ongoing maintenance is available if you'd prefer someone watching it for you.",
+    a: "Every build includes error handling, retries and alerts, so failures surface immediately rather than silently. You will know something needs attention before your customers do.",
+  },
+  {
+    q: "Are there ongoing costs after the build?",
+    a: "The build itself is a one-off. Any running costs come from the platforms you use, such as your n8n plan or hosting and any AI usage. I will always flag those before we start so there are no surprises.",
   },
   {
     q: "Is my business data safe?",
@@ -26,13 +46,14 @@ const faqs = [
   },
   {
     q: "What does it cost to work with you?",
-    a: "Pricing depends on the scope and complexity of what you need automated. After our discovery call, I send a clear proposal with a fixed quote, so there are no surprises. Smaller single-workflow projects start lower than a full multi-department operations build.",
+    a: "Pricing depends on the scope and complexity of what you need automated. After our discovery call, I send a clear proposal with a fixed quote. Smaller single-workflow projects start lower than a full multi-department operations build.",
   },
   {
     q: "Can you work with my existing team?",
     a: "Absolutely. I can hand over fully documented workflows your team can maintain, or stay on for ongoing support. Whatever level of involvement works best for you.",
   },
 ];
+
 
 export const Route = createFileRoute("/faq")({
   head: () => ({
