@@ -59,11 +59,11 @@ export function CTAButton({
   variant?: "solid" | "ghost";
 }) {
   const base =
-    "group inline-flex items-center gap-2 rounded-lg px-6 py-3.5 font-display text-sm font-semibold tracking-[-0.01em] transition-all duration-300";
+    "group inline-flex items-center gap-2 rounded-xl px-7 py-4 font-display text-sm font-semibold tracking-[-0.01em] transition-all duration-400";
   const styles =
     variant === "solid"
-      ? "bg-primary text-primary-foreground shadow-[var(--shadow-glow)] hover:-translate-y-0.5 hover:brightness-[1.07]"
-      : "border border-border bg-transparent text-foreground hover:-translate-y-0.5 hover:border-primary hover:text-primary";
+      ? "shimmer bg-primary text-primary-foreground shadow-[var(--shadow-glow)] hover:-translate-y-0.5 hover:shadow-[var(--shadow-glow-lg)] hover:brightness-[1.06]"
+      : "border border-border bg-transparent text-foreground hover:-translate-y-0.5 hover:border-primary hover:text-primary hover:shadow-[var(--shadow-soft)]";
   return (
     <Link to={to} className={`${base} ${styles}`}>
       {children}
