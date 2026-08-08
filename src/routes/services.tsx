@@ -158,7 +158,7 @@ function Services() {
       <PageHero
         eyebrow="What I do"
         title={<>Work that runs itself, so your <span className="text-primary">team doesn't have to</span></>}
-        intro="Every repetitive task that quietly eats your week is a candidate for automation. I map the process, build the workflow and hand it back running on its own, with clear documentation so your team understands exactly what it does and why. You should be able to walk away for a week and come back to work that happened without you."
+        intro="If your week keeps disappearing into the same copy-paste, the same follow-ups, the same little tasks that a person really shouldn't be doing in 2026, you're in the right place. I'll look at how things actually work, build the workflows to handle the repetitive stuff, and hand it back with documentation your team can actually follow. The goal is simple: you walk away for a week, and the work still gets done."
       />
 
       <Section>
