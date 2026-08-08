@@ -20,7 +20,9 @@ export const Route = createFileRoute("/about")({
       },
       { property: "og:image", content: ogImageUrl },
       { name: "twitter:image", content: ogImageUrl },
+      { property: "og:url", content: "https://efficiency-elegance.lovable.app/about" },
     ],
+    links: [{ rel: "canonical", href: "https://efficiency-elegance.lovable.app/about" }],
   }),
   component: About,
 });

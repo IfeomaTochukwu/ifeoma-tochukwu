@@ -31,7 +31,9 @@ export const Route = createFileRoute("/portfolio")({
       },
       { property: "og:image", content: ogImageUrl },
       { name: "twitter:image", content: ogImageUrl },
+      { property: "og:url", content: "https://efficiency-elegance.lovable.app/portfolio" },
     ],
+    links: [{ rel: "canonical", href: "https://efficiency-elegance.lovable.app/portfolio" }],
   }),
   component: Portfolio,
 });
