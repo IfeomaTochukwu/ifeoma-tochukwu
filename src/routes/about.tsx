@@ -119,7 +119,7 @@ function About() {
 
       <section className="bg-sand/60 py-24 md:py-32">
         <div className="shell">
-          <h2 className="text-[2rem] md:text-[2.5rem]">How I work</h2>
+          <h2 className="text-[2rem] md:text-[2.5rem]">How I <span className="text-primary">work</span></h2>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
           {values.map((v) => (
             <div key={v.title} className="card-premium reveal p-8">
