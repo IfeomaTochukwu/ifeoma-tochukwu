@@ -184,17 +184,20 @@ function Home() {
 
           <dl className="mt-12 grid max-w-3xl gap-px overflow-hidden rounded-2xl border border-secondary-foreground/10 bg-secondary-foreground/8 sm:grid-cols-3">
             {[
-              ["15+ workflows built", "Shipped across founders, agencies and ops teams"],
-              ["1 business day", "Typical reply to every enquiry"],
-              ["Every build", "Tested, documented and handed over"],
-            ].map(([n, l]) => (
+              ["15+", "Workflows Built", "Hands-on automation projects"],
+              ["10+", "Tools Connected", "Across AI, CRM & business apps"],
+              ["3", "Automation Platforms", "n8n · Zapier · Make"],
+            ].map(([n, l, sub]) => (
               <div key={l} className="bg-secondary/80 px-6 py-6 backdrop-blur-sm sm:px-7">
-                <dt className="font-display text-xl leading-tight text-primary md:text-2xl">
+                <dt className="font-display text-2xl leading-none text-primary md:text-3xl">
                   {n}
                 </dt>
-                <dd className="mt-3 text-[0.7rem] uppercase leading-relaxed tracking-[0.14em] text-secondary-foreground/50">
+                <dd className="mt-3 text-sm font-semibold text-secondary-foreground/85">
                   {l}
                 </dd>
+                <p className="mt-1.5 text-[0.7rem] uppercase leading-relaxed tracking-[0.14em] text-secondary-foreground/50">
+                  {sub}
+                </p>
               </div>
             ))}
           </dl>
