@@ -431,20 +431,20 @@ function Home() {
       </Section>
 
       {/* FAQ */}
-      <section className="bg-sand/60 py-24 md:py-32">
-        <div className="shell grid gap-14 lg:grid-cols-[0.8fr_1.2fr]">
+      <section className="bg-sand/50 py-28 md:py-40">
+        <div className="shell grid gap-16 lg:grid-cols-[0.8fr_1.2fr]">
           <SectionHeading
             eyebrow="Frequently asked questions"
             title={<>The things founders usually <span className="text-primary">ask first</span></>}
           />
           <div className="divide-y divide-border">
             {faqs.map((f) => (
-              <details key={f.q} className="group py-6">
-                <summary className="flex cursor-pointer list-none items-start justify-between gap-6 text-lg">
-                  <span className="font-display">{f.q}</span>
-                  <GitBranch className="mt-1 size-4 shrink-0 text-primary transition-transform duration-300 group-open:rotate-90" />
+              <details key={f.q} className="group py-7">
+                <summary className="flex cursor-pointer list-none items-start justify-between gap-6 text-lg transition-colors group-hover:text-primary">
+                  <span className="font-display font-semibold">{f.q}</span>
+                  <GitBranch className="mt-1 size-4 shrink-0 text-primary transition-transform duration-400 group-open:rotate-90" />
                 </summary>
-                <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+                <p className="mt-5 max-w-2xl text-sm leading-relaxed text-muted-foreground">
                   {f.a}
                 </p>
               </details>
