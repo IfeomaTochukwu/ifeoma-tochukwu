@@ -55,24 +55,25 @@ function About() {
         <div className="grid gap-16 lg:grid-cols-[1.15fr_0.85fr]">
           <div className="space-y-7 text-lg leading-relaxed text-muted-foreground">
             <p>
-              Most people don't come to me saying "I need automation." They say something closer to
-              "I'm drowning." Enquiries sitting unanswered overnight. The same details typed into
-              three different tools. Invoices going unpaid because nobody had time to chase them.
-              That's the work I take off people's plates, and once it's gone, it stays gone.
+              I build automated workflows and AI agents for small teams that are still running on
+              copy and paste. Enquiries answered while you sleep, bookings confirmed without anyone
+              touching a calendar, invoices chased politely until they get paid, applications sorted
+              before you open your laptop. If a task happens more than twice a week and follows a
+              pattern, it usually doesn't need a person.
             </p>
             <p>
-              I found my way here the way most operators do, by being the person things kept falling
-              on. I was the one keeping the sheets updated, the one sending the reminders, the one
-              noticing that half of my week was spent moving information from one place to another.
-              So I started building small systems to handle it. Then I built them for other people.
-              Now that's the whole job.
+              I got into this the ordinary way, by being the person the admin kept landing on. Sheets
+              to update, reminders to send, the same information moved from one place to another
+              because that's how it had always been done. Once I saw how much of a week that quietly
+              eats, I couldn't unsee it. I started building small systems to take those tasks off my
+              own plate, and I liked the work far more than the work it replaced.
             </p>
             <p>
-              What that looks like in practice: lead enquiries answered in seconds instead of hours.
-              Bookings confirmed and reminded without anyone touching a calendar. Invoices chased
-              politely until they get paid. CVs screened and ranked before you open your laptop.
-              Orders routed to the right person the moment they land. If a task happens more than
-              twice a week and follows a pattern, it usually doesn't need a person.
+              So I went all in on it. I trained properly, built workflow after workflow, broke them
+              on purpose to learn how they fail, and rebuilt them until they held. The projects on my
+              portfolio page are real, working builds: customer enquiry response, appointment
+              booking, resume screening, payment follow-up, smart order routing. You can open them
+              and see exactly how each one is wired.
             </p>
             <p>
               I work in n8n, Make and Zapier, with OpenAI and Claude for the parts that need
@@ -94,11 +95,12 @@ function About() {
               second cup of coffee.
             </p>
             <p>
-              The part I like most is the week after handover, when a client tells me they forgot the
-              task existed. That's the goal. If your week feels heavier than it should, there is
-              almost certainly something on your plate right now that doesn't need to be there. Tell
-              me what your week looks like and I'll show you where to start.
+              I'm early in this career and I treat that as an advantage for you. You get my full
+              attention, quick turnaround, and someone who genuinely wants your build to work,
+              because my reputation is being written right now. If your week feels heavier than it
+              should, tell me what it looks like and I'll show you where to start.
             </p>
+
 
           </div>
 
