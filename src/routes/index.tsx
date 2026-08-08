@@ -216,34 +216,32 @@ function Home() {
         <div className="pointer-events-none absolute -right-32 -top-40 -z-10 size-[38rem] rounded-full bg-primary/15 blur-[140px]" />
         <div className="pointer-events-none absolute -bottom-48 left-1/3 -z-10 size-[28rem] rounded-full bg-primary/8 blur-[120px]" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
-        <div className="shell relative pb-24 pt-24 md:pb-32 md:pt-32">
+        <div className="shell relative pb-20 pt-20 md:pb-24 md:pt-24">
           <div className="max-w-3xl">
             <p className="eyebrow">
               <span className="eyebrow-dot" style={{ color: "var(--primary)" }}>
                 AI Automation Specialist · Workflow Consultant
               </span>
             </p>
-            <h1 className="mt-7 max-w-2xl text-[2.4rem] leading-[1.02] md:text-[3.5rem] lg:text-[4rem]">
+            <h1 className="mt-5 max-w-2xl text-[2rem] leading-[1.06] md:text-[2.9rem] lg:text-[3.25rem]">
               Helping Businesses Work Smarter Through{" "}
               <span className="block bg-gradient-to-r from-primary to-primary-bright bg-clip-text text-transparent">
                 AI-Powered Automation
               </span>
             </h1>
-            <p className="mt-8 max-w-xl text-base leading-[1.8] text-secondary-foreground/55 md:text-lg">
-              I'm Ifeoma Ossai Tochukwu, an AI Automation Specialist. I work with businesses to
-              simplify the way they operate by replacing repetitive processes with{" "}
-              <span className="text-primary">intelligent automation</span>. Whether it's capturing
-              leads, managing client onboarding, or connecting everyday business tools, I build
-              reliable systems that save time and keep operations running smoothly.
+            <p className="mt-6 max-w-xl text-base leading-[1.7] text-secondary-foreground/55">
+              I'm Ifeoma Ossai Tochukwu. I help businesses replace repetitive manual work with{" "}
+              <span className="text-primary">intelligent automation</span>, from lead capture to
+              client onboarding to the everyday tools that never quite talk to each other.
             </p>
-            <p className="mt-8 font-display text-lg font-extrabold uppercase tracking-[0.04em] text-primary md:text-xl">
+            <p className="mt-6 font-display text-base font-extrabold uppercase tracking-[0.04em] text-primary">
               Automation that runs your busywork.
             </p>
-            <div className="mt-10 flex flex-wrap items-center gap-5">
+            <div className="mt-8 flex flex-wrap items-center gap-4">
               <CTAButton to="/portfolio">Explore my work</CTAButton>
               <Link
                 to="/services"
-                className="group inline-flex items-center gap-2 rounded-xl border border-secondary-foreground/20 px-7 py-4 font-display text-sm font-semibold text-secondary-foreground/90 transition-all duration-400 hover:-translate-y-0.5 hover:border-primary hover:text-primary"
+                className="group inline-flex items-center gap-2 rounded-xl border border-secondary-foreground/20 px-6 py-3.5 font-display text-sm font-semibold text-secondary-foreground/90 transition-all duration-400 hover:-translate-y-0.5 hover:border-primary hover:text-primary"
               >
                 See how I help
                 <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -251,14 +249,14 @@ function Home() {
             </div>
           </div>
 
-          <dl className="mt-16 grid max-w-2xl grid-cols-3 gap-px overflow-hidden rounded-2xl border border-secondary-foreground/10 bg-secondary-foreground/8">
+          <dl className="mt-12 grid max-w-2xl grid-cols-3 gap-px overflow-hidden rounded-2xl border border-secondary-foreground/10 bg-secondary-foreground/8">
             {[
               ["15+", "Workflows Built"],
               ["10+", "Business Systems Integrated"],
               ["100%", "Custom Solutions"],
             ].map(([n, l]) => (
-              <div key={l} className="bg-secondary/80 px-6 py-7 backdrop-blur-sm sm:px-8 sm:py-8">
-                <dt className="font-display text-3xl leading-none text-primary md:text-4xl lg:text-5xl">
+              <div key={l} className="bg-secondary/80 px-6 py-6 backdrop-blur-sm sm:px-7">
+                <dt className="font-display text-3xl leading-none text-primary md:text-4xl">
                   {n}
                 </dt>
                 <dd className="mt-3 text-[0.7rem] uppercase leading-relaxed tracking-[0.14em] text-secondary-foreground/50">
@@ -289,7 +287,7 @@ function Home() {
           </Link>
         </div>
 
-        <div className="mt-14 grid gap-8">
+        <div className="mt-12 grid gap-8">
           {projects.map((p) => (
             <article key={p.name} className="card-premium reveal overflow-hidden p-0">
               <WorkflowImage
@@ -331,7 +329,7 @@ function Home() {
             title={<>Practical automation, built around <span className="text-primary">how your business actually runs</span></>}
             intro="Every engagement starts the same way: understand the process, remove the manual steps, leave behind something your team can trust."
           />
-          <div className="mt-16 grid gap-6 sm:grid-cols-2">
+          <div className="mt-12 grid gap-6 sm:grid-cols-2">
             {services.map((s) => (
               <div key={s.title} className="card-premium reveal p-9">
                 <div className="flex size-12 items-center justify-center rounded-xl bg-primary/8">
@@ -388,10 +386,10 @@ function Home() {
           <p className="eyebrow">
             <span className="eyebrow-dot" style={{ color: "var(--primary)" }}>My process</span>
           </p>
-          <h2 className="mt-5 max-w-2xl text-[2.1rem] leading-[1.05] md:text-[2.9rem]">
+          <h2 className="mt-4 max-w-2xl text-[1.75rem] leading-[1.12] md:text-[2.25rem]">
             Four steps, <span className="text-primary">no surprises</span> along the way
           </h2>
-          <div className="mt-20 grid gap-10 md:grid-cols-4">
+          <div className="mt-14 grid gap-8 md:grid-cols-4">
             {process.map((p) => (
               <div key={p.step} className="reveal border-t border-secondary-foreground/12 pt-7">
                 <span className="font-display text-sm font-bold text-primary">{p.step}</span>
@@ -412,7 +410,7 @@ function Home() {
           title={<>Tools chosen for the job, <span className="text-primary">not for the logo</span></>}
           intro="I work across the automation platforms and APIs most businesses already touch, and pick whichever keeps your system simplest to maintain."
         />
-        <div className="mt-14 flex flex-wrap gap-3">
+        <div className="mt-10 flex flex-wrap gap-3">
           {stack.map((t) => (
             <span
               key={t}
@@ -431,7 +429,7 @@ function Home() {
 
       {/* FAQ */}
       <section className="bg-sand/50 py-20 md:py-28">
-        <div className="shell grid gap-16 lg:grid-cols-[0.8fr_1.2fr]">
+        <div className="shell grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
           <SectionHeading
             eyebrow="Frequently asked questions"
             title={<>The things founders usually <span className="text-primary">ask first</span></>}
