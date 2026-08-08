@@ -24,6 +24,7 @@ export function SiteFooter() {
               { to: "/portfolio", label: "Portfolio" },
               { to: "/services", label: "Services" },
               { to: "/tech-stack", label: "Tech Stack" },
+              { to: "/faq", label: "FAQ" },
               { to: "/contact", label: "Contact" },
             ].map((l) => (
               <Link
