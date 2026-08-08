@@ -174,26 +174,31 @@ const stack = [
 
 const faqs = [
   {
-    q: "How do I know which processes are worth automating?",
-    a: "That's the first thing we work out together. Generally, anything repetitive, rule-based and done more than a few times a week is a strong candidate. If a process is still changing week to week, I'll usually recommend stabilising it before we automate it.",
+    q: "How long does a project usually take?",
+    a: "A simple two-app workflow is usually delivered in 1 to 3 days. A multi-step workflow connecting several tools with AI steps and error handling takes 4 to 7 days. A larger operations build across several departments runs 2 to 4 weeks, delivered in stages so you see value early.",
+  },
+  {
+    q: "What do you need from me to get started?",
+    a: "A clear picture of the outcome you want, a quick walkthrough of how the process runs today, and access to the tools involved. If you are not sure what you need, just describe the problem in plain English and I will map the workflow for you before anything is built.",
+  },
+  {
+    q: "I have never used n8n or automation tools before. Is that a problem?",
+    a: "Not at all. I build, test and hand everything over with documentation and a short video walkthrough, so you can run, monitor and adjust it without a technical background.",
   },
   {
     q: "Do I need to change the tools my team already uses?",
-    a: "Almost never. Most of my work connects the tools you have. If something genuinely can't do what you need, I'll say so and explain the trade-offs before anything is replaced.",
-  },
-  {
-    q: "How long does a project usually take?",
-    a: "A single focused workflow typically takes one to two weeks. A larger operations overhaul across several departments runs four to eight weeks, delivered in stages so you see value early.",
+    a: "Almost never. Most of my work connects the tools you have. If something genuinely cannot do what you need, I will say so and explain the trade-offs before anything is replaced.",
   },
   {
     q: "What happens if an automation breaks?",
-    a: "Every build includes error handling and alerts, so failures surface immediately rather than silently. After handover there's a support window, and ongoing maintenance is available if you'd prefer someone watching it for you.",
+    a: "Every build includes error handling, retries and alerts, so failures surface immediately rather than silently. You will know something needs attention before your customers do.",
   },
   {
     q: "Is my business data safe?",
     a: "Automations run inside your own accounts and workspaces wherever possible, with access scoped to only what a workflow needs. I document every connection so you always know what talks to what.",
   },
 ];
+
 
 function Home() {
   return (
