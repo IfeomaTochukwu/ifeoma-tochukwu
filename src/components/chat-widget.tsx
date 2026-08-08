@@ -98,8 +98,8 @@ export function ChatWidget() {
         >
           <header className="flex items-start justify-between gap-4 border-b border-border bg-sand/60 px-5 py-4">
             <div>
-              <p className="eyebrow">Automation assistant</p>
-              <h3 className="mt-1 text-base leading-tight">Ask about workflows</h3>
+              <p className="eyebrow">Ifeoma's assistant</p>
+              <h3 className="mt-1 text-base leading-tight">How can I help?</h3>
             </div>
             <button
               type="button"
@@ -157,7 +157,7 @@ export function ChatWidget() {
                     void handleSend();
                   }
                 }}
-                placeholder="What would you like to automate?"
+                placeholder="Type your message..."
                 aria-label="Message"
                 className="max-h-28 flex-1 resize-none bg-transparent py-1.5 text-sm leading-relaxed text-foreground outline-none placeholder:text-muted-foreground"
               />
