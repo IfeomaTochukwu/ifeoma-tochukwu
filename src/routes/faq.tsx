@@ -14,7 +14,7 @@ const faqs = [
   },
   {
     q: "How long does a project usually take?",
-    a: "A single focused workflow typically takes one to two weeks. A larger operations overhaul across several departments runs four to eight weeks, delivered in stages so you see value early.",
+    a: "A simple single workflow can be live in two to seven days. A multi-step workflow connecting several tools takes two to four weeks. A larger operations overhaul across several departments runs four to eight weeks, delivered in stages so you see value early.",
   },
   {
     q: "What happens if an automation breaks?",
