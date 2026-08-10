@@ -1,10 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ogImageUrl } from "@/lib/site-config";
-import { useState } from "react";
-import { useServerFn } from "@tanstack/react-start";
-import { ArrowUpRight, Check, Loader2 } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { PageHero, Section } from "@/components/ui-bits";
-import { submitContactForm } from "@/lib/contact.functions";
 import { contactChannels } from "@/lib/site-config";
 import { externalLinkProps } from "@/lib/external-links";
 import { WhatsAppIcon } from "@/components/whatsapp-icon";
@@ -64,7 +61,6 @@ function Contact() {
             </div>
           </div>
 
-          </div>
 
           {/* Channels */}
           <div className="space-y-6">
@@ -93,35 +89,5 @@ function Contact() {
         </div>
       </Section>
     </>
-  );
-}
-
-function Field({
-  label,
-  name,
-  type = "text",
-  placeholder,
-  required,
-}: {
-  label: string;
-  name: string;
-  type?: string;
-  placeholder?: string;
-  required?: boolean;
-}) {
-  return (
-    <div className="flex flex-col gap-2">
-      <label htmlFor={name} className="text-xs uppercase tracking-[0.14em] text-muted-foreground">
-        {label}
-      </label>
-      <input
-        id={name}
-        name={name}
-        type={type}
-        required={required}
-        placeholder={placeholder}
-        className="rounded-xl border border-input bg-background px-4 py-3 text-sm outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-primary"
-      />
-    </div>
   );
 }
