@@ -110,6 +110,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
     scripts: [
+      { src: "https://www.googletagmanager.com/gtag/js?id=G-6EJ87W8STV", async: true },
+      {
+        children: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6EJ87W8STV',{send_page_view:false});`,
+      },
       {
         type: "application/ld+json",
         children: JSON.stringify({
@@ -172,6 +176,7 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const router = useRouter();
 
   useEffect(() => {
     const handler = (e: MouseEvent) => {
