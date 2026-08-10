@@ -42,7 +42,9 @@ export async function storeContactSubmission(input: ContactInput) {
               Company: input.company || "",
               Budget: input.budget || "",
               Message: input.message,
-              Source: "Website Contact Form",
+              // Match the values existing Airtable automations filter on
+              Source: "Website",
+              "Lead Status": "New",
             },
           },
         ],
