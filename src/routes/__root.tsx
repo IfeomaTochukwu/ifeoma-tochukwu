@@ -199,7 +199,7 @@ function RootComponent() {
       }
     };
     track();
-    return router.subscribe("onLoad", track);
+    return router.subscribe(track);
   }, [router]);
 
   return (
