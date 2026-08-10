@@ -190,6 +190,18 @@ function RootComponent() {
     return () => document.removeEventListener("mousemove", handler);
   }, []);
 
+  // Track Google Analytics page views on client-side route changes
+  useEffect(() => {
+    const track = () => {
+      const gtag = (window as any).gtag;
+      if (typeof gtag === "function") {
+        gtag("event", "page_view", { page_path: window.location.pathname + window.location.search });
+      }
+    };
+    track();
+    return router.subscribe("onLoad", track);
+  }, [router]);
+
   return (
     <QueryClientProvider client={queryClient}>
       <SiteNav />
