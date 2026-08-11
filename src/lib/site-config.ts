@@ -53,4 +53,4 @@ import ogShareImg from "@/assets/og-share.jpg?url";
 
 // Absolute URL for social share previews (crawlers require absolute URLs).
 // The published domain is used so crawlers (WhatsApp, LinkedIn, etc.) can fetch it.
-export const ogImageUrl = `https://ifeoma-tochukwu.lovable.app${ogShareImg}`;
+export const ogImageUrl = `https://ifeoma-tochukwu.lovable.app${ogShareImg}?v=20260811`;
