@@ -85,6 +85,7 @@ const groups: { label: string; items: Tool[] }[] = [
       { name: "Stripe", note: "Payment events driving invoices, follow-ups and reporting", slug: "stripe" },
       { name: "Typeform", note: "Clean intake forms feeding structured data downstream", slug: "typeform" },
       { name: "Telegram", note: "Instant alerts and lightweight internal notifications", slug: "telegram" },
+      { name: "WhatsApp Business", note: "Automated replies, follow-ups and lead conversations", slug: "whatsapp" },
     ],
   },
   {

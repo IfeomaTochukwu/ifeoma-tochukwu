@@ -53,51 +53,40 @@ function About() {
 
       <Section>
         <div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr]">
-          <div className="space-y-7 text-lg leading-relaxed text-muted-foreground">
-            <p>
-              I build automated workflows and AI agents for small teams that are still running on
-              copy and paste. Enquiries answered while you sleep, bookings confirmed without anyone
-              touching a calendar, invoices chased politely until they get paid, applications sorted
-              before you open your laptop. If a task happens more than twice a week and follows a
-              pattern, it usually doesn't need a person.
-            </p>
-            <p>
-              I got into this the ordinary way, by being the person the admin kept landing on. Sheets
-              to update, reminders to send, the same information moved from one place to another
-              because that's how it had always been done. Once I saw how much of a week that quietly
-              eats, I couldn't unsee it. I started building small systems to take those tasks off my
-              own plate, and I liked the work far more than the work it replaced.
-            </p>
-            <p>
-              So I went all in on it. I trained properly, built workflow after workflow, broke them
-              on purpose to learn how they fail, and rebuilt them until they held. The projects on my
-              portfolio page are real, working builds: customer enquiry response, appointment
-              booking, resume screening, payment follow-up, smart order routing, and so on. You can
-              open them and see exactly how each one is wired.
-            </p>
-            <p>
-              I work in n8n, Make and Zapier, with a range of AI models for the parts that need
-              judgement, and I connect whatever you already pay for: your CRM, your inbox, your
-              sheets, your forms, your payment tool. When something has no native integration, I
-              build the connection with APIs and webhooks rather than telling you it can't be done.
-            </p>
-            <p>
-              How I work is simple. We start with a short call about your week, not your tools. I map
-              the process, tell you honestly which parts are worth automating and which are not, then
-              build, test it against real data, and hand it over with documentation and a short video
-              walkthrough. Every build ships with error handling and alerts, so if something breaks
-              you hear it from the system, not from an angry customer.
-            </p>
-            <p>
-              I won't automate everything for the sake of it. Some conversations need a real voice.
-              Some decisions need a real brain. But the scheduling, sorting, reminding and copying is
-              better handled by something calm and reliable that never forgets and never needs a
-              second cup of coffee.
-            </p>
-            <p>
-              If your week feels heavier than it should, tell me what it looks like. I'll map it out
-              for free, show you exactly where to start, and you decide what happens next.
-            </p>
+          <div>
+            <h2 className="text-[1.75rem] leading-[1.15] md:text-[2.25rem]">
+              Designing <span className="text-primary">Smarter Ways</span> To Work
+            </h2>
+            <div className="mt-8 space-y-7 text-lg leading-relaxed text-muted-foreground">
+              <p>
+                I'm Ifeoma, an AI Automation Specialist. I help small businesses and busy teams
+                spend less time on repetitive work and more time on the things that actually need
+                their attention.
+              </p>
+              <p>
+                When I work with a business, I don't come in assuming everything needs to be
+                automated. I first want to understand how you currently do things. What takes up
+                the most time? What do you keep forgetting to follow up on? What do you have to
+                check yourself every single time?
+              </p>
+              <p>
+                Then we look at what's taking up your time and what can be made easier. If
+                something keeps eating up your time for no good reason, I want to find a better
+                way to handle it.
+              </p>
+              <p>
+                The best part for me is seeing a client realise, "Wait, I don't have to do this
+                anymore?" When the repetitive stuff is taken care of, they can focus on running
+                their business instead of constantly stopping to deal with things that could have
+                been handled automatically.
+              </p>
+              <p>
+                If your week feels heavier than it should, I can almost guarantee there is at
+                least one task on your plate that does not need to be there. Let's find it and
+                remove it, so you can get back to the work you actually started this business to
+                do.
+              </p>
+            </div>
           </div>
 
 
