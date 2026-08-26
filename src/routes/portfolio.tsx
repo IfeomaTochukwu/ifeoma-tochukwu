@@ -4,6 +4,7 @@ import appointmentShot from "@/assets/appointment-booking-workflow.jpg.asset.jso
 import paymentShot from "@/assets/payment-followup-workflow.jpg.asset.json";
 import enquiryShot from "@/assets/enquiry-management-workflow.jpg.asset.json";
 import leadCaptureShot from "@/assets/lead-capture-workflow.png.asset.json";
+import luxeNestShot from "@/assets/luxenest-support-agent-workflow.jpg.asset.json";
 import resumeShot from "@/assets/resume-screening-workflow.jpg.asset.json";
 import smartOrderShot from "@/assets/smart-order-routing-workflow.jpg.asset.json";
 import {
