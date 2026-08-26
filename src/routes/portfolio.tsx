@@ -403,6 +403,26 @@ function Portfolio() {
 
             </div>
 
+            {cs.extraImage && (
+              <figure className="mt-6 overflow-hidden rounded-3xl border border-secondary/15 bg-[image:var(--gradient-ink)] p-4 shadow-[var(--shadow-lift)]">
+                <WorkflowImage
+                  src={cs.extraImage}
+                  alt={cs.extraImageAlt ?? `${cs.title} workflow, second view`}
+                  caption="The same workflow, full canvas view"
+                >
+                  <img
+                    src={cs.extraImage}
+                    alt={cs.extraImageAlt ?? `${cs.title} workflow, second view`}
+                    loading="lazy"
+                    className="w-full rounded-2xl object-contain"
+                  />
+                </WorkflowImage>
+                <figcaption className="mt-4 text-center text-[0.7rem] uppercase tracking-[0.2em] text-secondary-foreground/50">
+                  The same workflow, full canvas view
+                </figcaption>
+              </figure>
+            )}
+
             <div className="mt-6 grid gap-6 md:grid-cols-3">
               {cs.impact.map((m) => (
                 <div key={m.label} className="card-premium p-8">
