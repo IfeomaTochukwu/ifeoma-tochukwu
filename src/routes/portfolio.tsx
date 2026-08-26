@@ -3,6 +3,7 @@ import { ogImageUrl } from "@/lib/site-config";
 import appointmentShot from "@/assets/appointment-booking-workflow.jpg.asset.json";
 import paymentShot from "@/assets/payment-followup-workflow.jpg.asset.json";
 import enquiryShot from "@/assets/enquiry-management-workflow.jpg.asset.json";
+import leadCaptureShot from "@/assets/lead-capture-workflow.png.asset.json";
 import resumeShot from "@/assets/resume-screening-workflow.jpg.asset.json";
 import smartOrderShot from "@/assets/smart-order-routing-workflow.jpg.asset.json";
 import {
@@ -72,6 +73,8 @@ type CaseStudy = {
   lessons: string;
   image?: string;
   imageAlt?: string;
+  extraImage?: string;
+  extraImageAlt?: string;
 };
 
 const caseStudies: CaseStudy[] = [
@@ -122,6 +125,9 @@ const caseStudies: CaseStudy[] = [
     image: enquiryShot.url,
     imageAlt:
       "n8n workflow canvas: enquiry received via webhook, saved to Google Sheets, added to Airtable, confirmation and notification emails sent, Gemini summarises and prioritises, and urgent enquiries trigger an alert email",
+    extraImage: leadCaptureShot.url,
+    extraImageAlt:
+      "n8n workflow canvas: website enquiry received, lead saved to Google Sheets, CRM record created, confirmation and notification emails sent, Gemini message a model, JavaScript code step, record updated, and urgent enquiries branch to an alert email",
   },
   {
     id: "resume-screening",
