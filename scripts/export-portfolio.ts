@@ -72,7 +72,7 @@ function readme() {
     )
     .join("\n");
 
-  return `# Ifeoma Ossai Tochukwu — AI Automation Specialist & Workflow Consultant
+  return `# Ifeoma Ossai Tochukwu | AI Automation Specialist & Workflow Consultant
 
 I design AI agents and automated workflows that remove repetitive work from businesses:
 lead capture, bookings, customer support, recruitment screening, payment follow-ups and
@@ -109,10 +109,10 @@ the automation logic and the measured impact, with the actual workflow canvas in
 
 ## How I work
 
-1. **Discovery** — I map the process as it runs today and find the steps worth automating.
-2. **Design** — I plan the trigger, the logic, the business rules and the fallbacks.
-3. **Build** — I connect the tools, write any custom logic and test with real data.
-4. **Handover** — You get a working workflow, documentation and support after launch.
+1. **Discovery**: I map the process as it runs today and find the steps worth automating.
+2. **Design**: I plan the trigger, the logic, the business rules and the fallbacks.
+3. **Build**: I connect the tools, write any custom logic and test with real data.
+4. **Handover**: You get a working workflow, documentation and support after launch.
 
 [Book a free automation discovery call](https://calendly.com/ifeomaossai01/free-ai-automation-discovery-call)
 
