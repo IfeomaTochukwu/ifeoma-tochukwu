@@ -114,9 +114,8 @@ the automation logic and the measured impact, with the actual workflow canvas in
 3. **Build**: I connect the tools, write any custom logic and test with real data.
 4. **Handover**: You get a working workflow, documentation and support after launch.
 
-[Book a free automation discovery call](https://calendly.com/ifeomaossai01/free-ai-automation-discovery-call)
-
 ---
+
 
 ## About this repository
 
