@@ -1,29 +1,58 @@
-# Welcome to your Lovable project
+# Ifeoma Ossai Tochukwu | AI Automation Specialist & Workflow Consultant
 
-This project was built with [Lovable](https://lovable.dev).
+I design AI agents and automated workflows that remove repetitive work from businesses:
+lead capture, bookings, customer support, recruitment screening, payment follow-ups and
+order routing that run without anyone starting them.
 
-## Build with Lovable
+**Live portfolio:** https://ifeoma-tochukwu.lovable.app
+**Hire me on Upwork:** https://www.upwork.com/freelancers/~01874046ed11a95a09
+**LinkedIn:** https://www.linkedin.com/in/ifeoma-ossai
+**Email:** ifeomaossai01@gmail.com
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+---
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+## Case studies
 
-## Development
+| Project | Client type | Core tools |
+| --- | --- | --- |
+| [AI customer support & consultation booking agent](docs/case-studies/luxenest-customer-support-consultation-agent.md) | LuxeNest Interiors | n8n, Google Gemini, Google Calendar, Google Sheets |
+| [Lead Capture & Enquiry Management](docs/case-studies/lead-capture-enquiry-management.md) | B2B services company | n8n, Google Sheets, Airtable, Gmail |
+| [AI resume screening & candidate evaluation](docs/case-studies/resume-screening.md) | Recruitment team | n8n, Airtable, Google Drive, Google Gemini |
+| [Appointment booking & client scheduling automation](docs/case-studies/appointment-booking.md) | Coaching business | n8n, Airtable, Google Calendar, Google Meet |
+| [Automated Payment Follow-Up System](docs/case-studies/payment-follow-up.md) | Service business | n8n, Airtable, Gmail |
+| [Smart Order Routing & Sales Alerts](docs/case-studies/smart-order-routing.md) | Sales & operations team | n8n, Google Forms, Google Sheets, Airtable |
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Each case study documents the business problem, the workflow design, the tools connected,
+the automation logic and the measured impact, with the actual workflow canvas included.
 
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
+---
 
-## Built with
+## What I work with
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+**Automation platforms:** n8n, Make, Zapier
+**AI:** conversational agents, document and resume analysis, summarisation, priority scoring
+**Data & CRM:** Airtable, Google Sheets, HubSpot-style CRMs
+**Comms:** Gmail, Slack, WhatsApp Business
+**Scheduling:** Google Calendar, Google Meet
+**Custom logic:** JavaScript inside workflow steps
+
+---
+
+## How I work
+
+1. **Discovery**: I map the process as it runs today and find the steps worth automating.
+2. **Design**: I plan the trigger, the logic, the business rules and the fallbacks.
+3. **Build**: I connect the tools, write any custom logic and test with real data.
+4. **Handover**: You get a working workflow, documentation and support after launch.
+
+[Book a free automation discovery call](https://calendly.com/ifeomaossai01/free-ai-automation-discovery-call)
+
+---
+
+## About this repository
+
+This repository holds the source code of my portfolio website and the written case studies
+above. The case-study markdown is generated from the site content, so it stays in sync with
+the live portfolio.
+
+<sub>Generated automatically from the portfolio site content.</sub>
