@@ -81,7 +81,7 @@ order routing that run without anyone starting them.
 **Live portfolio:** ${SITE}
 **Hire me on Upwork:** https://www.upwork.com/freelancers/~01874046ed11a95a09
 **LinkedIn:** https://www.linkedin.com/in/ifeoma-ossai
-**Email:** ifeomaossai01@gmail.com
+
 
 ---
 
