@@ -125,8 +125,17 @@ export const caseStudies: CaseStudy[] = [
     extraImage: xTelegramShot.url,
     extraImageAlt:
       "Telegram chat showing finished AI-written posts sent to the content assistant bot with approval confirmations before publishing",
+    gallery: [
+      {
+        src: xContentSheet,
+        alt: "Google Sheet content calendar with scheduled topics, status and the generated post saved back into each row",
+      },
+      {
+        src: xContentPublished,
+        alt: "Published posts live on the social channel after approval",
+      },
+    ],
   },
-  {
     id: "lead-capture-enquiry-management",
 
     client: "B2B services company",
