@@ -24,6 +24,7 @@ export type CaseStudy = {
   imageAlt?: string;
   extraImage?: string;
   extraImageAlt?: string;
+  gallery?: { src: string; alt: string }[];
 };
 
 export const caseStudies: CaseStudy[] = [
