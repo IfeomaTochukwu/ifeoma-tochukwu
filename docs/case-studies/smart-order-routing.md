@@ -53,10 +53,6 @@ I built a workflow that automatically evaluates every incoming order, separates 
 - The right team is alerted at the right time
 - Sales can respond faster to valuable opportunities
 
-## What I took away
-
-The strength of this workflow is the decision it removes: no one has to guess which orders matter. The logic follows the real business rule shown in the screenshot, so sales attention is directed where it can create the most value.
-
 ---
 
 [Back to all case studies](../../README.md) · [See it on the live site](https://ifeoma-tochukwu.lovable.app/portfolio#smart-order-routing)

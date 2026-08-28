@@ -53,10 +53,6 @@ I built an AI-powered workflow that automates the first stage of resume screenin
 - Application details, resumes and evaluations stay together
 - Candidates get a prompt acknowledgement of their application
 
-## What I took away
-
-The workflow supports recruiters with the initial screening process. It does not replace human judgment or make the final hiring decision.
-
 ---
 
 [Back to all case studies](../../README.md) · [See it on the live site](https://ifeoma-tochukwu.lovable.app/portfolio#resume-screening)

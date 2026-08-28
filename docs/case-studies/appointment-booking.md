@@ -56,10 +56,6 @@ I built an automated booking workflow that connects the booking form with Airtab
 - Appointment records stay organised and confirmations go out faster
 - Clients stay informed and coaches arrive prepared for every session
 
-## What I took away
-
-This project showed how much value comes from connecting several small administrative tasks into one workflow. Each task is simple on its own, but together they create a much smoother experience for both the business owner and the client.
-
 ---
 
 [Back to all case studies](../../README.md) · [See it on the live site](https://ifeoma-tochukwu.lovable.app/portfolio#appointment-booking)

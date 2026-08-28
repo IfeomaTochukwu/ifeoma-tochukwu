@@ -15,13 +15,14 @@ const list = (items: string[]) => items.map((i) => `- ${i}`).join("\n");
 function caseStudyMarkdown(cs: CaseStudy) {
   const img = abs(cs.image);
   const extra = abs(cs.extraImage);
+  const gallery = (cs.gallery ?? []).map((g) => `![${g.alt}](${abs(g.src)})`).join("\n");
   return `# ${cs.title}
 
 **Client type:** ${cs.client}
 
 ${cs.summary}
 
-${img ? `![${cs.imageAlt ?? cs.title}](${img})\n` : ""}${extra ? `![${cs.extraImageAlt ?? cs.title}](${extra})\n` : ""}
+${img ? `![${cs.imageAlt ?? cs.title}](${img})\n` : ""}${extra ? `![${cs.extraImageAlt ?? cs.title}](${extra})\n` : ""}${gallery ? `${gallery}\n` : ""}
 ## The challenge
 
 ${cs.challenge}
@@ -51,10 +52,6 @@ ${cs.impact.map((m) => `| **${m.value}** | ${m.label} |`).join("\n")}
 ## Outcomes
 
 ${list(cs.results)}
-
-## What I took away
-
-${cs.lessons}
 
 ---
 

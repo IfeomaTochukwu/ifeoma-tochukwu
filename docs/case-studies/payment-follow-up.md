@@ -48,10 +48,6 @@ I built a workflow that automates the follow-up process so unpaid payments don't
 - Consistent customer communication on outstanding payments
 - Reduced chance of a payment reminder being missed
 
-## What I took away
-
-A small, focused workflow can remove a daily administrative habit entirely. The value here is consistency: the reminder goes out whether or not anyone remembers to look.
-
 ---
 
 [Back to all case studies](../../README.md) · [See it on the live site](https://ifeoma-tochukwu.lovable.app/portfolio#payment-follow-up)

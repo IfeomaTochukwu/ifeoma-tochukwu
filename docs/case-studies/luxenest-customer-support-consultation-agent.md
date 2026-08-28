@@ -57,10 +57,6 @@ I built an AI agent inside n8n that can hold a natural conversation, collect the
 - The team gets one clean Slack notification per confirmed booking
 - The business rules are enforced consistently on every interaction
 
-## What I took away
-
-The agent is only useful because it respects the real business rules. Blocking weekends and preventing double bookings matter just as much as the conversation itself. The best automation does not just reply fast; it makes the downstream work cleaner.
-
 ---
 
 [Back to all case studies](../../README.md) · [See it on the live site](https://ifeoma-tochukwu.lovable.app/portfolio#luxenest-customer-support-consultation-agent)
