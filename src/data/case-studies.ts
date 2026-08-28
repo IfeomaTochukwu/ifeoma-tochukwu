@@ -136,6 +136,7 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
   },
+  {
     id: "lead-capture-enquiry-management",
 
     client: "B2B services company",
