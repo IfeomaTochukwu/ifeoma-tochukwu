@@ -75,7 +75,8 @@ export const caseStudies: CaseStudy[] = [
     image: luxeNestShot.url,
     imageAlt:
       "n8n workflow canvas for the LuxeNest Interiors AI agent: when chat message received, AI Agent node with Google Gemini Chat Model, Simple Memory, Code Tool, append or update row in Google Sheets, create an event in Google Calendar, Slack post message, and get events in Google Calendar to check availability",
-  {
+  },
+
     id: "ai-x-content-generator-with-approval",
     client: "Personal brand (my own content engine)",
     title: "AI content generator that writes and publishes my X posts",
