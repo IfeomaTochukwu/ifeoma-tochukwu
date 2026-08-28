@@ -3,7 +3,7 @@
  * per project in docs/case-studies/. Run with: bun run export:portfolio
  * Every project added on the Portfolio page is picked up automatically.
  */
-import { mkdirSync, writeFileSync, rmSync } from "node:fs";
+import { mkdirSync, writeFileSync, rmSync, copyFileSync, existsSync } from "node:fs";
 import { caseStudies, type CaseStudy } from "../src/data/case-studies";
 
 const SITE = "https://ifeoma-tochukwu.lovable.app";
@@ -15,7 +15,17 @@ const list = (items: string[]) => items.map((i) => `- ${i}`).join("\n");
 function caseStudyMarkdown(cs: CaseStudy) {
   const img = abs(cs.image);
   const extra = abs(cs.extraImage);
-  const gallery = (cs.gallery ?? []).map((g) => `![${g.alt}](${abs(g.src)})`).join("\n");
+  const gallery = (cs.gallery ?? [])
+    .map((g) => {
+      const name = (g.src.split("/").pop() ?? "").split("?")[0].replace(/-[A-Za-z0-9_]{8,}\./, ".");
+      const local = `src/assets/${name}`;
+      if (existsSync(local)) {
+        copyFileSync(local, `${OUT}/images/${name}`);
+        return `![${g.alt}](images/${name})`;
+      }
+      return `![${g.alt}](${abs(g.src)})`;
+    })
+    .join("\n");
   return `# ${cs.title}
 
 **Client type:** ${cs.client}
@@ -125,7 +135,7 @@ the live portfolio.
 }
 
 rmSync(OUT, { recursive: true, force: true });
-mkdirSync(OUT, { recursive: true });
+mkdirSync(`${OUT}/images`, { recursive: true });
 for (const cs of caseStudies) {
   writeFileSync(`${OUT}/${cs.id}.md`, caseStudyMarkdown(cs));
 }

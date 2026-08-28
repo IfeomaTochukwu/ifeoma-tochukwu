@@ -6,8 +6,8 @@ A scheduled AI workflow that researches a topic, writes a post in the brand's vo
 
 ![n8n workflow canvas for the AI content generator: schedule trigger, get rows in Google Sheets, Tavily HTTP research request, AI Agent with Google Gemini Chat Model, code in JavaScript, update row in sheet, Telegram send message and wait for response, then publish via OpenTweet](https://ifeoma-tochukwu.lovable.app/__l5e/assets-v1/52f48e94-1a4b-4eb7-bf36-be8587579ac2/x-content-generator-workflow.jpg)
 ![Telegram chat showing finished AI-written posts sent to the content assistant bot with approval confirmations before publishing](https://ifeoma-tochukwu.lovable.app/__l5e/assets-v1/c9590382-f885-4e7e-b074-3cc84d622fa6/x-content-telegram-approval.jpg)
-![Google Sheet content calendar with scheduled topics, status and the generated post saved back into each row](https://ifeoma-tochukwu.lovable.app/dev-server/src/assets/x-content-sheet-queue.jpg)
-![Published posts live on the social channel after approval](https://ifeoma-tochukwu.lovable.app/dev-server/src/assets/x-content-published-posts.jpg)
+![Google Sheet content calendar with scheduled topics, status and the generated post saved back into each row](images/x-content-sheet-queue.jpg)
+![Published posts live on the social channel after approval](images/x-content-published-posts.jpg)
 
 ## The challenge
 
