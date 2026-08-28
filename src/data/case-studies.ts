@@ -1,3 +1,5 @@
+import xContentShot from "@/assets/x-content-generator-workflow.jpg.asset.json";
+import xTelegramShot from "@/assets/x-content-telegram-approval.jpg.asset.json";
 import appointmentShot from "@/assets/appointment-booking-workflow.jpg.asset.json";
 import paymentShot from "@/assets/payment-followup-workflow.jpg.asset.json";
 import enquiryShot from "@/assets/enquiry-management-workflow.jpg.asset.json";
@@ -76,7 +78,7 @@ export const caseStudies: CaseStudy[] = [
     imageAlt:
       "n8n workflow canvas for the LuxeNest Interiors AI agent: when chat message received, AI Agent node with Google Gemini Chat Model, Simple Memory, Code Tool, append or update row in Google Sheets, create an event in Google Calendar, Slack post message, and get events in Google Calendar to check availability",
   },
-
+  {
     id: "ai-x-content-generator-with-approval",
     client: "Personal brand (my own content engine)",
     title: "AI content generator that writes and publishes my X posts",
