@@ -1,5 +1,7 @@
 import xContentShot from "@/assets/x-content-generator-workflow.jpg.asset.json";
 import xTelegramShot from "@/assets/x-content-telegram-approval.jpg.asset.json";
+import xContentSheet from "@/assets/x-content-sheet-queue.jpg";
+import xContentPublished from "@/assets/x-content-published-posts.jpg";
 import appointmentShot from "@/assets/appointment-booking-workflow.jpg.asset.json";
 import paymentShot from "@/assets/payment-followup-workflow.jpg.asset.json";
 import enquiryShot from "@/assets/enquiry-management-workflow.jpg.asset.json";
