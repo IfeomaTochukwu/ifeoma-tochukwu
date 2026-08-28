@@ -214,10 +214,28 @@ function Portfolio() {
                     </span>
                   ))}
                 </div>
-                <p className="eyebrow mt-8">Lessons learned</p>
-                <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{cs.lessons}</p>
               </div>
             </div>
+
+            {cs.gallery && cs.gallery.length > 0 && (
+              <div className="mt-6 grid gap-6 sm:grid-cols-2">
+                {cs.gallery.map((g) => (
+                  <figure
+                    key={g.src}
+                    className="overflow-hidden rounded-3xl border border-secondary/15 bg-[image:var(--gradient-ink)] p-4 shadow-[var(--shadow-lift)]"
+                  >
+                    <WorkflowImage src={g.src} alt={g.alt} caption={g.alt}>
+                      <img
+                        src={g.src}
+                        alt={g.alt}
+                        loading="lazy"
+                        className="w-full rounded-2xl object-contain"
+                      />
+                    </WorkflowImage>
+                  </figure>
+                ))}
+              </div>
+            )}
 
             {!cs.image && (
               <div className="mt-6">

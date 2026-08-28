@@ -1,5 +1,7 @@
 import xContentShot from "@/assets/x-content-generator-workflow.jpg.asset.json";
 import xTelegramShot from "@/assets/x-content-telegram-approval.jpg.asset.json";
+import xContentSheet from "@/assets/x-content-sheet-queue.jpg";
+import xContentPublished from "@/assets/x-content-published-posts.jpg";
 import appointmentShot from "@/assets/appointment-booking-workflow.jpg.asset.json";
 import paymentShot from "@/assets/payment-followup-workflow.jpg.asset.json";
 import enquiryShot from "@/assets/enquiry-management-workflow.jpg.asset.json";
@@ -20,11 +22,11 @@ export type CaseStudy = {
   impact: { value: string; label: string }[];
   features: string[];
   results: string[];
-  lessons: string;
   image?: string;
   imageAlt?: string;
   extraImage?: string;
   extraImageAlt?: string;
+  gallery?: { src: string; alt: string }[];
 };
 
 export const caseStudies: CaseStudy[] = [
@@ -72,8 +74,6 @@ export const caseStudies: CaseStudy[] = [
       "The team gets one clean Slack notification per confirmed booking",
       "The business rules are enforced consistently on every interaction",
     ],
-    lessons:
-      "The agent is only useful because it respects the real business rules. Blocking weekends and preventing double bookings matter just as much as the conversation itself. The best automation does not just reply fast; it makes the downstream work cleaner.",
     image: luxeNestShot.url,
     imageAlt:
       "n8n workflow canvas for the LuxeNest Interiors AI agent: when chat message received, AI Agent node with Google Gemini Chat Model, Simple Memory, Code Tool, append or update row in Google Sheets, create an event in Google Calendar, Slack post message, and get events in Google Calendar to check availability",
@@ -121,14 +121,22 @@ export const caseStudies: CaseStudy[] = [
       "Nothing reaches the audience unless the owner has read and approved it",
       "The whole content pipeline lives in one sheet the team can plan weeks ahead in",
     ],
-    lessons:
-      "Automation does not have to mean giving up control. Adding a human approval step on Telegram turned this from a risky auto-poster into something the owner trusts to run every day. The style training was the other half; teaching the agent how the brand writes is what keeps the output publishable.",
     image: xContentShot.url,
     imageAlt:
       "n8n workflow canvas for the AI content generator: schedule trigger, get rows in Google Sheets, Tavily HTTP research request, AI Agent with Google Gemini Chat Model, code in JavaScript, update row in sheet, Telegram send message and wait for response, then publish via OpenTweet",
     extraImage: xTelegramShot.url,
     extraImageAlt:
       "Telegram chat showing finished AI-written posts sent to the content assistant bot with approval confirmations before publishing",
+    gallery: [
+      {
+        src: xContentSheet,
+        alt: "Google Sheet content calendar with scheduled topics, status and the generated post saved back into each row",
+      },
+      {
+        src: xContentPublished,
+        alt: "Published posts live on the social channel after approval",
+      },
+    ],
   },
   {
     id: "lead-capture-enquiry-management",
@@ -173,8 +181,6 @@ export const caseStudies: CaseStudy[] = [
       "Urgent requests are surfaced quickly instead of being buried in inboxes",
       "The team has a single, organized view of every enquiry in the CRM",
     ],
-    lessons:
-      "The workflow supports the enquiry management process by organizing, summarizing and alerting. It does not replace the human judgment needed to decide how to respond to each enquiry.",
     image: enquiryShot.url,
     imageAlt:
       "n8n workflow canvas: enquiry received via webhook, saved to Google Sheets, added to Airtable, confirmation and notification emails sent, Gemini summarises and prioritises, and urgent enquiries trigger an alert email",
@@ -222,8 +228,6 @@ export const caseStudies: CaseStudy[] = [
       "Application details, resumes and evaluations stay together",
       "Candidates get a prompt acknowledgement of their application",
     ],
-    lessons:
-      "The workflow supports recruiters with the initial screening process. It does not replace human judgment or make the final hiring decision.",
     image: resumeShot.url,
     imageAlt:
       "n8n workflow for AI resume screening: form submission, upload resume to Google Drive, share resume link, create an Airtable record, Google Gemini message a model, code in JavaScript, update record and send a Gmail message",
@@ -271,8 +275,6 @@ export const caseStudies: CaseStudy[] = [
       "Appointment records stay organised and confirmations go out faster",
       "Clients stay informed and coaches arrive prepared for every session",
     ],
-    lessons:
-      "This project showed how much value comes from connecting several small administrative tasks into one workflow. Each task is simple on its own, but together they create a much smoother experience for both the business owner and the client.",
     image: appointmentShot.url,
     imageAlt:
       "Automation canvas for the coaching appointment booking workflow: Airtable new record, Airtable create and update record, filter, Google Calendar detailed event, Airtable update, text formatter, Gmail confirmation email and Slack channel notification",
@@ -312,8 +314,6 @@ export const caseStudies: CaseStudy[] = [
       "Consistent customer communication on outstanding payments",
       "Reduced chance of a payment reminder being missed",
     ],
-    lessons:
-      "A small, focused workflow can remove a daily administrative habit entirely. The value here is consistency: the reminder goes out whether or not anyone remembers to look.",
     image: paymentShot.url,
     imageAlt:
       "n8n workflow for automated payment follow-up: schedule trigger, Airtable search records, filter for unpaid customers, and Gmail send a message",
@@ -358,8 +358,6 @@ export const caseStudies: CaseStudy[] = [
       "The right team is alerted at the right time",
       "Sales can respond faster to valuable opportunities",
     ],
-    lessons:
-      "The strength of this workflow is the decision it removes: no one has to guess which orders matter. The logic follows the real business rule shown in the screenshot, so sales attention is directed where it can create the most value.",
     image: smartOrderShot.url,
     imageAlt:
       "n8n workflow for smart order routing: a Google Form submission is split into two paths based on order value, with lower-value orders written to Google Sheets and higher-value orders created in Airtable before triggering a Slack channel message",

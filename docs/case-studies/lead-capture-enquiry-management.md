@@ -56,10 +56,6 @@ I built an automated workflow that processes each enquiry from the moment it is 
 - Urgent requests are surfaced quickly instead of being buried in inboxes
 - The team has a single, organized view of every enquiry in the CRM
 
-## What I took away
-
-The workflow supports the enquiry management process by organizing, summarizing and alerting. It does not replace the human judgment needed to decide how to respond to each enquiry.
-
 ---
 
 [Back to all case studies](../../README.md) · [See it on the live site](https://ifeoma-tochukwu.lovable.app/portfolio#lead-capture-enquiry-management)
