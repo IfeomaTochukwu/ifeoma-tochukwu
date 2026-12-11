@@ -9,4 +9,4 @@
 
 - [x] Update About, four service categories, technical skills, portfolio categories, email and calls to action.
 - [x] Label the AI content generator as client work; the other six stay demonstration projects.
-- [ ] Add Airtable, Asana and Trello work samples (waiting on the user's files).
+- [x] Add Gmail, Calendar, Calendly, Asana, Trello and Airtable work samples (labelled demonstration until the user says otherwise).

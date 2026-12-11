@@ -131,25 +131,30 @@ function Portfolio() {
               </p>
 
               {samples.length > 0 ? (
-                <div className="mt-10 grid gap-6 md:grid-cols-2">
+                <div className={`mt-10 grid gap-6 ${samples.length > 1 ? "md:grid-cols-2" : ""}`}>
                   {samples.map((sample) => (
                     <article key={sample.id} className="card-premium overflow-hidden p-0">
-                      {sample.image && (
-                        <WorkflowImage
-                          src={sample.image}
-                          alt={sample.imageAlt ?? sample.title}
-                          caption={sample.title}
-                        >
-                          <div className="border-b border-border bg-secondary p-4">
+                      <div
+                        className={`grid gap-4 border-b border-border bg-secondary p-4 ${
+                          sample.images.length > 1 && samples.length === 1 ? "md:grid-cols-2" : ""
+                        }`}
+                      >
+                        {sample.images.map((image) => (
+                          <WorkflowImage
+                            key={image.src}
+                            src={image.src}
+                            alt={image.alt}
+                            caption={sample.title}
+                          >
                             <img
-                              src={sample.image}
-                              alt={sample.imageAlt ?? sample.title}
+                              src={image.src}
+                              alt={image.alt}
                               loading="lazy"
-                              className="w-full rounded-lg object-contain"
+                              className="w-full rounded-lg border border-border object-contain"
                             />
-                          </div>
-                        </WorkflowImage>
-                      )}
+                          </WorkflowImage>
+                        ))}
+                      </div>
                       <div className="p-8">
                         <KindBadge kind={sample.kind} />
                         <h3 className="mt-4 text-2xl">{sample.title}</h3>
