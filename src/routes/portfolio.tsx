@@ -18,13 +18,13 @@ export const Route = createFileRoute("/portfolio")({
     meta: [
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { title: "Portfolio | Ifeoma Ossai Tochukwu, Virtual Assistant" },
+      { title: "Virtual Assistant Portfolio | Ifeoma Ossai Tochukwu" },
       {
         name: "description",
         content:
           "Work samples across executive and administrative support, project and task management, database and CRM management, and workflow automation.",
       },
-      { property: "og:title", content: "Portfolio | Ifeoma Ossai Tochukwu" },
+      { property: "og:title", content: "Virtual Assistant Portfolio | Ifeoma Ossai Tochukwu" },
       {
         property: "og:description",
         content:
@@ -46,7 +46,11 @@ export const Route = createFileRoute("/portfolio")({
             "@type": "Article",
             headline: c.title,
             description: c.summary,
-            author: { "@type": "Person", name: "Ifeoma Ossai Tochukwu" },
+            author: {
+              "@type": "Person",
+              "@id": "https://ifeoma-tochukwu.lovable.app/#person",
+              name: "Ifeoma Ossai Tochukwu",
+            },
           })),
         }),
       },

@@ -15,6 +15,8 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { ChatWidget } from "@/components/chat-widget";
+import portraitAsset from "@/assets/portrait-ifeoma.jpg.asset.json";
+import { PERSON_ID, SITE_URL, WEBSITE_ID, verificationMeta } from "@/lib/seo";
 
 function NotFoundComponent() {
   return (
@@ -85,7 +87,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Executive and administrative virtual assistant helping international founders, CEOs and business owners stay organised, with workflow automation as an additional skill.",
+          "Executive and Administrative Virtual Assistant based in Nigeria, providing remote email management, calendar management, executive support and workflow automation for international businesses.",
       },
       { name: "author", content: "Ifeoma Ossai Tochukwu" },
       {
@@ -95,10 +97,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         property: "og:description",
         content:
-          "Executive and administrative support for international founders, CEOs and business owners.",
+          "Remote executive and administrative support from Nigeria for international founders, CEOs and business owners.",
       },
+      { property: "og:site_name", content: "Ifeoma Ossai Tochukwu" },
+      { property: "og:locale", content: "en_US" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      ...verificationMeta(),
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -122,12 +127,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "@graph": [
             {
               "@type": "Person",
-              "@id": "https://ifeoma-tochukwu.lovable.app/#person",
+              "@id": PERSON_ID,
               name: "Ifeoma Ossai Tochukwu",
               jobTitle: "Executive & Administrative Virtual Assistant",
-              url: "https://ifeoma-tochukwu.lovable.app",
+              description:
+                "Executive and Administrative Virtual Assistant based in Nigeria, supporting international founders, CEOs and business owners remotely.",
+              url: SITE_URL,
+              image: `${SITE_URL}${portraitAsset.url}`,
+              mainEntityOfPage: `${SITE_URL}/about`,
               email: "mailto:ifeomaossai01@gmail.com",
               telephone: "+2348101791759",
+              address: { "@type": "PostalAddress", addressCountry: "NG" },
               sameAs: [
                 "https://www.linkedin.com/in/ifeoma-ossai",
                 "https://www.upwork.com/freelancers/~01874046ed11a95a09",
@@ -135,23 +145,29 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               knowsAbout: [
                 "Executive assistance",
                 "Administrative support",
-                "Inbox and calendar management",
-                "Research and task coordination",
+                "Email management",
+                "Calendar management",
+                "Appointment scheduling",
+                "Project coordination",
+                "Database management",
+                "CRM management",
+                "Business operations support",
                 "Workflow automation",
-                "AI automation",
                 "n8n",
-                "Make.com",
                 "Zapier",
-                "CRM automation",
-                "API integration",
+                "Make.com",
+                "GoHighLevel",
               ],
             },
             {
               "@type": "WebSite",
-              "@id": "https://ifeoma-tochukwu.lovable.app/#website",
-              url: "https://ifeoma-tochukwu.lovable.app",
-              name: "Ifeoma Ossai Tochukwu | Executive & Administrative Virtual Assistant",
-              publisher: { "@id": "https://ifeoma-tochukwu.lovable.app/#person" },
+              "@id": WEBSITE_ID,
+              url: SITE_URL,
+              name: "Ifeoma Ossai Tochukwu",
+              description:
+                "Portfolio of Ifeoma Ossai Tochukwu, Executive and Administrative Virtual Assistant.",
+              inLanguage: "en",
+              publisher: { "@id": PERSON_ID },
             },
           ],
         }),

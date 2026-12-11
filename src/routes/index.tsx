@@ -28,7 +28,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Executive and administrative virtual assistant supporting international founders, CEOs and business owners with inboxes, calendars, daily responsibilities and workflow automation.",
+          "Executive and Administrative Virtual Assistant based in Nigeria, providing remote email management, calendar management, executive support and workflow automation for international businesses.",
       },
       {
         property: "og:title",
@@ -37,7 +37,11 @@ export const Route = createFileRoute("/")({
       {
         property: "og:description",
         content:
-          "Reliable executive and administrative support for busy founders and executives, with workflow automation to reduce repetitive tasks.",
+          "Executive and Administrative Virtual Assistant based in Nigeria, providing remote email management, calendar management, executive support and workflow automation for international businesses.",
+      },
+      {
+        property: "og:image:alt",
+        content: "Ifeoma Ossai Tochukwu, Executive and Administrative Virtual Assistant",
       },
       { property: "og:image", content: `https://ifeoma-tochukwu.lovable.app${portraitImg.url}` },
       { name: "twitter:image", content: `https://ifeoma-tochukwu.lovable.app${portraitImg.url}` },

@@ -6,18 +6,23 @@ import { discoveryCallHref } from "@/lib/site-config";
 import { externalLinkProps } from "@/lib/external-links";
 import { ClosingCTA, PageHero, Section, SectionHeading } from "@/components/ui-bits";
 
+import { PERSON_ID } from "@/lib/seo";
+
 export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { title: "Virtual Assistant Services | Ifeoma Ossai Tochukwu" },
+      { title: "Executive Virtual Assistant Services | Ifeoma Ossai Tochukwu" },
       {
         name: "description",
         content:
-          "Executive support, administrative support, business and operations support and workflow automation for founders, CEOs and business owners.",
+          "Email management, calendar management, appointment scheduling, project coordination, database management and workflow automation for founders and CEOs.",
       },
-      { property: "og:title", content: "Virtual Assistant Services | Ifeoma Ossai Tochukwu" },
+      {
+        property: "og:title",
+        content: "Executive Virtual Assistant Services | Ifeoma Ossai Tochukwu",
+      },
       {
         property: "og:description",
         content:
@@ -32,10 +37,18 @@ export const Route = createFileRoute("/services")({
           "@context": "https://schema.org",
           "@type": "Service",
           serviceType: "Executive and administrative virtual assistance",
-          provider: {
-            "@type": "Person",
-            name: "Ifeoma Ossai Tochukwu",
-            url: "https://ifeoma-tochukwu.lovable.app",
+          provider: { "@id": PERSON_ID },
+          hasOfferCatalog: {
+            "@type": "OfferCatalog",
+            name: "Virtual assistant services",
+            itemListElement: serviceCategories.map((c) => ({
+              "@type": "OfferCatalog",
+              name: c.title,
+              itemListElement: c.items.map((item) => ({
+                "@type": "Offer",
+                itemOffered: { "@type": "Service", name: item },
+              })),
+            })),
           },
           areaServed: "Worldwide",
           url: "https://ifeoma-tochukwu.lovable.app/services",

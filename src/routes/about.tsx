@@ -3,26 +3,53 @@ import { ClosingCTA, PageHero, Section } from "@/components/ui-bits";
 import portraitAsset from "@/assets/portrait-ifeoma.jpg.asset.json";
 import { ArrowUpRight } from "lucide-react";
 import { discoveryCallHref } from "@/lib/site-config";
+import { PERSON_ID, SITE_URL, WEBSITE_ID } from "@/lib/seo";
 import { externalLinkProps } from "@/lib/external-links";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { property: "og:type", content: "website" },
+      { property: "og:type", content: "profile" },
       { name: "twitter:card", content: "summary_large_image" },
-      { title: "About Ifeoma Ossai Tochukwu | Executive Virtual Assistant" },
+      { title: "About Ifeoma Ossai Tochukwu | Remote Executive Assistant" },
       {
         name: "description",
         content:
           "Meet Ifeoma Ossai Tochukwu, an Executive and Administrative Virtual Assistant based in Nigeria, supporting international founders, CEOs and business owners remotely.",
       },
-      { property: "og:title", content: "About Ifeoma Ossai Tochukwu" },
+      { property: "og:title", content: "About Ifeoma Ossai Tochukwu | Remote Executive Assistant" },
       {
         property: "og:description",
         content:
           "Remote executive and administrative support from Nigeria, with workflow automation as an additional skill.",
       },
       { property: "og:url", content: "https://ifeoma-tochukwu.lovable.app/about" },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "ProfilePage",
+          "@id": `${SITE_URL}/about#profilepage`,
+          url: `${SITE_URL}/about`,
+          name: "About Ifeoma Ossai Tochukwu",
+          inLanguage: "en",
+          isPartOf: { "@id": WEBSITE_ID },
+          mainEntity: {
+            "@type": "Person",
+            "@id": PERSON_ID,
+            name: "Ifeoma Ossai Tochukwu",
+            jobTitle: "Executive & Administrative Virtual Assistant",
+            image: `${SITE_URL}${portraitAsset.url}`,
+            address: { "@type": "PostalAddress", addressCountry: "NG" },
+            sameAs: [
+              "https://www.linkedin.com/in/ifeoma-ossai",
+              "https://www.upwork.com/freelancers/~01874046ed11a95a09",
+            ],
+          },
+        }),
+      },
     ],
     links: [{ rel: "canonical", href: "https://ifeoma-tochukwu.lovable.app/about" }],
   }),

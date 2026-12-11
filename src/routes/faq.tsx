@@ -1,16 +1,40 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { discoveryCallHref } from "@/lib/site-config";
 import { ChevronDown, MessagesSquare } from "lucide-react";
 import { ClosingCTA, PageHero, Section } from "@/components/ui-bits";
 
-const faqs = [
+const profileFaqs = [
   {
-    q: "What kind of support do you provide?",
-    a: "My primary services are executive and administrative virtual assistance, including inbox and calendar management, meeting support, documents, research and task coordination. Workflow automation is an additional skill I can use to simplify repetitive tasks.",
+    q: "What services does Ifeoma Ossai Tochukwu provide?",
+    a: "Ifeoma Ossai Tochukwu is an Executive and Administrative Virtual Assistant. Her services cover executive support (calendar management, meeting coordination, appointment scheduling, travel planning and executive task management), administrative support (email and inbox management, document preparation, data entry, file organization and internet research) and business and operations support (task and project coordination, lead generation, database and CRM management, client onboarding and follow-up management). Workflow automation is an additional skill.",
   },
   {
-    q: "Who do you work with?",
-    a: "My services are designed for international founders, CEOs, executives, entrepreneurs and business owners who want help managing daily responsibilities.",
+    q: "Who does she work with?",
+    a: "She works with international founders, CEOs, executives, entrepreneurs and business owners who want help managing their daily responsibilities.",
   },
+  {
+    q: "Does she support international clients remotely?",
+    a: "Yes. Ifeoma is based in Nigeria and supports international clients remotely. You can reach her by email, WhatsApp, LinkedIn, Upwork or a scheduled discovery call.",
+  },
+  {
+    q: "Can she manage executive emails and calendars?",
+    a: "Yes. Email and inbox management, calendar management, meeting coordination and appointment scheduling are core parts of her executive and administrative support.",
+  },
+  {
+    q: "What project management tools does she use?",
+    a: "She works with Asana, ClickUp, Trello, Notion, Monday.com and Jira for tasks and projects, alongside Airtable, Google Workspace and Slack. The full list is on the Tools page.",
+  },
+  {
+    q: "Can she automate repetitive administrative tasks?",
+    a: "Yes. Ifeoma uses n8n, Zapier, Make.com and GoHighLevel to automate repetitive administrative work such as reminders, follow-ups and moving information between tools. Automation is optional and offered alongside her support services.",
+  },
+  {
+    q: "How can a business owner hire her?",
+    a: "Book a free discovery call, send a message through the contact form, email ifeomaossai01@gmail.com or hire her through her Upwork profile. The discovery call covers your priorities and the responsibilities you want to delegate before any work starts.",
+  },
+];
+
+const workingFaqs = [
   {
     q: "Can I work with you without needing automation?",
     a: "Yes. Executive and administrative support is my primary offering. Automation is optional and only relevant when it fits the work you need help with.",
@@ -69,16 +93,31 @@ const faqs = [
   },
 ];
 
+const faqGroups = [
+  { id: "about-ifeoma", heading: "About Ifeoma and her services", items: profileFaqs },
+  { id: "working-together", heading: "Working together and automation", items: workingFaqs },
+];
+
+const faqs = [...profileFaqs, ...workingFaqs];
+
+const relatedPages = [
+  { to: "/services", label: "Services" },
+  { to: "/portfolio", label: "Portfolio" },
+  { to: "/tech-stack", label: "Tools" },
+  { to: "/about", label: "About Ifeoma" },
+  { to: "/contact", label: "Contact" },
+] as const;
+
 export const Route = createFileRoute("/faq")({
   head: () => ({
     meta: [
-      { title: "FAQ | Ifeoma Ossai Tochukwu" },
+      { title: "Virtual Assistant FAQ | Ifeoma Ossai Tochukwu" },
       {
         name: "description",
         content:
-          "Answers about executive and administrative virtual assistance, international clients, getting started and optional workflow automation with Ifeoma Ossai Tochukwu.",
+          "Answers about the services Ifeoma Ossai Tochukwu provides, who she works with, remote support for international clients, tools and how to hire her.",
       },
-      { property: "og:title", content: "FAQ | Ifeoma Ossai Tochukwu" },
+      { property: "og:title", content: "Virtual Assistant FAQ | Ifeoma Ossai Tochukwu" },
       {
         property: "og:description",
         content:
@@ -122,26 +161,54 @@ function FaqPage() {
 
       <Section className="bg-sand/50">
         <div className="mx-auto max-w-3xl">
-          <div className="divide-y divide-border">
-            {faqs.map((f) => (
-              <details key={f.q} className="group py-6">
-                <summary className="flex cursor-pointer list-none items-start justify-between gap-6 text-lg">
-                  <span className="font-display">{f.q}</span>
-                  <ChevronDown className="mt-1 size-5 shrink-0 text-primary transition-transform duration-300 group-open:rotate-180" />
-                </summary>
-                <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{f.a}</p>
-              </details>
+          <div className="space-y-14">
+            {faqGroups.map((group) => (
+              <section key={group.id} aria-labelledby={group.id}>
+                <h2 id={group.id} className="text-[1.5rem] leading-[1.15] md:text-[1.85rem]">
+                  {group.heading}
+                </h2>
+                <div className="mt-4 divide-y divide-border">
+                  {group.items.map((f) => (
+                    <details key={f.q} className="group py-6">
+                      <summary className="flex cursor-pointer list-none items-start justify-between gap-6 text-lg">
+                        <h3 className="font-display text-lg">{f.q}</h3>
+                        <ChevronDown
+                          aria-hidden="true"
+                          className="mt-1 size-5 shrink-0 text-primary transition-transform duration-300 group-open:rotate-180"
+                        />
+                      </summary>
+                      <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{f.a}</p>
+                    </details>
+                  ))}
+                </div>
+              </section>
             ))}
           </div>
 
+          <nav aria-label="Related pages" className="mt-12">
+            <p className="text-sm font-semibold text-foreground">Read more</p>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {relatedPages.map((p) => (
+                <li key={p.to}>
+                  <Link
+                    to={p.to}
+                    className="inline-flex rounded-full border border-border bg-card px-4 py-2 text-sm text-foreground transition-colors hover:border-primary hover:text-primary"
+                  >
+                    {p.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
           <div className="mt-14 rounded-2xl border border-border bg-card p-8 text-center">
             <MessagesSquare className="mx-auto size-7 text-primary" />
-            <h3 className="mt-4 font-display text-xl">Still have a question?</h3>
+            <h2 className="mt-4 font-display text-xl">Still have a question?</h2>
             <p className="mt-2 text-sm text-muted-foreground">
               Reach out and I'll respond within one business day.
             </p>
             <a
-              href="https://calendly.com/ifeomaossai01/free-ai-automation-discovery-call"
+              href={discoveryCallHref}
               target="_blank"
               rel="noopener noreferrer external"
               className="mt-5 inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 font-display text-sm font-semibold text-primary-foreground transition-all duration-300 hover:brightness-110"

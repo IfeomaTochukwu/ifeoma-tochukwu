@@ -13,13 +13,13 @@ export const Route = createFileRoute("/tech-stack")({
     meta: [
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { title: "Tools for Virtual Assistance | Ifeoma Ossai Tochukwu" },
+      { title: "Virtual Assistant Tools | Ifeoma Ossai Tochukwu" },
       {
         name: "description",
         content:
-          "Communication, scheduling, workspace and project management tools for executive and administrative support, alongside my workflow automation toolkit.",
+          "The email, calendar, project management, CRM and workflow automation tools Ifeoma Ossai Tochukwu uses for executive and administrative support.",
       },
-      { property: "og:title", content: "Tools for Virtual Assistance | Ifeoma Ossai Tochukwu" },
+      { property: "og:title", content: "Virtual Assistant Tools | Ifeoma Ossai Tochukwu" },
       {
         property: "og:description",
         content:

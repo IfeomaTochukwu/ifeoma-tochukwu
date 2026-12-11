@@ -13,13 +13,16 @@ export const Route = createFileRoute("/contact")({
     meta: [
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { title: "Contact Ifeoma Ossai Tochukwu | Virtual Assistant" },
+      { title: "Hire a Virtual Assistant in Nigeria | Ifeoma Ossai Tochukwu" },
       {
         name: "description",
         content:
-          "Discuss executive and administrative support with Ifeoma Ossai Tochukwu. Get in touch by email, LinkedIn, WhatsApp or Upwork, or book a discovery call.",
+          "Contact Ifeoma Ossai Tochukwu, a remote executive assistant based in Nigeria. Send a message, email, WhatsApp or book a discovery call.",
       },
-      { property: "og:title", content: "Contact Ifeoma Ossai Tochukwu" },
+      {
+        property: "og:title",
+        content: "Hire a Virtual Assistant in Nigeria | Ifeoma Ossai Tochukwu",
+      },
       {
         property: "og:description",
         content:
