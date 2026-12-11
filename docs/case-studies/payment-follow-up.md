@@ -1,6 +1,7 @@
 # Automated Payment Follow-Up System
 
-**Client type:** Service business
+**Project type:** Demonstration project
+**Scenario:** Service business
 
 Unpaid invoices are checked every morning and reminded automatically, so nobody has to review payment records by hand.
 

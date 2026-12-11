@@ -11,3 +11,4 @@
 
 Use the shared discovery-call URL for booking CTAs, preserving the established booking destination across pages.
 Keep executive-support copy separate from existing automation case-study data so positioning updates do not rewrite project evidence.
+Service categories live in src/data/services.ts and portfolio categories, work samples and demonstration/client labels in src/data/portfolio.ts, so pages and the GitHub export share one source.

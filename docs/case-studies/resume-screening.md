@@ -1,6 +1,7 @@
 # AI resume screening & candidate evaluation
 
-**Client type:** Recruitment team
+**Project type:** Demonstration project
+**Scenario:** Recruitment team
 
 The first stage of resume screening runs automatically, so recruiters start from a scored shortlist instead of a stack of applications.
 

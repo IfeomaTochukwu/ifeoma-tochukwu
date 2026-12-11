@@ -12,17 +12,17 @@ existing case studies below.
 
 ---
 
-## Case studies
+## Workflow automation case studies
 
-| Project | Client type | Core tools |
-| --- | --- | --- |
-| [AI customer support & consultation booking agent](docs/case-studies/luxenest-customer-support-consultation-agent.md) | LuxeNest Interiors | n8n, Google Gemini, Google Calendar, Google Sheets |
-| [AI content generator with human approval](docs/case-studies/ai-content-generator-with-approval.md) | B2B founder / content-led brand | n8n, Google Sheets, Tavily, Google Gemini |
-| [Lead Capture & Enquiry Management](docs/case-studies/lead-capture-enquiry-management.md) | B2B services company | n8n, Google Sheets, Airtable, Gmail |
-| [AI resume screening & candidate evaluation](docs/case-studies/resume-screening.md) | Recruitment team | n8n, Airtable, Google Drive, Google Gemini |
-| [Appointment booking & client scheduling automation](docs/case-studies/appointment-booking.md) | Coaching business | n8n, Airtable, Google Calendar, Google Meet |
-| [Automated Payment Follow-Up System](docs/case-studies/payment-follow-up.md) | Service business | n8n, Airtable, Gmail |
-| [Smart Order Routing & Sales Alerts](docs/case-studies/smart-order-routing.md) | Sales & operations team | n8n, Google Forms, Google Sheets, Airtable |
+| Project | Type | Scenario | Core tools |
+| --- | --- | --- | --- |
+| [AI customer support & consultation booking agent](docs/case-studies/luxenest-customer-support-consultation-agent.md) | Demonstration project | LuxeNest Interiors | n8n, Google Gemini, Google Calendar, Google Sheets |
+| [AI content generator with human approval](docs/case-studies/ai-content-generator-with-approval.md) | Demonstration project | B2B founder / content-led brand | n8n, Google Sheets, Tavily, Google Gemini |
+| [Lead Capture & Enquiry Management](docs/case-studies/lead-capture-enquiry-management.md) | Demonstration project | B2B services company | n8n, Google Sheets, Airtable, Gmail |
+| [AI resume screening & candidate evaluation](docs/case-studies/resume-screening.md) | Demonstration project | Recruitment team | n8n, Airtable, Google Drive, Google Gemini |
+| [Appointment booking & client scheduling automation](docs/case-studies/appointment-booking.md) | Demonstration project | Coaching business | n8n, Airtable, Google Calendar, Google Meet |
+| [Automated Payment Follow-Up System](docs/case-studies/payment-follow-up.md) | Demonstration project | Service business | n8n, Airtable, Gmail |
+| [Smart Order Routing & Sales Alerts](docs/case-studies/smart-order-routing.md) | Demonstration project | Sales & operations team | n8n, Google Forms, Google Sheets, Airtable |
 
 Each case study documents the business problem, the workflow design, the tools connected,
 the automation logic and the measured impact, with the actual workflow canvas included.
@@ -31,10 +31,10 @@ the automation logic and the measured impact, with the actual workflow canvas in
 
 ## What I work with
 
-**Primary services:** executive assistance, administrative support, inbox and calendar management, research and task coordination
+**Primary services:** executive support, administrative support, business and operations support
 **Additional skill:** workflow automation
 
-**Automation platforms:** n8n, Make, Zapier
+**Automation platforms:** n8n, Zapier, Make.com, GoHighLevel
 **AI:** conversational agents, document and resume analysis, summarisation, priority scoring
 **Data & CRM:** Airtable, Google Sheets, HubSpot-style CRMs
 **Comms:** Gmail, Slack, WhatsApp Business

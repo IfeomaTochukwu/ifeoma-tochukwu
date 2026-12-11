@@ -1,5 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { ArrowUpRight } from "lucide-react";
 import { caseStudies } from "@/data/case-studies";
+import {
+  caseStudyKind,
+  portfolioCategories,
+  projectKindLabels,
+  workSamples,
+  type ProjectKind,
+} from "@/data/portfolio";
+import { discoveryCallHref } from "@/lib/site-config";
+import { externalLinkProps } from "@/lib/external-links";
 import { ClosingCTA, ImagePlaceholder, PageHero, Section } from "@/components/ui-bits";
 import { WorkflowImage } from "@/components/workflow-lightbox";
 
@@ -8,17 +18,17 @@ export const Route = createFileRoute("/portfolio")({
     meta: [
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { title: "Portfolio & Automation Projects | Ifeoma Ossai Tochukwu" },
+      { title: "Portfolio | Ifeoma Ossai Tochukwu, Virtual Assistant" },
       {
         name: "description",
         content:
-          "Automation case studies: the business challenge, the workflow design, the tools used and the measured impact on hours and response time.",
+          "Work samples across executive and administrative support, project and task management, database and CRM management, and workflow automation.",
       },
-      { property: "og:title", content: "Portfolio & Automation Projects | Ifeoma Ossai Tochukwu" },
+      { property: "og:title", content: "Portfolio | Ifeoma Ossai Tochukwu" },
       {
         property: "og:description",
         content:
-          "Client onboarding, lead routing and operations reporting rebuilt as automated workflows, with the results.",
+          "Work samples in four categories, with demonstration projects and client work clearly labelled.",
       },
       { property: "og:url", content: "https://ifeoma-tochukwu.lovable.app/portfolio" },
     ],
@@ -28,10 +38,10 @@ export const Route = createFileRoute("/portfolio")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "CollectionPage",
-          name: "Automation case studies",
+          name: "Portfolio of Ifeoma Ossai Tochukwu",
           url: "https://ifeoma-tochukwu.lovable.app/portfolio",
           description:
-            "Automation case studies covering the business challenge, workflow design, tools used and measured impact.",
+            "Work samples across executive and administrative support, project and task management, database and CRM management, and workflow automation.",
           hasPart: caseStudies.map((c) => ({
             "@type": "Article",
             headline: c.title,
@@ -46,6 +56,23 @@ export const Route = createFileRoute("/portfolio")({
   component: Portfolio,
 });
 
+const supportCategories = portfolioCategories.filter((c) => c.id !== "workflow-automation");
+const automationCategory = portfolioCategories.find((c) => c.id === "workflow-automation");
+
+function KindBadge({ kind }: { kind: ProjectKind }) {
+  const styles =
+    kind === "client"
+      ? "border-primary bg-primary text-primary-foreground"
+      : "border-primary/40 bg-primary/8 text-primary";
+  return (
+    <span
+      className={`inline-flex items-center rounded-full border px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.14em] ${styles}`}
+    >
+      {projectKindLabels[kind]}
+    </span>
+  );
+}
+
 function Portfolio() {
   return (
     <>
@@ -53,21 +80,152 @@ function Portfolio() {
         eyebrow="Portfolio"
         title={
           <>
-            Projects that simplify <span className="text-primary">everyday operations</span>
+            Work samples, <span className="text-primary">organised by category</span>
           </>
         }
-        intro="Workflow automation is an additional skill alongside my executive and administrative support. These existing projects show how I simplify recurring tasks across enquiries, bookings, follow-ups, recruitment and sales."
+        intro="My portfolio covers four areas of work. Each sample is labelled as a demonstration project or client work, so you always know what you are looking at."
       />
+
+      <section className="border-b border-border/60 bg-sand/50 py-10">
+        <div className="shell">
+          <nav aria-label="Portfolio categories" className="flex flex-wrap gap-3">
+            {portfolioCategories.map((category) => (
+              <a
+                key={category.id}
+                href={`#${category.id}`}
+                className="rounded-full border border-border bg-card px-5 py-2.5 text-sm font-medium transition-all hover:-translate-y-0.5 hover:border-primary hover:text-primary"
+              >
+                {category.title}
+              </a>
+            ))}
+          </nav>
+          <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm text-muted-foreground">
+            <span className="flex items-center gap-3">
+              <KindBadge kind="demonstration" /> Built to show how I work
+            </span>
+            <span className="flex items-center gap-3">
+              <KindBadge kind="client" /> Completed for a real client
+            </span>
+          </div>
+        </div>
+      </section>
+
+      {supportCategories.map((category, index) => {
+        const samples = workSamples.filter((sample) => sample.category === category.id);
+        return (
+          <Section key={category.id} id={category.id} className="scroll-mt-24 !py-16 md:!py-20">
+            <div className="reveal">
+              <p className="eyebrow">Category {String(index + 1).padStart(2, "0")}</p>
+              <h2 className="mt-4 text-[1.75rem] leading-[1.12] md:text-[2.25rem]">
+                {category.title}
+              </h2>
+              <p className="mt-4 max-w-2xl text-base leading-[1.7] text-muted-foreground">
+                {category.description}
+              </p>
+
+              {samples.length > 0 ? (
+                <div className="mt-10 grid gap-6 md:grid-cols-2">
+                  {samples.map((sample) => (
+                    <article key={sample.id} className="card-premium overflow-hidden p-0">
+                      {sample.image && (
+                        <WorkflowImage
+                          src={sample.image}
+                          alt={sample.imageAlt ?? sample.title}
+                          caption={sample.title}
+                        >
+                          <div className="border-b border-border bg-secondary p-4">
+                            <img
+                              src={sample.image}
+                              alt={sample.imageAlt ?? sample.title}
+                              loading="lazy"
+                              className="w-full rounded-lg object-contain"
+                            />
+                          </div>
+                        </WorkflowImage>
+                      )}
+                      <div className="p-8">
+                        <KindBadge kind={sample.kind} />
+                        <h3 className="mt-4 text-2xl">{sample.title}</h3>
+                        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                          {sample.summary}
+                        </p>
+                        <div className="mt-5 flex flex-wrap gap-2">
+                          {sample.tools.map((tool) => (
+                            <span key={tool} className="chip">
+                              {tool}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              ) : (
+                <div className="mt-10 rounded-3xl border border-dashed border-border bg-sand/40 p-8 md:p-10">
+                  <p className="font-display text-lg font-semibold">Samples are being added</p>
+                  <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">
+                    Work samples for this category will appear here soon. If you would like to see
+                    how I handle this kind of work, book a call and I will walk you through it.
+                  </p>
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {category.tools.map((tool) => (
+                      <span key={tool} className="chip">
+                        {tool}
+                      </span>
+                    ))}
+                  </div>
+                  <a
+                    href={discoveryCallHref}
+                    {...externalLinkProps(discoveryCallHref)}
+                    className="mt-6 inline-flex items-center gap-2 font-display text-sm font-semibold text-primary"
+                  >
+                    Book a Discovery Call <ArrowUpRight className="size-4" />
+                  </a>
+                </div>
+              )}
+            </div>
+          </Section>
+        );
+      })}
+
+      {automationCategory && (
+        <section
+          id={automationCategory.id}
+          className="scroll-mt-24 bg-[image:var(--gradient-ink-deep)] py-16 text-secondary-foreground md:py-20"
+        >
+          <div className="shell">
+            <p className="eyebrow">Category 04</p>
+            <h2 className="mt-4 text-[1.75rem] leading-[1.12] md:text-[2.25rem]">
+              {automationCategory.title}
+            </h2>
+            <p className="mt-4 max-w-2xl text-base leading-[1.7] text-secondary-foreground/65">
+              {automationCategory.description} Automation is an additional skill alongside my
+              executive and administrative support.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-2">
+              {automationCategory.tools.map((tool) => (
+                <span
+                  key={tool}
+                  className="rounded-full border border-secondary-foreground/20 px-4 py-1.5 text-sm text-secondary-foreground/80"
+                >
+                  {tool}
+                </span>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {caseStudies.map((cs, i) => (
         <Section
           key={cs.id}
           id={cs.id}
-          className={i % 2 === 1 ? "border-y border-border/60 bg-sand" : ""}
+          className={`scroll-mt-24 ${i % 2 === 1 ? "border-y border-border/60 bg-sand" : ""}`}
         >
           <div className="reveal">
             <div className="flex flex-wrap items-center gap-5">
               <span className="index-badge">{String(i + 1).padStart(2, "0")}</span>
+              <KindBadge kind={caseStudyKind(cs.id)} />
               <span className="text-[0.7rem] uppercase tracking-[0.22em] text-muted-foreground">
                 {cs.client}
               </span>

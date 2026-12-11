@@ -1,6 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { discoveryCallHref } from "@/lib/site-config";
+import { externalLinkProps } from "@/lib/external-links";
 
 export function Section({
   children,
@@ -127,8 +129,22 @@ export function ClosingCTA({
           <div className="relative max-w-2xl">
             <h2 className="text-[1.85rem] leading-[1.1] md:text-[2.5rem]">{title}</h2>
             <p className="mt-5 text-base leading-[1.7] text-secondary-foreground/65">{body}</p>
-            <div className="mt-9">
-              <CTAButton to="/contact">Start a conversation</CTAButton>
+            <div className="mt-9 flex flex-wrap items-center gap-4">
+              <a
+                href={discoveryCallHref}
+                {...externalLinkProps(discoveryCallHref)}
+                className="shimmer group inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3.5 font-display text-sm font-semibold tracking-[-0.01em] text-primary-foreground shadow-[var(--shadow-glow)] transition-all duration-400 hover:-translate-y-0.5 hover:shadow-[var(--shadow-glow-lg)] hover:brightness-[1.06]"
+              >
+                Book a Discovery Call
+                <ArrowUpRight className="size-4" />
+              </a>
+              <Link
+                to="/contact"
+                className="group inline-flex items-center gap-2 rounded-xl border border-secondary-foreground/30 px-6 py-3.5 font-display text-sm font-semibold tracking-[-0.01em] text-secondary-foreground transition-all duration-400 hover:-translate-y-0.5 hover:border-primary hover:text-primary"
+              >
+                Send a message
+                <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+              </Link>
             </div>
           </div>
         </div>

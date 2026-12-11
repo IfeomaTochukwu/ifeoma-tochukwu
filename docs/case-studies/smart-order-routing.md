@@ -1,6 +1,7 @@
 # Smart Order Routing & Sales Alerts
 
-**Client type:** Sales & operations team
+**Project type:** Demonstration project
+**Scenario:** Sales & operations team
 
 High-value orders are instantly identified and routed to the sales team so valuable opportunities are never missed in routine traffic.
 

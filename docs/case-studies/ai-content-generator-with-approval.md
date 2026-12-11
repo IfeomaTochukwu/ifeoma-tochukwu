@@ -1,6 +1,7 @@
 # AI content generator with human approval
 
-**Client type:** B2B founder / content-led brand
+**Project type:** Demonstration project
+**Scenario:** B2B founder / content-led brand
 
 A scheduled AI workflow that researches a topic, writes a post in the brand's voice, sends it for approval, and only then publishes to social channels.
 

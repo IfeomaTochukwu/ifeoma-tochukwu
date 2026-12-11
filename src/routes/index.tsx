@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { discoveryCallHref } from "@/lib/site-config";
+import { serviceCategories } from "@/data/services";
 import { externalLinkProps } from "@/lib/external-links";
 import { Button } from "@/components/ui/button";
 import {
@@ -79,28 +80,12 @@ const projects: {
   },
 ];
 
-const services = [
-  {
-    icon: MailCheck,
-    title: "Inbox & calendar management",
-    body: "Keep messages, appointments and follow-ups organised so important conversations and commitments stay on your radar.",
-  },
-  {
-    icon: Layers,
-    title: "Executive & administrative support",
-    body: "Help with daily priorities, meeting preparation, documents and routine administration, tailored to the way you work.",
-  },
-  {
-    icon: Plug,
-    title: "Research & task coordination",
-    body: "Gather useful information, maintain records and coordinate tasks so you have a clearer view of what needs attention.",
-  },
-  {
-    icon: Workflow,
-    title: "Workflow automation",
-    body: "An additional skill for reducing repetitive administrative tasks and connecting the everyday tools your business uses.",
-  },
-];
+const serviceIcons = {
+  executive: Layers,
+  administrative: MailCheck,
+  operations: Plug,
+  automation: Workflow,
+} as const;
 
 const reasons = [
   {
@@ -133,6 +118,7 @@ const stack = [
   "Make.com",
   "n8n",
   "Zapier",
+  "GoHighLevel",
   "Airtable",
   "OpenAI",
   "Slack",
@@ -207,7 +193,7 @@ function Home() {
               <span className="text-primary">better operations</span>
             </>
           }
-          intro="Alongside executive and administrative support, I build workflows that simplify enquiries, scheduling and other recurring tasks. Explore examples of this additional skill."
+          intro="Alongside executive and administrative support, I build workflows that simplify enquiries, scheduling and other recurring tasks. These are demonstration projects that show this additional skill."
         />
         <div className="mt-6 flex justify-center">
           <Link
@@ -261,20 +247,32 @@ function Home() {
             intro="Practical assistance for international founders, CEOs, executives, entrepreneurs and business owners, with automation available where it helps."
           />
           <div className="mt-12 grid gap-6 sm:grid-cols-2">
-            {services.map((s) => (
-              <div key={s.title} className="card-premium reveal p-9">
-                <div className="flex size-12 items-center justify-center rounded-xl bg-primary/8">
-                  <s.icon className="size-6 text-primary" strokeWidth={1.4} />
+            {serviceCategories.map((s) => {
+              const Icon = serviceIcons[s.id];
+              return (
+                <div key={s.id} className="card-premium reveal p-9">
+                  <div className="flex size-12 items-center justify-center rounded-xl bg-primary/8">
+                    <Icon className="size-6 text-primary" strokeWidth={1.4} />
+                  </div>
+                  <h3 className="mt-7 text-2xl">{s.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{s.summary}</p>
+                  <ul className="mt-5 grid gap-2 text-sm text-muted-foreground sm:grid-cols-2">
+                    {s.items.map((item) => (
+                      <li key={item} className="flex gap-2">
+                        <span className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <h3 className="mt-7 text-2xl">{s.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{s.body}</p>
-              </div>
-            ))}
+              );
+            })}
           </div>
-          <div className="mt-12">
+          <div className="mt-12 flex flex-wrap gap-4">
             <CTAButton to="/services" variant="ghost">
               See all services
             </CTAButton>
+            <CTAButton to="/contact">Get in touch</CTAButton>
           </div>
         </div>
       </section>

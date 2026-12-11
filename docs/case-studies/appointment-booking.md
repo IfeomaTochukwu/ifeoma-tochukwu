@@ -1,6 +1,7 @@
 # Appointment booking & client scheduling automation
 
-**Client type:** Coaching business
+**Project type:** Demonstration project
+**Scenario:** Coaching business
 
 One client action: submitting a booking. Now every administrative step that used to be handled by hand is triggered automatically.
 

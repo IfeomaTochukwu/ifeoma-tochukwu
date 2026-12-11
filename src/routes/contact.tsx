@@ -196,7 +196,11 @@ function Contact() {
             ))}
 
             <div className="rounded-2xl border border-dashed border-border p-6 text-xs leading-relaxed text-muted-foreground">
-              Prefer email? Send a quick note and I will reply within one business day.
+              Prefer email? Write to{" "}
+              <a href="mailto:ifeomaossai01@gmail.com" className="font-semibold text-primary">
+                ifeomaossai01@gmail.com
+              </a>{" "}
+              and I will reply within one business day.
             </div>
           </div>
         </div>

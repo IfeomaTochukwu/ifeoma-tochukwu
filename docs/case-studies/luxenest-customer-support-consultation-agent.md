@@ -1,6 +1,7 @@
 # AI customer support & consultation booking agent
 
-**Client type:** LuxeNest Interiors
+**Project type:** Demonstration project
+**Scenario:** LuxeNest Interiors
 
 An AI agent that handles customer enquiries, checks availability, and books consultations while following the real operating rules of the business.
 

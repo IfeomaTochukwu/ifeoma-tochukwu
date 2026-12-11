@@ -99,7 +99,15 @@ export const caseStudies: CaseStudy[] = [
       "The workflow waits for approval before doing anything else",
       "Once approved, the post is published to the chosen social channel through OpenTweet",
     ],
-    tools: ["n8n", "Google Sheets", "Tavily", "Google Gemini", "JavaScript", "Telegram", "OpenTweet"],
+    tools: [
+      "n8n",
+      "Google Sheets",
+      "Tavily",
+      "Google Gemini",
+      "JavaScript",
+      "Telegram",
+      "OpenTweet",
+    ],
     impact: [
       { value: "7am daily", label: "Posts researched and drafted before the workday starts" },
       { value: "1 tap", label: "From finished draft to published post" },
@@ -257,7 +265,10 @@ export const caseStudies: CaseStudy[] = [
     tools: ["n8n", "Airtable", "Google Calendar", "Google Meet", "Gmail", "Slack"],
     impact: [
       { value: "9 steps", label: "Run automatically for every booking request" },
-      { value: "1 action", label: "The client submits the form, everything after that is automated" },
+      {
+        value: "1 action",
+        label: "The client submits the form, everything after that is automated",
+      },
       { value: "0", label: "Calendar invites, reminders or meeting links created by hand" },
     ],
     features: [
@@ -362,6 +373,4 @@ export const caseStudies: CaseStudy[] = [
     imageAlt:
       "n8n workflow for smart order routing: a Google Form submission is split into two paths based on order value, with lower-value orders written to Google Sheets and higher-value orders created in Airtable before triggering a Slack channel message",
   },
-
-
 ];

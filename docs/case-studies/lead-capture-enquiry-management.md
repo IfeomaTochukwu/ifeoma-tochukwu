@@ -1,6 +1,7 @@
 # Lead Capture & Enquiry Management
 
-**Client type:** B2B services company
+**Project type:** Demonstration project
+**Scenario:** B2B services company
 
 Every enquiry is captured, logged, summarized and prioritized automatically, so urgent requests never sit unnoticed.
 

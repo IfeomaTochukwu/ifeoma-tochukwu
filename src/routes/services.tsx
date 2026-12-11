@@ -1,18 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import {
-  Bot,
-  Braces,
-  Building2,
-  Inbox,
-  Mail,
-  MessagesSquare,
-  Network,
-  Repeat,
-  Route as RouteIcon,
-  Sparkles,
-  Users,
-  Workflow,
-} from "lucide-react";
+import { ArrowUpRight, Building2, Inbox, Route as RouteIcon, Workflow } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { serviceCategories, technicalSkills } from "@/data/services";
+import { discoveryCallHref } from "@/lib/site-config";
+import { externalLinkProps } from "@/lib/external-links";
 import { ClosingCTA, PageHero, Section, SectionHeading } from "@/components/ui-bits";
 
 export const Route = createFileRoute("/services")({
@@ -24,7 +15,7 @@ export const Route = createFileRoute("/services")({
       {
         name: "description",
         content:
-          "Executive and administrative virtual assistant services: inbox and calendar management, meeting support, research, task coordination and optional workflow automation.",
+          "Executive support, administrative support, business and operations support and workflow automation for founders, CEOs and business owners.",
       },
       { property: "og:title", content: "Virtual Assistant Services | Ifeoma Ossai Tochukwu" },
       {
@@ -49,7 +40,7 @@ export const Route = createFileRoute("/services")({
           areaServed: "Worldwide",
           url: "https://ifeoma-tochukwu.lovable.app/services",
           description:
-            "Executive assistance, administrative support, inbox and calendar management, research, task coordination and workflow automation.",
+            "Executive support, administrative support, business and operations support and workflow automation.",
         }),
       },
     ],
@@ -58,119 +49,12 @@ export const Route = createFileRoute("/services")({
   component: Services,
 });
 
-const supportServices = [
-  {
-    icon: Inbox,
-    title: "Inbox & correspondence",
-    outcome: "Important messages kept in view",
-    body: "Organising your inbox, drafting correspondence and tracking follow-ups according to your preferences.",
-  },
-  {
-    icon: Users,
-    title: "Calendar & meeting support",
-    outcome: "A clearer, better coordinated schedule",
-    body: "Coordinating appointments, preparing agendas and keeping meeting notes and action items organised.",
-  },
-  {
-    icon: Building2,
-    title: "Executive assistance",
-    outcome: "Support around your daily priorities",
-    body: "Helping manage the details behind a busy working day, from preparation and reminders to coordinating requests.",
-  },
-  {
-    icon: Braces,
-    title: "Documents & records",
-    outcome: "Information you can find and use",
-    body: "Preparing documents, updating spreadsheets and organising business records with attention to detail.",
-  },
-  {
-    icon: MessagesSquare,
-    title: "Research & reporting",
-    outcome: "Useful information, clearly presented",
-    body: "Gathering information, summarising findings and preparing updates that help you make informed decisions.",
-  },
-  {
-    icon: RouteIcon,
-    title: "Task & project coordination",
-    outcome: "Next steps that stay on your radar",
-    body: "Maintaining task lists, tracking progress and following up on action items so work keeps moving.",
-  },
-];
-
-const services = [
-  {
-    icon: Sparkles,
-    title: "AI workflow automation",
-    outcome: "Judgement-style tasks handled at machine speed",
-    body: "Sorting enquiries, summarising documents, drafting replies, tagging records. The reading-and-deciding work that used to need a person, now handled consistently with a human approving the output.",
-  },
-  {
-    icon: Workflow,
-    title: "Business process automation",
-    outcome: "Whole processes that complete without chasing",
-    body: "Onboarding, approvals, handovers and renewals mapped end to end and rebuilt so each step triggers the next automatically, with clear ownership when something needs a human.",
-  },
-  {
-    icon: Network,
-    title: "Make.com automation",
-    outcome: "Complex, multi-branch scenarios built to last",
-    body: "For processes with real conditions and exceptions. I build visually clear scenarios with error handling, so your team can see exactly what happens and when.",
-  },
-  {
-    icon: Repeat,
-    title: "Zapier automation",
-    outcome: "Fast wins between the tools you already pay for",
-    body: "Ideal for straightforward connections that need to work reliably from day one, set up cleanly rather than stacked into an unmaintainable pile of Zaps.",
-  },
-  {
-    icon: Bot,
-    title: "n8n automation",
-    outcome: "Advanced logic with full control over your data",
-    body: "When you need custom logic, self-hosting, or workflows that go beyond what off-the-shelf connectors allow, without giving up maintainability.",
-  },
-  {
-    icon: Building2,
-    title: "CRM automation",
-    outcome: "A pipeline that reflects reality without manual updates",
-    body: "Records created, enriched, updated and moved by the work itself. No more end-of-week tidying to make the CRM match what actually happened.",
-  },
-  {
-    icon: Users,
-    title: "Lead management automation",
-    outcome: "Every enquiry captured, scored and owned",
-    body: "Leads from every source funnelled into one prioritised queue with context attached, routed to the right person and escalated if nobody responds.",
-  },
-  {
-    icon: Mail,
-    title: "Email automation",
-    outcome: "Timely follow-up that still sounds like you",
-    body: "Sequences triggered by behaviour rather than guesswork, with personalisation pulled from your real data and clear rules for when a human takes over.",
-  },
-  {
-    icon: RouteIcon,
-    title: "Workflow optimisation",
-    outcome: "Fewer steps before anything gets automated",
-    body: "A review of an existing process or automation to remove duplication, tighten hand-offs and fix the parts that quietly fail. Often the cheapest improvement available.",
-  },
-  {
-    icon: Braces,
-    title: "API integrations",
-    outcome: "Systems that share the same version of the truth",
-    body: "Custom connections between tools that don't natively talk, built with webhooks, REST APIs and clean data handling, documented so future changes are simple.",
-  },
-  {
-    icon: MessagesSquare,
-    title: "Automation consulting",
-    outcome: "A clear plan before you spend on building",
-    body: "An audit of where your time goes, what's worth automating, in what order, and what it would realistically cost and return. Useful even if you build it yourself.",
-  },
-  {
-    icon: Inbox,
-    title: "Ongoing support & maintenance",
-    outcome: "Someone watching the systems you depend on",
-    body: "Monitoring, adjustments as your process changes, and quick fixes when a connected tool updates. Optional, and easy to stop when you no longer need it.",
-  },
-];
+const categoryIcons = {
+  executive: Building2,
+  administrative: Inbox,
+  operations: RouteIcon,
+  automation: Workflow,
+} as const;
 
 const engagements = [
   {
@@ -224,41 +108,85 @@ function Services() {
             <span className="text-primary">your working day</span>
           </>
         }
-        intro="From managing your inbox and calendar to organising documents and coordinating tasks, I provide reliable support that helps you focus on leading your business. Workflow automation is an additional service for recurring administrative tasks that can be simplified."
+        intro="I help with your calendar, inbox, documents, tasks and follow-ups so you can focus on leading your business. Workflow automation is an additional skill for tasks that repeat often."
       />
 
       <Section>
         <SectionHeading
-          eyebrow="My primary services"
-          title="Executive & administrative assistance"
-          intro="Practical support tailored to founders, CEOs, executives, entrepreneurs and business owners."
+          eyebrow="My services"
+          title="Four ways I can support you"
+          intro="Choose the support you need now. We can adjust it as your business and priorities change."
         />
-        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {supportServices.map((service) => (
-            <article key={service.title} className="card-premium reveal flex flex-col p-8">
-              <service.icon className="size-6 text-primary" strokeWidth={1.4} />
-              <h2 className="mt-6 text-2xl leading-snug">{service.title}</h2>
-              <p className="mt-3 text-sm text-clay">{service.outcome}</p>
-              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{service.body}</p>
-            </article>
-          ))}
+        <div className="mt-10 grid gap-6 md:grid-cols-2">
+          {serviceCategories.map((category, index) => {
+            const Icon = categoryIcons[category.id];
+            return (
+              <article key={category.id} className="card-premium reveal flex flex-col p-8 md:p-9">
+                <div className="flex items-center gap-4">
+                  <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary/8">
+                    <Icon className="size-6 text-primary" strokeWidth={1.4} />
+                  </div>
+                  <span className="font-display text-sm font-bold text-primary">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                </div>
+                <h3 className="mt-6 text-2xl leading-snug">{category.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  {category.summary}
+                </p>
+                <ul className="mt-6 space-y-3 border-t border-border pt-6 text-sm">
+                  {category.items.map((item) => (
+                    <li key={item} className="flex gap-3">
+                      <span className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            );
+          })}
         </div>
-        <div className="mt-16 border-t border-border pt-12">
-          <SectionHeading
-            eyebrow="An additional skill"
-            title="Workflow automation & connected tools"
-            intro="These services complement my executive and administrative support by reducing repetitive work."
-          />
+
+        <div className="card-premium reveal mt-6 grid gap-6 p-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:p-9">
+          <div className="min-w-0">
+            <p className="eyebrow">Additional technical skills</p>
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground">
+              I use these tools when a repetitive administrative task can be set up to run on its
+              own.
+            </p>
+            <div className="mt-5 flex flex-wrap gap-2">
+              {technicalSkills.map((skill) => (
+                <span key={skill} className="chip">
+                  {skill}
+                </span>
+              ))}
+            </div>
+          </div>
+          <Link
+            to="/portfolio"
+            hash="workflow-automation"
+            className="group inline-flex items-center gap-2 font-display text-sm font-semibold text-primary"
+          >
+            See automation projects
+            <ArrowUpRight className="size-4" />
+          </Link>
         </div>
-        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {services.map((s) => (
-            <article key={s.title} className="card-premium reveal flex flex-col p-8">
-              <s.icon className="size-6 text-primary" strokeWidth={1.4} />
-              <h2 className="mt-6 text-2xl leading-snug">{s.title}</h2>
-              <p className="mt-3 text-sm text-clay">{s.outcome}</p>
-              <p className="mt-4 flex-1 text-sm leading-relaxed text-muted-foreground">{s.body}</p>
-            </article>
-          ))}
+
+        <div className="mt-12 flex flex-wrap items-center justify-center gap-4">
+          <a
+            href={discoveryCallHref}
+            {...externalLinkProps(discoveryCallHref)}
+            className="shimmer inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3.5 font-display text-sm font-semibold text-primary-foreground shadow-[var(--shadow-glow)] transition-all hover:-translate-y-0.5 hover:brightness-[1.06]"
+          >
+            Book a Discovery Call
+            <ArrowUpRight className="size-4" />
+          </a>
+          <Link
+            to="/contact"
+            className="inline-flex items-center gap-2 rounded-xl border border-border px-6 py-3.5 font-display text-sm font-semibold transition-all hover:-translate-y-0.5 hover:border-primary hover:text-primary"
+          >
+            Send a message
+          </Link>
         </div>
       </Section>
 

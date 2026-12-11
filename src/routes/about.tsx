@@ -1,6 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ClosingCTA, PageHero, Section } from "@/components/ui-bits";
 import portraitAsset from "@/assets/portrait-ifeoma.jpg.asset.json";
+import { ArrowUpRight } from "lucide-react";
+import { discoveryCallHref } from "@/lib/site-config";
+import { externalLinkProps } from "@/lib/external-links";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -11,13 +14,13 @@ export const Route = createFileRoute("/about")({
       {
         name: "description",
         content:
-          "Meet Ifeoma Ossai Tochukwu, an executive and administrative virtual assistant supporting international founders, CEOs and business owners.",
+          "Meet Ifeoma Ossai Tochukwu, an Executive and Administrative Virtual Assistant based in Nigeria, supporting international founders, CEOs and business owners remotely.",
       },
       { property: "og:title", content: "About Ifeoma Ossai Tochukwu" },
       {
         property: "og:description",
         content:
-          "Thoughtful executive and administrative support, clear communication and workflow automation as an additional skill.",
+          "Remote executive and administrative support from Nigeria, with workflow automation as an additional skill.",
       },
       { property: "og:url", content: "https://ifeoma-tochukwu.lovable.app/about" },
     ],
@@ -52,7 +55,7 @@ function About() {
             <span className="text-primary">leading the business</span>
           </>
         }
-        intro="I'm Ifeoma Ossai Tochukwu, an Executive & Administrative Virtual Assistant. I help international founders, CEOs, executives and business owners stay organised and keep daily responsibilities moving."
+        intro="I'm Ifeoma Ossai Tochukwu, an Executive and Administrative Virtual Assistant based in Nigeria. I support international founders, CEOs and business owners remotely."
       />
 
       <Section>
@@ -63,31 +66,28 @@ function About() {
             </h2>
             <div className="mt-8 space-y-6 text-base leading-relaxed text-muted-foreground">
               <p>
-                When you are leading a business, the small responsibilities can take up a surprising
-                amount of your day. Messages need replies, calendars need attention, documents need
-                organising and someone needs to follow up. I help you manage those details so you
-                can give your attention to the bigger picture.
+                Running a business comes with a long list of small tasks. Emails need replies,
+                meetings need scheduling, documents need organising and someone has to follow up. I
+                take care of those details so you can give your time to the work only you can do.
               </p>
               <p>
-                My primary work is executive and administrative support. From inbox and calendar
-                management to meeting preparation, research, record keeping and task coordination, I
-                provide practical assistance shaped around your priorities and working style.
+                My main work is executive and administrative support. That includes calendar and
+                inbox management, meeting coordination, travel planning, document preparation, data
+                entry, research and keeping tasks on track.
               </p>
               <p>
-                I start by understanding how you work, what you want to delegate and how you prefer
-                to communicate. That helps us build a working relationship with clear expectations,
-                organised information and dependable follow-through.
+                I also help with day-to-day operations, such as lead generation, database and CRM
+                updates, client onboarding and follow-ups.
               </p>
               <p>
-                Workflow automation is an additional skill I bring to that support. When a recurring
-                administrative task can be simplified, I can use tools such as n8n, Make and Zapier
-                to reduce repetitive steps. My portfolio includes examples across enquiries,
-                scheduling, recruitment and follow-ups.
+                I work remotely from Nigeria with clients in different time zones. Before we start,
+                I learn how you like to work, what you want to hand over and how you prefer to
+                communicate. From there, I keep things organised and keep you updated.
               </p>
               <p>
-                Whether you need help managing a busy week or ongoing support behind the scenes, my
-                focus is on making your daily responsibilities more manageable so you can
-                concentrate on growing your business.
+                Workflow automation is an additional skill. When a task repeats often, I can set it
+                up to run on its own using n8n, Zapier, Make.com or GoHighLevel. You can see
+                examples in my portfolio.
               </p>
             </div>
           </div>
@@ -102,12 +102,19 @@ function About() {
               />
             </div>
             <div className="card-premium p-7">
-              <p className="eyebrow">Currently</p>
+              <p className="eyebrow">Based in Nigeria, working remotely</p>
               <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-                Supporting founders, executives and business owners with daily administration,
-                organisation and task coordination. Workflow automation is available as an
-                additional service.
+                Available for executive and administrative support for founders, CEOs and business
+                owners in different time zones. Workflow automation is available as an additional
+                service.
               </p>
+              <a
+                href={discoveryCallHref}
+                {...externalLinkProps(discoveryCallHref)}
+                className="mt-5 inline-flex items-center gap-2 font-display text-sm font-semibold text-primary"
+              >
+                Book a Discovery Call <ArrowUpRight className="size-4" />
+              </a>
             </div>
           </div>
         </div>
@@ -132,7 +139,7 @@ function About() {
       <ClosingCTA
         title={
           <>
-            If your operations feel heavier than they should,{" "}
+            If your week feels heavier than it should,{" "}
             <span className="text-primary">let's talk</span>.
           </>
         }

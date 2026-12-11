@@ -5,6 +5,7 @@
  */
 import { mkdirSync, writeFileSync, rmSync, copyFileSync, existsSync } from "node:fs";
 import { caseStudies, type CaseStudy } from "../src/data/case-studies";
+import { caseStudyKind, projectKindLabels } from "../src/data/portfolio";
 
 const SITE = "https://ifeoma-tochukwu.lovable.app";
 const OUT = "docs/case-studies";
@@ -28,7 +29,8 @@ function caseStudyMarkdown(cs: CaseStudy) {
     .join("\n");
   return `# ${cs.title}
 
-**Client type:** ${cs.client}
+**Project type:** ${projectKindLabels[caseStudyKind(cs.id)]}
+**Scenario:** ${cs.client}
 
 ${cs.summary}
 
@@ -73,7 +75,7 @@ function readme() {
   const rows = caseStudies
     .map(
       (cs) =>
-        `| [${cs.title}](docs/case-studies/${cs.id}.md) | ${cs.client} | ${cs.tools
+        `| [${cs.title}](docs/case-studies/${cs.id}.md) | ${projectKindLabels[caseStudyKind(cs.id)]} | ${cs.client} | ${cs.tools
           .slice(0, 4)
           .join(", ")} |`,
     )
@@ -93,10 +95,10 @@ existing case studies below.
 
 ---
 
-## Case studies
+## Workflow automation case studies
 
-| Project | Client type | Core tools |
-| --- | --- | --- |
+| Project | Type | Scenario | Core tools |
+| --- | --- | --- | --- |
 ${rows}
 
 Each case study documents the business problem, the workflow design, the tools connected,
@@ -106,10 +108,10 @@ the automation logic and the measured impact, with the actual workflow canvas in
 
 ## What I work with
 
-**Primary services:** executive assistance, administrative support, inbox and calendar management, research and task coordination
+**Primary services:** executive support, administrative support, business and operations support
 **Additional skill:** workflow automation
 
-**Automation platforms:** n8n, Make, Zapier
+**Automation platforms:** n8n, Zapier, Make.com, GoHighLevel
 **AI:** conversational agents, document and resume analysis, summarisation, priority scoring
 **Data & CRM:** Airtable, Google Sheets, HubSpot-style CRMs
 **Comms:** Gmail, Slack, WhatsApp Business
