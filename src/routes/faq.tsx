@@ -108,9 +108,12 @@ const relatedPages = [
   { to: "/contact", label: "Contact" },
 ] as const;
 
+import { shareImageMeta } from "@/lib/seo";
+
 export const Route = createFileRoute("/faq")({
   head: () => ({
     meta: [
+      ...shareImageMeta(),
       { title: "Virtual Assistant FAQ | Ifeoma Ossai Tochukwu" },
       {
         name: "description",

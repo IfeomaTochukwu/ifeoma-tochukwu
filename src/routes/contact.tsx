@@ -8,9 +8,12 @@ import { contactChannels } from "@/lib/site-config";
 import { externalLinkProps } from "@/lib/external-links";
 import { WhatsAppIcon } from "@/components/whatsapp-icon";
 
+import { shareImageMeta } from "@/lib/seo";
+
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
+      ...shareImageMeta(),
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { title: "Hire a Virtual Assistant in Nigeria | Ifeoma Ossai Tochukwu" },

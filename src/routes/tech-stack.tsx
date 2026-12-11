@@ -8,9 +8,12 @@ import salesforceLogo from "@/assets/salesforce-logo.png.asset.json";
 import mondayLogo from "@/assets/monday-logo.png.asset.json";
 import pipedriveLogo from "@/assets/pipedrive-logo.png.asset.json";
 
+import { shareImageMeta } from "@/lib/seo";
+
 export const Route = createFileRoute("/tech-stack")({
   head: () => ({
     meta: [
+      ...shareImageMeta(),
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { title: "Virtual Assistant Tools | Ifeoma Ossai Tochukwu" },

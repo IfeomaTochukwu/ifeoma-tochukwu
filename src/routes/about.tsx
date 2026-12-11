@@ -3,12 +3,13 @@ import { ClosingCTA, PageHero, Section } from "@/components/ui-bits";
 import portraitAsset from "@/assets/portrait-ifeoma.jpg.asset.json";
 import { ArrowUpRight } from "lucide-react";
 import { discoveryCallHref } from "@/lib/site-config";
-import { PERSON_ID, SITE_URL, WEBSITE_ID } from "@/lib/seo";
+import { PERSON_ID, SITE_URL, WEBSITE_ID, shareImageMeta } from "@/lib/seo";
 import { externalLinkProps } from "@/lib/external-links";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
+      ...shareImageMeta(),
       { property: "og:type", content: "profile" },
       { name: "twitter:card", content: "summary_large_image" },
       { title: "About Ifeoma Ossai Tochukwu | Remote Executive Assistant" },

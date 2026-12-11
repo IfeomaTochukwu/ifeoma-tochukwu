@@ -13,9 +13,12 @@ import { externalLinkProps } from "@/lib/external-links";
 import { ClosingCTA, ImagePlaceholder, PageHero, Section } from "@/components/ui-bits";
 import { WorkflowImage } from "@/components/workflow-lightbox";
 
+import { shareImageMeta } from "@/lib/seo";
+
 export const Route = createFileRoute("/portfolio")({
   head: () => ({
     meta: [
+      ...shareImageMeta(),
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { title: "Virtual Assistant Portfolio | Ifeoma Ossai Tochukwu" },

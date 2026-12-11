@@ -21,9 +21,12 @@ import portraitImg from "@/assets/portrait-ifeoma.jpg.asset.json";
 import { CTAButton, ClosingCTA, Section, SectionHeading } from "@/components/ui-bits";
 import { WorkflowImage } from "@/components/workflow-lightbox";
 
+import { shareImageMeta } from "@/lib/seo";
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
+      ...shareImageMeta(),
       { title: "Ifeoma Ossai Tochukwu | Executive & Administrative Virtual Assistant" },
       {
         name: "description",
@@ -39,12 +42,6 @@ export const Route = createFileRoute("/")({
         content:
           "Executive and Administrative Virtual Assistant based in Nigeria, providing remote email management, calendar management, executive support and workflow automation for international businesses.",
       },
-      {
-        property: "og:image:alt",
-        content: "Ifeoma Ossai Tochukwu, Executive and Administrative Virtual Assistant",
-      },
-      { property: "og:image", content: `https://ifeoma-tochukwu.lovable.app${portraitImg.url}` },
-      { name: "twitter:image", content: `https://ifeoma-tochukwu.lovable.app${portraitImg.url}` },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:url", content: "https://ifeoma-tochukwu.lovable.app/" },

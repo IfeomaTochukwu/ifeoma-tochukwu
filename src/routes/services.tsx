@@ -6,11 +6,12 @@ import { discoveryCallHref } from "@/lib/site-config";
 import { externalLinkProps } from "@/lib/external-links";
 import { ClosingCTA, PageHero, Section, SectionHeading } from "@/components/ui-bits";
 
-import { PERSON_ID } from "@/lib/seo";
+import { PERSON_ID, shareImageMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
+      ...shareImageMeta(),
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { title: "Executive Virtual Assistant Services | Ifeoma Ossai Tochukwu" },
