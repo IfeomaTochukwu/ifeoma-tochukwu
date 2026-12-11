@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ogImageUrl } from "@/lib/site-config";
 import { Braces, Globe, Hash, Webhook } from "lucide-react";
 import { ClosingCTA, PageHero, Section, SectionHeading } from "@/components/ui-bits";
 import gohighlevelLogo from "@/assets/gohighlevel-logo.png.asset.json";
@@ -12,20 +11,20 @@ import pipedriveLogo from "@/assets/pipedrive-logo.png.asset.json";
 export const Route = createFileRoute("/tech-stack")({
   head: () => ({
     meta: [
-      { title: "Tech Stack | Ifeoma Ossai Tochukwu" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { title: "Tools for Virtual Assistance | Ifeoma Ossai Tochukwu" },
       {
         name: "description",
         content:
-          "Make.com, n8n, Zapier, GoHighLevel, Airtable, Notion, HubSpot, Stripe, JavaScript and REST APIs: the tools behind the systems I build.",
+          "Communication, scheduling, workspace and project management tools for executive and administrative support, alongside my workflow automation toolkit.",
       },
-      { property: "og:title", content: "Tech Stack | Ifeoma Ossai Tochukwu" },
+      { property: "og:title", content: "Tools for Virtual Assistance | Ifeoma Ossai Tochukwu" },
       {
         property: "og:description",
         content:
-          "The automation platforms, data tools and APIs I use to connect the systems businesses already rely on.",
+          "Tools for organising daily work, coordinating tasks and simplifying repetitive administration.",
       },
-      { property: "og:image", content: ogImageUrl },
-      { name: "twitter:image", content: ogImageUrl },
       { property: "og:url", content: "https://ifeoma-tochukwu.lovable.app/tech-stack" },
     ],
     links: [{ rel: "canonical", href: "https://ifeoma-tochukwu.lovable.app/tech-stack" }],
@@ -46,53 +45,142 @@ const groups: { label: string; items: Tool[] }[] = [
   {
     label: "Automation platforms",
     items: [
-      { name: "Make.com", note: "Complex, multi-branch scenarios with visible logic", slug: "make" },
+      {
+        name: "Make.com",
+        note: "Complex, multi-branch scenarios with visible logic",
+        slug: "make",
+      },
       { name: "n8n", note: "Custom logic and self-hosted control over data", slug: "n8n" },
       { name: "Zapier", note: "Fast, reliable connections between everyday tools", slug: "zapier" },
-      { name: "GoHighLevel", note: "All-in-one CRM, funnel and follow-up automation for agencies", logoUrl: gohighlevelLogo.url, darkBg: true },
+      {
+        name: "GoHighLevel",
+        note: "All-in-one CRM, funnel and follow-up automation for agencies",
+        logoUrl: gohighlevelLogo.url,
+        darkBg: true,
+      },
     ],
   },
   {
     label: "Data & workspace",
     items: [
       { name: "Airtable", note: "Structured operational data teams enjoy using", slug: "airtable" },
-      { name: "Google Workspace", note: "Documents, calendars and identity, connected", slug: "google" },
-      { name: "Google Sheets", note: "Reporting, reconciliation and lightweight databases", slug: "googlesheets" },
-      { name: "Google Drive", note: "Automated folder structures and file handling", slug: "googledrive" },
+      {
+        name: "Google Workspace",
+        note: "Documents, calendars and identity, connected",
+        slug: "google",
+      },
+      {
+        name: "Google Sheets",
+        note: "Reporting, reconciliation and lightweight databases",
+        slug: "googlesheets",
+      },
+      {
+        name: "Google Drive",
+        note: "Automated folder structures and file handling",
+        slug: "googledrive",
+      },
       { name: "Gmail", note: "Triggered sending, parsing and inbox triage", slug: "gmail" },
-      { name: "Slack", note: "Alerts, approvals and workflow notifications", logoUrl: slackLogo.url },
+      {
+        name: "Slack",
+        note: "Alerts, approvals and workflow notifications",
+        logoUrl: slackLogo.url,
+      },
     ],
   },
   {
     label: "Project management",
     items: [
-      { name: "Asana", note: "Auto-created tasks, owners and due dates from real triggers", slug: "asana" },
-      { name: "ClickUp", note: "Status syncing and progress updates without manual chasing", slug: "clickup" },
-      { name: "Trello", note: "Card movement driven by form entries and approvals", slug: "trello" },
-      { name: "Notion", note: "Living databases that update themselves as work happens", slug: "notion" },
-      { name: "Monday.com", note: "Board automation for pipelines, onboarding and delivery", logoUrl: mondayLogo.url },
+      {
+        name: "Asana",
+        note: "Auto-created tasks, owners and due dates from real triggers",
+        slug: "asana",
+      },
+      {
+        name: "ClickUp",
+        note: "Status syncing and progress updates without manual chasing",
+        slug: "clickup",
+      },
+      {
+        name: "Trello",
+        note: "Card movement driven by form entries and approvals",
+        slug: "trello",
+      },
+      {
+        name: "Notion",
+        note: "Living databases that update themselves as work happens",
+        slug: "notion",
+      },
+      {
+        name: "Monday.com",
+        note: "Board automation for pipelines, onboarding and delivery",
+        logoUrl: mondayLogo.url,
+      },
       { name: "Jira", note: "Ticket creation and hand-offs between tools and teams", slug: "jira" },
     ],
   },
   {
     label: "CRM & customer tools",
     items: [
-      { name: "HubSpot", note: "Lead capture, deal stages and follow-up sequences", slug: "hubspot" },
-      { name: "Salesforce", note: "Record syncing and pipeline updates across systems", logoUrl: salesforceLogo.url },
-      { name: "Pipedrive", note: "Deal creation and activity logging straight from workflows", logoUrl: pipedriveLogo.url },
-      { name: "Zoho", note: "CRM and business apps wired into the rest of the stack", slug: "zoho" },
-      { name: "Calendly", note: "Bookings that trigger reminders, records and prep work", slug: "calendly" },
-      { name: "Stripe", note: "Payment events driving invoices, follow-ups and reporting", slug: "stripe" },
-      { name: "Typeform", note: "Clean intake forms feeding structured data downstream", slug: "typeform" },
-      { name: "Telegram", note: "Instant alerts and lightweight internal notifications", slug: "telegram" },
-      { name: "WhatsApp Business", note: "Automated replies, follow-ups and lead conversations", slug: "whatsapp" },
+      {
+        name: "HubSpot",
+        note: "Lead capture, deal stages and follow-up sequences",
+        slug: "hubspot",
+      },
+      {
+        name: "Salesforce",
+        note: "Record syncing and pipeline updates across systems",
+        logoUrl: salesforceLogo.url,
+      },
+      {
+        name: "Pipedrive",
+        note: "Deal creation and activity logging straight from workflows",
+        logoUrl: pipedriveLogo.url,
+      },
+      {
+        name: "Zoho",
+        note: "CRM and business apps wired into the rest of the stack",
+        slug: "zoho",
+      },
+      {
+        name: "Calendly",
+        note: "Bookings that trigger reminders, records and prep work",
+        slug: "calendly",
+      },
+      {
+        name: "Stripe",
+        note: "Payment events driving invoices, follow-ups and reporting",
+        slug: "stripe",
+      },
+      {
+        name: "Typeform",
+        note: "Clean intake forms feeding structured data downstream",
+        slug: "typeform",
+      },
+      {
+        name: "Telegram",
+        note: "Instant alerts and lightweight internal notifications",
+        slug: "telegram",
+      },
+      {
+        name: "WhatsApp Business",
+        note: "Automated replies, follow-ups and lead conversations",
+        slug: "whatsapp",
+      },
     ],
   },
   {
     label: "Intelligence & interfaces",
     items: [
-      { name: "OpenAI", note: "Summarising, classifying and drafting inside workflows", logoUrl: openaiLogo.url },
-      { name: "JavaScript", note: "Custom code steps for logic no built-in node covers", slug: "javascript" },
+      {
+        name: "OpenAI",
+        note: "Summarising, classifying and drafting inside workflows",
+        logoUrl: openaiLogo.url,
+      },
+      {
+        name: "JavaScript",
+        note: "Custom code steps for logic no built-in node covers",
+        slug: "javascript",
+      },
       { name: "Webhooks", note: "Real-time triggers between systems", icon: Webhook },
       { name: "REST APIs", note: "Custom connections where no integration exists", icon: Globe },
       { name: "JSON", note: "Clean, predictable data shapes across every step", icon: Braces },
@@ -104,12 +192,7 @@ const groups: { label: string; items: Tool[] }[] = [
 function ToolMark({ tool }: { tool: Tool }) {
   if (tool.logoUrl) {
     return (
-      <img
-        src={tool.logoUrl}
-        alt={tool.name}
-        loading="lazy"
-        className="size-8 object-contain"
-      />
+      <img src={tool.logoUrl} alt={tool.name} loading="lazy" className="size-8 object-contain" />
     );
   }
   if (tool.slug) {
@@ -130,18 +213,24 @@ function TechStack() {
   return (
     <>
       <PageHero
-        eyebrow="Tech stack"
-        title={<>The tools behind the <span className="text-primary">systems</span></>}
-        intro="I choose platforms based on what your workflow needs and what your team can maintain, not on preference. Here's what I work with most."
+        eyebrow="Tools"
+        title={
+          <>
+            The tools that keep work <span className="text-primary">organised</span>
+          </>
+        }
+        intro="Communication, scheduling and project management tools support my daily work. I also use automation platforms when a recurring administrative process can be simplified."
       />
 
-      {groups.map((g, i) => (
+      {[...groups.slice(1, 4), ...groups.slice(0, 1), ...groups.slice(4)].map((g, i) => (
         <Section key={g.label} className={i % 2 === 1 ? "bg-sand/50" : ""}>
           <SectionHeading eyebrow={`0${i + 1}`} title={g.label} />
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {g.items.map((t) => (
               <div key={t.name} className="card-premium reveal flex items-start gap-5 p-7">
-                <div className={`flex size-14 shrink-0 items-center justify-center rounded-xl border ${t.darkBg ? "border-transparent bg-secondary" : "border-border bg-background"}`}>
+                <div
+                  className={`flex size-14 shrink-0 items-center justify-center rounded-xl border ${t.darkBg ? "border-transparent bg-secondary" : "border-border bg-background"}`}
+                >
                   <ToolMark tool={t} />
                 </div>
                 <div>
@@ -154,9 +243,12 @@ function TechStack() {
         </Section>
       ))}
 
-
       <ClosingCTA
-        title={<>Already using <span className="text-primary">some of these</span>?</>}
+        title={
+          <>
+            Already using <span className="text-primary">some of these</span>?
+          </>
+        }
         body="Then most of the groundwork is done. Tell me what's in place and I'll show you what could be connected."
       />
     </>

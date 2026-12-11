@@ -1,9 +1,12 @@
+export const discoveryCallHref =
+  "https://calendly.com/ifeomaossai01/free-ai-automation-discovery-call";
+
 export const phoneNumber = "+2348101791759";
 export const whatsappNumber = "2348101791759";
 
 /** Pre-filled first message so every new WhatsApp lead starts the chat the same way. */
 export const whatsappGreeting =
-  "Hi Ifeoma, I found your website and I'd like to talk about automating a process in my business.";
+  "Hi Ifeoma, I found your website and I'd like to discuss executive and administrative support for my business.";
 
 export const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
   whatsappGreeting,
@@ -47,7 +50,6 @@ export const contactChannels = [
     target: "_blank",
   },
 ] as const;
-
 
 import ogShareImg from "@/assets/og-share.jpg?url";
 

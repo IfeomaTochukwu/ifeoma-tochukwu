@@ -1,8 +1,9 @@
-# Ifeoma Ossai Tochukwu | AI Automation Specialist & Workflow Consultant
+# Ifeoma Ossai Tochukwu | Executive & Administrative Virtual Assistant
 
-I design AI agents and automated workflows that remove repetitive work from businesses:
-lead capture, bookings, customer support, recruitment screening, payment follow-ups and
-order routing that run without anyone starting them.
+I provide executive and administrative support for international founders, CEOs,
+executives, entrepreneurs and business owners, helping them manage daily responsibilities
+and stay organised. Workflow automation is an additional skill, demonstrated in the
+existing case studies below.
 
 **Live portfolio:** https://ifeoma-tochukwu.lovable.app
 **Hire me on Upwork:** https://www.upwork.com/freelancers/~01874046ed11a95a09
@@ -30,6 +31,9 @@ the automation logic and the measured impact, with the actual workflow canvas in
 
 ## What I work with
 
+**Primary services:** executive assistance, administrative support, inbox and calendar management, research and task coordination
+**Additional skill:** workflow automation
+
 **Automation platforms:** n8n, Make, Zapier
 **AI:** conversational agents, document and resume analysis, summarisation, priority scoring
 **Data & CRM:** Airtable, Google Sheets, HubSpot-style CRMs
@@ -39,7 +43,7 @@ the automation logic and the measured impact, with the actual workflow canvas in
 
 ---
 
-## How I work
+## How I approach automation projects
 
 1. **Discovery**: I map the process as it runs today and find the steps worth automating.
 2. **Design**: I plan the trigger, the logic, the business rules and the fallbacks.

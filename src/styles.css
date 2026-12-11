@@ -36,19 +36,15 @@
   --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --shadow-soft:
-    0 1px 2px oklch(0.22 0.05 255 / 0.03),
-    0 8px 20px -12px oklch(0.22 0.05 255 / 0.12),
+    0 1px 2px oklch(0.22 0.05 255 / 0.03), 0 8px 20px -12px oklch(0.22 0.05 255 / 0.12),
     0 24px 48px -32px oklch(0.22 0.05 255 / 0.08);
   --shadow-lift:
-    0 1px 3px oklch(0.22 0.05 255 / 0.05),
-    0 12px 28px -16px oklch(0.22 0.05 255 / 0.14),
+    0 1px 3px oklch(0.22 0.05 255 / 0.05), 0 12px 28px -16px oklch(0.22 0.05 255 / 0.14),
     0 48px 96px -40px oklch(0.22 0.05 255 / 0.22);
   --shadow-glow:
-    0 6px 16px -6px oklch(0.67 0.19 45 / 0.35),
-    0 20px 48px -16px oklch(0.67 0.19 45 / 0.4);
+    0 6px 16px -6px oklch(0.67 0.19 45 / 0.35), 0 20px 48px -16px oklch(0.67 0.19 45 / 0.4);
   --shadow-glow-lg:
-    0 8px 24px -8px oklch(0.67 0.19 45 / 0.4),
-    0 32px 80px -20px oklch(0.67 0.19 45 / 0.45);
+    0 8px 24px -8px oklch(0.67 0.19 45 / 0.4), 0 32px 80px -20px oklch(0.67 0.19 45 / 0.45);
   --ease-premium: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -77,9 +73,20 @@
   --clay: oklch(0.16 0.04 260);
   --primary-soft: oklch(0.75 0.15 55);
   --primary-bright: oklch(0.72 0.18 50);
+  --gradient-hero-portrait: linear-gradient(
+    90deg,
+    var(--secondary) 0%,
+    var(--secondary) 42%,
+    color-mix(in oklab, var(--secondary) 90%, transparent) 58%,
+    color-mix(in oklab, var(--secondary) 10%, transparent) 100%
+  );
   --gradient-warm: linear-gradient(115deg, var(--primary) 0%, var(--primary-bright) 100%);
   --gradient-ink: linear-gradient(165deg, oklch(0.26 0.05 258) 0%, oklch(0.14 0.04 260) 100%);
-  --gradient-ink-deep: linear-gradient(180deg, oklch(0.24 0.048 258) 0%, oklch(0.12 0.035 260) 100%);
+  --gradient-ink-deep: linear-gradient(
+    180deg,
+    oklch(0.24 0.048 258) 0%,
+    oklch(0.12 0.035 260) 100%
+  );
   --hairline: color-mix(in oklab, var(--secondary) 8%, transparent);
   --noise-opacity: 0.018;
 }
@@ -333,12 +340,7 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-      105deg,
-      transparent 35%,
-      oklch(1 0 0 / 0.25) 50%,
-      transparent 65%
-    );
+    background: linear-gradient(105deg, transparent 35%, oklch(1 0 0 / 0.25) 50%, transparent 65%);
     transform: translateX(-120%);
     transition: transform 0.8s var(--ease-premium);
     pointer-events: none;

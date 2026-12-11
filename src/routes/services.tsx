@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ogImageUrl } from "@/lib/site-config";
 import {
   Bot,
   Braces,
@@ -19,20 +18,20 @@ import { ClosingCTA, PageHero, Section, SectionHeading } from "@/components/ui-b
 export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
-      { title: "Automation Services | Ifeoma Ossai Tochukwu" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { title: "Virtual Assistant Services | Ifeoma Ossai Tochukwu" },
       {
         name: "description",
         content:
-          "Workflow automation, CRM and lead management, email automation, API integrations and consulting, presented as business outcomes, not feature lists.",
+          "Executive and administrative virtual assistant services: inbox and calendar management, meeting support, research, task coordination and optional workflow automation.",
       },
-      { property: "og:title", content: "Automation Services | Ifeoma Ossai Tochukwu" },
+      { property: "og:title", content: "Virtual Assistant Services | Ifeoma Ossai Tochukwu" },
       {
         property: "og:description",
         content:
-          "From a single connected workflow to a full operations rebuild, delivered in stages with documentation your team can use.",
+          "Practical executive and administrative support for international founders, CEOs and business owners, with workflow automation as an additional skill.",
       },
-      { property: "og:image", content: ogImageUrl },
-      { name: "twitter:image", content: ogImageUrl },
       { property: "og:url", content: "https://ifeoma-tochukwu.lovable.app/services" },
     ],
     scripts: [
@@ -41,7 +40,7 @@ export const Route = createFileRoute("/services")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "Service",
-          serviceType: "AI workflow automation and integration consulting",
+          serviceType: "Executive and administrative virtual assistance",
           provider: {
             "@type": "Person",
             name: "Ifeoma Ossai Tochukwu",
@@ -50,7 +49,7 @@ export const Route = createFileRoute("/services")({
           areaServed: "Worldwide",
           url: "https://ifeoma-tochukwu.lovable.app/services",
           description:
-            "Workflow automation, CRM and lead management, email automation, API integrations and automation consulting.",
+            "Executive assistance, administrative support, inbox and calendar management, research, task coordination and workflow automation.",
         }),
       },
     ],
@@ -58,6 +57,45 @@ export const Route = createFileRoute("/services")({
   }),
   component: Services,
 });
+
+const supportServices = [
+  {
+    icon: Inbox,
+    title: "Inbox & correspondence",
+    outcome: "Important messages kept in view",
+    body: "Organising your inbox, drafting correspondence and tracking follow-ups according to your preferences.",
+  },
+  {
+    icon: Users,
+    title: "Calendar & meeting support",
+    outcome: "A clearer, better coordinated schedule",
+    body: "Coordinating appointments, preparing agendas and keeping meeting notes and action items organised.",
+  },
+  {
+    icon: Building2,
+    title: "Executive assistance",
+    outcome: "Support around your daily priorities",
+    body: "Helping manage the details behind a busy working day, from preparation and reminders to coordinating requests.",
+  },
+  {
+    icon: Braces,
+    title: "Documents & records",
+    outcome: "Information you can find and use",
+    body: "Preparing documents, updating spreadsheets and organising business records with attention to detail.",
+  },
+  {
+    icon: MessagesSquare,
+    title: "Research & reporting",
+    outcome: "Useful information, clearly presented",
+    body: "Gathering information, summarising findings and preparing updates that help you make informed decisions.",
+  },
+  {
+    icon: RouteIcon,
+    title: "Task & project coordination",
+    outcome: "Next steps that stay on your radar",
+    body: "Maintaining task lists, tracking progress and following up on action items so work keeps moving.",
+  },
+];
 
 const services = [
   {
@@ -136,42 +174,42 @@ const services = [
 
 const engagements = [
   {
-    name: "Focused build",
-    fit: "One process, one workflow",
-    body: "Best when you know exactly which task is costing you time. Discovery, build, test and handover, usually live in 1 to 3 days for a simple flow, 4 to 7 days if it spans several tools.",
+    name: "Ongoing support",
+    fit: "Regular executive & administrative assistance",
+    body: "Support for recurring responsibilities, with priorities, communication and availability agreed around your needs.",
   },
   {
-    name: "Operations rebuild",
-    fit: "Several connected processes",
-    body: "A staged programme across onboarding, sales and reporting. Delivered in phases so value arrives before the whole thing is finished.",
+    name: "Focused administrative project",
+    fit: "A defined task or short-term need",
+    body: "Help organising records, preparing documents, researching a topic or coordinating a specific piece of work.",
   },
   {
-    name: "Consulting & audit",
-    fit: "You need direction first",
-    body: "A structured review of your operations with a prioritised automation roadmap, effort estimates and expected returns.",
+    name: "Workflow automation",
+    fit: "An additional skill for repetitive tasks",
+    body: "A scoped automation project to simplify a recurring process. We agree on the tools, timing and handover before work begins.",
   },
 ];
 
 const process = [
   {
     step: "01",
-    title: "Discovery",
-    body: "A focused conversation about where the friction is, what it costs you, and which processes are worth automating first.",
+    title: "Understand",
+    body: "We discuss your responsibilities, priorities and the tasks you want to delegate.",
   },
   {
     step: "02",
-    title: "Process mapping",
-    body: "I document the workflow as it exists today, including edge cases, and design the version that runs without manual steps.",
+    title: "Agree",
+    body: "We clarify the scope, preferred tools, communication and expectations.",
   },
   {
     step: "03",
-    title: "Build & test",
-    body: "The automation is built in stages and tested against real data until it behaves correctly, including when things go wrong.",
+    title: "Support",
+    body: "I work through the agreed priorities, keep information organised and share progress updates.",
   },
   {
     step: "04",
-    title: "Handover & support",
-    body: "Documentation, a walkthrough with your team, and a support window while the system settles into daily use.",
+    title: "Review",
+    body: "We check what is working and adjust the support as your needs change.",
   },
 ];
 
@@ -180,13 +218,39 @@ function Services() {
     <>
       <PageHero
         eyebrow="What I do"
-        title={<>Custom workflows and AI agents that run your business <span className="text-primary">on autopilot</span></>}
-        intro="Most small teams lose ten to twenty hours a week to work a system could be doing: copying data between tools, retyping the same details, chasing people for replies, sending the follow up that everyone forgot. I build the workflows and AI agents that take that off your plate, connect the tools you already pay for, and keep running while you sleep. Every build is tested before handover, documented in plain English, and comes with error alerts so you know the moment something needs a look. Not sure what to automate first? Tell me what your week looks like and I'll point at the highest impact place to start, free."
+        title={
+          <>
+            Executive &amp; administrative support for{" "}
+            <span className="text-primary">your working day</span>
+          </>
+        }
+        intro="From managing your inbox and calendar to organising documents and coordinating tasks, I provide reliable support that helps you focus on leading your business. Workflow automation is an additional service for recurring administrative tasks that can be simplified."
       />
 
-
       <Section>
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <SectionHeading
+          eyebrow="My primary services"
+          title="Executive & administrative assistance"
+          intro="Practical support tailored to founders, CEOs, executives, entrepreneurs and business owners."
+        />
+        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {supportServices.map((service) => (
+            <article key={service.title} className="card-premium reveal flex flex-col p-8">
+              <service.icon className="size-6 text-primary" strokeWidth={1.4} />
+              <h2 className="mt-6 text-2xl leading-snug">{service.title}</h2>
+              <p className="mt-3 text-sm text-clay">{service.outcome}</p>
+              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{service.body}</p>
+            </article>
+          ))}
+        </div>
+        <div className="mt-16 border-t border-border pt-12">
+          <SectionHeading
+            eyebrow="An additional skill"
+            title="Workflow automation & connected tools"
+            intro="These services complement my executive and administrative support by reducing repetitive work."
+          />
+        </div>
+        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {services.map((s) => (
             <article key={s.title} className="card-premium reveal flex flex-col p-8">
               <s.icon className="size-6 text-primary" strokeWidth={1.4} />
@@ -202,8 +266,12 @@ function Services() {
         <div className="shell">
           <SectionHeading
             eyebrow="Ways to work together"
-            title={<>Three shapes of <span className="text-primary">engagement</span></>}
-            intro="Whichever route you take, you'll know the scope, the sequence and what success looks like before anything is built."
+            title={
+              <>
+                Three shapes of <span className="text-primary">engagement</span>
+              </>
+            }
+            intro="We agree on the responsibilities, priorities and expectations before work begins."
           />
           <div className="mt-14 grid gap-6 md:grid-cols-3">
             {engagements.map((e) => (
@@ -220,7 +288,9 @@ function Services() {
       <section className="bg-[image:var(--gradient-ink-deep)] py-20 text-secondary-foreground md:py-28">
         <div className="shell">
           <p className="eyebrow">
-            <span className="eyebrow-dot" style={{ color: "var(--primary)" }}>My process</span>
+            <span className="eyebrow-dot" style={{ color: "var(--primary)" }}>
+              My process
+            </span>
           </p>
           <h2 className="mt-4 max-w-2xl text-[1.75rem] leading-[1.12] md:text-[2.25rem]">
             Four steps, <span className="text-primary">no surprises</span> along the way
@@ -240,7 +310,11 @@ function Services() {
       </section>
 
       <ClosingCTA
-        title={<>Not sure <span className="text-primary">which of these you need</span>?</>}
+        title={
+          <>
+            Not sure <span className="text-primary">which of these you need</span>?
+          </>
+        }
         body="Describe the problem in your own words. I'll tell you which service fits, or whether something simpler would solve it."
       />
     </>

@@ -1,32 +1,25 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ogImageUrl } from "@/lib/site-config";
 import { caseStudies } from "@/data/case-studies";
-import {
-  ClosingCTA,
-  ImagePlaceholder,
-  PageHero,
-  Section,
-} from "@/components/ui-bits";
+import { ClosingCTA, ImagePlaceholder, PageHero, Section } from "@/components/ui-bits";
 import { WorkflowImage } from "@/components/workflow-lightbox";
-
 
 export const Route = createFileRoute("/portfolio")({
   head: () => ({
     meta: [
-      { title: "Automation Case Studies | Ifeoma Ossai Tochukwu" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { title: "Portfolio & Automation Projects | Ifeoma Ossai Tochukwu" },
       {
         name: "description",
         content:
           "Automation case studies: the business challenge, the workflow design, the tools used and the measured impact on hours and response time.",
       },
-      { property: "og:title", content: "Automation Case Studies | Ifeoma Ossai Tochukwu" },
+      { property: "og:title", content: "Portfolio & Automation Projects | Ifeoma Ossai Tochukwu" },
       {
         property: "og:description",
         content:
           "Client onboarding, lead routing and operations reporting rebuilt as automated workflows, with the results.",
       },
-      { property: "og:image", content: ogImageUrl },
-      { name: "twitter:image", content: ogImageUrl },
       { property: "og:url", content: "https://ifeoma-tochukwu.lovable.app/portfolio" },
     ],
     scripts: [
@@ -53,18 +46,25 @@ export const Route = createFileRoute("/portfolio")({
   component: Portfolio,
 });
 
-
 function Portfolio() {
   return (
     <>
       <PageHero
         eyebrow="Portfolio"
-        title={<>Automations that <span className="text-primary">actually run</span></>}
-        intro="The work covers different business processes, from capturing and managing enquiries to handling bookings, follow-ups, recruitment, sales, and so on."
+        title={
+          <>
+            Projects that simplify <span className="text-primary">everyday operations</span>
+          </>
+        }
+        intro="Workflow automation is an additional skill alongside my executive and administrative support. These existing projects show how I simplify recurring tasks across enquiries, bookings, follow-ups, recruitment and sales."
       />
 
       {caseStudies.map((cs, i) => (
-        <Section key={cs.id} id={cs.id} className={i % 2 === 1 ? "border-y border-border/60 bg-sand" : ""}>
+        <Section
+          key={cs.id}
+          id={cs.id}
+          className={i % 2 === 1 ? "border-y border-border/60 bg-sand" : ""}
+        >
           <div className="reveal">
             <div className="flex flex-wrap items-center gap-5">
               <span className="index-badge">{String(i + 1).padStart(2, "0")}</span>
@@ -85,13 +85,10 @@ function Portfolio() {
               </div>
             )}
 
-
             <div className="mt-12 grid gap-6 md:grid-cols-2">
               <div className="card-premium p-8">
                 <p className="eyebrow">Business challenge</p>
-                <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-                  {cs.challenge}
-                </p>
+                <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{cs.challenge}</p>
               </div>
               <div className="card-premium p-8">
                 <p className="eyebrow">Solution</p>
@@ -99,9 +96,7 @@ function Portfolio() {
               </div>
             </div>
 
-            <div
-              className={`mt-6 grid gap-6 ${cs.image ? "" : "lg:grid-cols-[1.1fr_0.9fr]"}`}
-            >
+            <div className={`mt-6 grid gap-6 ${cs.image ? "" : "lg:grid-cols-[1.1fr_0.9fr]"}`}>
               <div className="card-premium p-8">
                 <p className="eyebrow">Workflow overview</p>
                 <ol className="mt-6 grid gap-4 md:grid-cols-2 md:gap-x-10">
@@ -139,7 +134,6 @@ function Portfolio() {
                   <ImagePlaceholder label="Workflow diagram" className="aspect-[4/3]" />
                 </div>
               )}
-
             </div>
 
             {cs.extraImage && (
@@ -206,10 +200,7 @@ function Portfolio() {
                 <p className="eyebrow">Tools used</p>
                 <div className="mt-5 flex flex-wrap gap-2">
                   {cs.tools.map((t) => (
-                    <span
-                      key={t}
-                      className="chip"
-                    >
+                    <span key={t} className="chip">
                       {t}
                     </span>
                   ))}
@@ -247,14 +238,13 @@ function Portfolio() {
                 </div>
               </div>
             )}
-
           </div>
         </Section>
       ))}
 
       <ClosingCTA
-        title="Curious what this would look like for your process?"
-        body="Bring me the workflow that frustrates you most. I'll sketch how it could run automatically and what it would realistically save."
+        title="Need support with your daily operations?"
+        body="Tell me which responsibilities you want to delegate. We can discuss executive and administrative support, with automation where it is useful."
       />
     </>
   );

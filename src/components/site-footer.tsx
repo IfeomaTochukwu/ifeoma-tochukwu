@@ -12,11 +12,13 @@ export function SiteFooter() {
             <span className="flex size-10 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-primary-bright font-display text-base font-extrabold text-primary-foreground shadow-[var(--shadow-glow)]">
               IO
             </span>
-            <p className="font-display text-2xl font-bold tracking-[-0.025em]">Ifeoma Ossai Tochukwu</p>
+            <p className="font-display text-2xl font-bold tracking-[-0.025em]">
+              Ifeoma Ossai Tochukwu
+            </p>
           </div>
           <p className="mt-6 max-w-sm text-sm leading-relaxed text-secondary-foreground/55">
-            AI automation specialist and workflow consultant. I design the quiet systems that keep
-            growing businesses running without the manual busywork.
+            Executive & Administrative Virtual Assistant. Reliable support for founders, executives
+            and business owners, with workflow automation as an additional skill.
           </p>
         </div>
 
@@ -29,7 +31,7 @@ export function SiteFooter() {
               { to: "/about", label: "About" },
               { to: "/portfolio", label: "Portfolio" },
               { to: "/services", label: "Services" },
-              { to: "/tech-stack", label: "Tech Stack" },
+              { to: "/tech-stack", label: "Tools" },
               { to: "/faq", label: "FAQ" },
               { to: "/contact", label: "Contact" },
             ].map((l) => (

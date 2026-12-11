@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ogImageUrl } from "@/lib/site-config";
 import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { ArrowUpRight, Check, Loader2 } from "lucide-react";
@@ -12,20 +11,20 @@ import { WhatsAppIcon } from "@/components/whatsapp-icon";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact Ifeoma Ossai Tochukwu | Automation Consulting" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { title: "Contact Ifeoma Ossai Tochukwu | Virtual Assistant" },
       {
         name: "description",
         content:
-          "Start a conversation about automating your workflows. Reach out by email, LinkedIn or Upwork, or book a call to talk through your process.",
+          "Discuss executive and administrative support with Ifeoma Ossai Tochukwu. Get in touch by email, LinkedIn, WhatsApp or Upwork, or book a discovery call.",
       },
       { property: "og:title", content: "Contact Ifeoma Ossai Tochukwu" },
       {
         property: "og:description",
         content:
-          "Tell me which process is costing your team the most time and I'll tell you honestly whether automation is the right fix.",
+          "Share the responsibilities you want to delegate and discuss practical support for your working day.",
       },
-      { property: "og:image", content: ogImageUrl },
-      { name: "twitter:image", content: ogImageUrl },
       { property: "og:url", content: "https://ifeoma-tochukwu.lovable.app/contact" },
     ],
     links: [{ rel: "canonical", href: "https://ifeoma-tochukwu.lovable.app/contact" }],
@@ -43,8 +42,12 @@ function Contact() {
     <>
       <PageHero
         eyebrow="Contact"
-        title={<>Let's build a <span className="text-primary">smarter workflow</span></>}
-        intro="Share a few details about what you'd like to automate, and I'll be in touch within one business day."
+        title={
+          <>
+            Let's make your day <span className="text-primary">more manageable</span>
+          </>
+        }
+        intro="Share a few details about the executive or administrative support you need, and I'll be in touch within one business day."
       />
 
       <Section>
@@ -137,14 +140,14 @@ function Contact() {
                     htmlFor="message"
                     className="text-xs uppercase tracking-[0.14em] text-muted-foreground"
                   >
-                    What would you like to automate?
+                    What would you like help with?
                   </label>
                   <textarea
                     id="message"
                     name="message"
                     required
                     rows={6}
-                    placeholder="Describe the process, roughly how often it happens, and who's doing it today."
+                    placeholder="Tell me which responsibilities you would like to delegate, your priorities and any relevant timing."
                     className="resize-none rounded-xl border border-input bg-background px-4 py-3 text-sm outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-primary"
                   />
                 </div>

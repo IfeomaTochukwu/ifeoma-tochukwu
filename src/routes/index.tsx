@@ -1,5 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ogImageUrl } from "@/lib/site-config";
+import { discoveryCallHref } from "@/lib/site-config";
+import { externalLinkProps } from "@/lib/external-links";
+import { Button } from "@/components/ui/button";
 import {
   ArrowUpRight,
   Compass,
@@ -14,7 +16,6 @@ import {
 import enquiryShot from "@/assets/enquiry-management-workflow.jpg.asset.json";
 import resumeShot from "@/assets/resume-screening-workflow.jpg.asset.json";
 
-import dashboardArt from "@/assets/dashboard-abstract.jpg";
 import portraitImg from "@/assets/portrait-ifeoma.jpg.asset.json";
 import { CTAButton, ClosingCTA, Section, SectionHeading } from "@/components/ui-bits";
 import { WorkflowImage } from "@/components/workflow-lightbox";
@@ -22,23 +23,25 @@ import { WorkflowImage } from "@/components/workflow-lightbox";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Ifeoma Ossai Tochukwu | AI Automation Specialist" },
+      { title: "Ifeoma Ossai Tochukwu | Executive & Administrative Virtual Assistant" },
       {
         name: "description",
         content:
-          "I help founders and operations teams replace repetitive manual work with dependable automated workflows in Make.com, n8n and Zapier.",
+          "Executive and administrative virtual assistant supporting international founders, CEOs and business owners with inboxes, calendars, daily responsibilities and workflow automation.",
       },
       {
         property: "og:title",
-        content: "Ifeoma Ossai Tochukwu | AI Automation Specialist",
+        content: "Ifeoma Ossai Tochukwu | Executive & Administrative Virtual Assistant",
       },
       {
         property: "og:description",
         content:
-          "Automation systems that quietly handle the repetitive work, so your team spends its hours on the work that grows the business.",
+          "Reliable executive and administrative support for busy founders and executives, with workflow automation to reduce repetitive tasks.",
       },
-      { property: "og:image", content: ogImageUrl },
-      { name: "twitter:image", content: ogImageUrl },
+      { property: "og:image", content: `https://ifeoma-tochukwu.lovable.app${portraitImg.url}` },
+      { name: "twitter:image", content: `https://ifeoma-tochukwu.lovable.app${portraitImg.url}` },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { property: "og:url", content: "https://ifeoma-tochukwu.lovable.app/" },
     ],
     links: [{ rel: "canonical", href: "https://ifeoma-tochukwu.lovable.app/" }],
@@ -78,141 +81,133 @@ const projects: {
 
 const services = [
   {
-    icon: Workflow,
-    title: "AI workflow automation",
-    body: "Systems that read, sort, draft and route work the way a careful assistant would, with rules you can inspect.",
+    icon: MailCheck,
+    title: "Inbox & calendar management",
+    body: "Keep messages, appointments and follow-ups organised so important conversations and commitments stay on your radar.",
   },
   {
     icon: Layers,
-    title: "Business process automation",
-    body: "Onboarding, approvals, handovers and reporting mapped end to end, then rebuilt to run themselves.",
+    title: "Executive & administrative support",
+    body: "Help with daily priorities, meeting preparation, documents and routine administration, tailored to the way you work.",
   },
   {
     icon: Plug,
-    title: "Integrations & data flow",
-    body: "Your CRM, spreadsheets, forms and inbox finally holding the same version of the truth.",
+    title: "Research & task coordination",
+    body: "Gather useful information, maintain records and coordinate tasks so you have a clearer view of what needs attention.",
   },
   {
-    icon: MailCheck,
-    title: "Lead & email automation",
-    body: "Faster follow-up, cleaner pipelines, and conversations that never fall through the cracks.",
+    icon: Workflow,
+    title: "Workflow automation",
+    body: "An additional skill for reducing repetitive administrative tasks and connecting the everyday tools your business uses.",
   },
 ];
 
 const reasons = [
   {
     icon: Compass,
-    title: "I start with your process, not a tool",
-    body: "Before anything is built I map how work actually moves through your business, including the shortcuts people take.",
+    title: "Support shaped around your priorities",
+    body: "I take time to understand your responsibilities, preferred tools and working style before we agree on the support you need.",
   },
   {
     icon: ShieldCheck,
-    title: "Built to survive real conditions",
-    body: "Error handling, fallbacks and alerts are part of the build, not an afterthought. You'll know if something needs attention.",
+    title: "Careful, dependable follow-through",
+    body: "I keep track of details, follow-ups and deadlines, and communicate clearly when something needs your attention.",
   },
   {
     icon: Handshake,
-    title: "Documented and handed over properly",
-    body: "Every workflow comes with a plain-language walkthrough so your team can run it without calling me first.",
+    title: "Clear communication and organisation",
+    body: "Tasks, notes and records stay organised so you and your team can find the information you need.",
   },
   {
     icon: LineChart,
-    title: "Measured in hours returned",
-    body: "We agree on what success looks like up front, usually in time saved and errors avoided, then we check.",
+    title: "More focus for your business",
+    body: "We agree on priorities and expectations so your support stays focused on the responsibilities you want to delegate.",
   },
 ];
 
-
 const stack = [
+  "Google Workspace",
+  "Calendly",
+  "Notion",
+  "Trello",
   "Make.com",
   "n8n",
   "Zapier",
   "Airtable",
   "OpenAI",
-  "Google Workspace",
   "Slack",
   "Webhooks",
   "REST APIs",
   "JSON",
 ];
 
-
 function Home() {
   return (
     <>
-      {/* Hero */}
-      <section className="relative isolate overflow-hidden bg-[image:var(--gradient-ink-deep)] text-secondary-foreground">
+      <section className="relative isolate overflow-hidden bg-secondary text-secondary-foreground">
         <img
-          src={dashboardArt}
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 size-full object-cover opacity-[0.12]"
+          src={portraitImg.url}
+          alt="Ifeoma Ossai Tochukwu, Executive and Administrative Virtual Assistant"
+          fetchPriority="high"
+          className="pointer-events-none absolute inset-0 -z-10 size-full object-cover object-top opacity-20 lg:object-contain lg:object-right lg:opacity-100"
         />
-        <div className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(100deg,var(--secondary)_42%,transparent_100%)]" />
-        <div className="pointer-events-none absolute -right-32 -top-40 -z-10 size-[38rem] rounded-full bg-primary/15 blur-[140px]" />
-        <div className="pointer-events-none absolute -bottom-48 left-1/3 -z-10 size-[28rem] rounded-full bg-primary/8 blur-[120px]" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
-        <div className="shell relative pb-20 pt-20 md:pb-24 md:pt-24">
-          <div className="max-w-3xl">
-            <p className="eyebrow">
-              <span className="eyebrow-dot" style={{ color: "var(--primary)" }}>
-                AI Automation Specialist · Workflow Consultant
-              </span>
+        <div className="pointer-events-none absolute inset-0 -z-10 bg-[image:var(--gradient-hero-portrait)]" />
+        <div className="shell relative py-10 md:py-16 lg:py-20">
+          <div className="max-w-xl lg:max-w-2xl">
+            <p className="font-display text-lg font-semibold text-secondary-foreground md:text-xl">
+              Ifeoma Ossai Tochukwu
             </p>
-            <h1 className="mt-5 max-w-2xl text-[2rem] leading-[1.06] md:text-[2.9rem] lg:text-[3.25rem]">
-              Custom workflows and AI agents that{" "}
-              <span className="block bg-gradient-to-r from-primary to-primary-bright bg-clip-text text-transparent">
-                run your business on autopilot
-              </span>
+            <p className="mt-3 font-display text-sm font-semibold text-primary-bright md:text-base">
+              Executive &amp; Administrative Virtual Assistant
+            </p>
+            <h1 className="mt-6 text-[2rem] leading-[1.12] md:text-[2.9rem] lg:text-[3.25rem]">
+              Reliable Support for{" "}
+              <span className="text-primary-bright">Busy Founders &amp; Executives</span>
             </h1>
-            <p className="mt-6 max-w-xl text-base leading-[1.7] text-secondary-foreground/55">
-              I'm Ifeoma Ossai Tochukwu. I replace the repetitive manual work in your business with{" "}
-              <span className="text-primary">intelligent automation</span>, from lead capture to
-              client onboarding to the everyday tools that never quite talk to each other.
+            <p className="mt-6 max-w-xl text-base leading-[1.7] text-secondary-foreground/80">
+              I help founders, CEOs and business owners manage their daily responsibilities, stay
+              organized and focus on growing their businesses. I also use workflow automation to
+              reduce repetitive administrative tasks.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
-              <CTAButton to="/portfolio">Explore my work</CTAButton>
-              <Link
-                to="/services"
-                className="group inline-flex items-center gap-2 rounded-xl border border-secondary-foreground/20 px-6 py-3.5 font-display text-sm font-semibold text-secondary-foreground/90 transition-all duration-400 hover:-translate-y-0.5 hover:border-primary hover:text-primary"
+              <Button
+                asChild
+                className="h-auto whitespace-normal px-6 py-3.5 font-display font-semibold"
               >
-                See how I help
-                <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </Link>
+                <a href={discoveryCallHref} {...externalLinkProps(discoveryCallHref)}>
+                  Book a Discovery Call <ArrowUpRight className="size-4" />
+                </a>
+              </Button>
+              <Button
+                asChild
+                variant="outline"
+                className="h-auto whitespace-normal border-secondary-foreground/30 bg-transparent px-6 py-3.5 text-secondary-foreground hover:bg-secondary-foreground/10 hover:text-secondary-foreground"
+              >
+                <Link to="/portfolio">
+                  Explore My Portfolio <ArrowUpRight className="size-4" />
+                </Link>
+              </Button>
+            </div>
+            <div className="mt-10 flex flex-wrap gap-x-6 gap-y-2 border-t border-secondary-foreground/15 pt-5 text-sm text-secondary-foreground/70">
+              <span>Executive support</span>
+              <span>Administrative assistance</span>
+              <span>Workflow automation</span>
             </div>
           </div>
-
-          <dl className="mt-12 grid max-w-3xl gap-px overflow-hidden rounded-2xl border border-secondary-foreground/10 bg-secondary-foreground/8 sm:grid-cols-3">
-            {[
-              ["15+", "Workflows Built", "Hands-on automation projects"],
-              ["10+", "Tools Connected", "Across AI, CRM & business apps"],
-              ["3", "Automation Platforms", "n8n · Zapier · Make"],
-            ].map(([n, l, sub]) => (
-              <div key={l} className="bg-secondary/80 px-6 py-6 backdrop-blur-sm sm:px-7">
-                <dt className="font-display text-2xl leading-none text-primary md:text-3xl">
-                  {n}
-                </dt>
-                <dd className="mt-3 text-sm font-semibold text-secondary-foreground/85">
-                  {l}
-                </dd>
-                <p className="mt-1.5 text-[0.7rem] uppercase leading-relaxed tracking-[0.14em] text-secondary-foreground/50">
-                  {sub}
-                </p>
-              </div>
-            ))}
-          </dl>
-
-
         </div>
       </section>
-
 
       {/* Featured projects */}
       <Section>
         <SectionHeading
           eyebrow="Featured automation projects"
-          title={<>Systems already running in <span className="text-primary">real businesses</span></>}
-          intro="A short look at recent builds. The full case studies walk through the challenge, the workflow and the measured outcome."
+          title={
+            <>
+              Practical projects that support{" "}
+              <span className="text-primary">better operations</span>
+            </>
+          }
+          intro="Alongside executive and administrative support, I build workflows that simplify enquiries, scheduling and other recurring tasks. Explore examples of this additional skill."
         />
         <div className="mt-6 flex justify-center">
           <Link
@@ -227,11 +222,7 @@ function Home() {
         <div className="mt-12 grid gap-8">
           {projects.map((p) => (
             <article key={p.name} className="card-premium reveal overflow-hidden p-0">
-              <WorkflowImage
-                src={p.image}
-                alt={p.imageAlt ?? p.name}
-                caption={p.name}
-              >
+              <WorkflowImage src={p.image} alt={p.imageAlt ?? p.name} caption={p.name}>
                 <div className="flex items-center justify-center overflow-hidden border-b border-border bg-secondary p-4 sm:p-6 lg:p-8">
                   <img
                     src={p.image}
@@ -242,9 +233,7 @@ function Home() {
                 </div>
               </WorkflowImage>
               <div className="p-7 sm:p-9 lg:p-10">
-                <p className="text-xs uppercase tracking-[0.14em] text-primary">
-                  {p.result}
-                </p>
+                <p className="text-xs uppercase tracking-[0.14em] text-primary">{p.result}</p>
                 <h3 className="mt-3 text-2xl sm:text-3xl">{p.name}</h3>
                 <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted-foreground sm:text-base">
                   {p.summary}
@@ -263,8 +252,13 @@ function Home() {
         <div className="shell">
           <SectionHeading
             eyebrow="My services"
-            title={<>Practical automation, built around <span className="text-primary">how your business actually runs</span></>}
-            intro="Every engagement starts the same way: understand the process, remove the manual steps, leave behind something your team can trust."
+            title={
+              <>
+                Reliable support, built around{" "}
+                <span className="text-primary">how your business actually runs</span>
+              </>
+            }
+            intro="Practical assistance for international founders, CEOs, executives, entrepreneurs and business owners, with automation available where it helps."
           />
           <div className="mt-12 grid gap-6 sm:grid-cols-2">
             {services.map((s) => (
@@ -291,13 +285,17 @@ function Home() {
           <div>
             <SectionHeading
               eyebrow="Why work with me"
-              title={<>Careful systems, <span className="text-primary">clearly explained</span></>}
-              intro="Automation only helps when people trust it. That trust comes from work that is documented, tested and honest about its limits."
+              title={
+                <>
+                  Thoughtful support, <span className="text-primary">clearly explained</span>
+                </>
+              }
+              intro="Good support starts with trust, attention to detail and an understanding of how you prefer to work."
             />
             <div className="card-premium reveal mt-12 overflow-hidden rounded-[1.5rem] border border-border p-0 shadow-[var(--shadow-soft)]">
               <img
                 src={portraitImg.url}
-                alt="Portrait of Ifeoma Ossai Tochukwu, AI Automation Specialist"
+                alt="Portrait of Ifeoma Ossai Tochukwu, Executive and Administrative Virtual Assistant"
                 loading="lazy"
                 className="aspect-[4/5] w-full object-cover"
               />
@@ -321,9 +319,13 @@ function Home() {
       <section className="bg-sand/50 py-20 md:py-28">
         <div className="shell grid items-center gap-12 lg:grid-cols-[0.85fr_1.15fr]">
           <SectionHeading
-            eyebrow="Technologies I use"
-            title={<>Tools chosen for the job, <span className="text-primary">not for the logo</span></>}
-            intro="I work across the automation platforms and APIs most businesses already touch, and pick whichever keeps your system simplest to maintain."
+            eyebrow="Tools I use"
+            title={
+              <>
+                Everyday tools, <span className="text-primary">working together</span>
+              </>
+            }
+            intro="I work with communication, scheduling, project management and workspace tools, alongside automation platforms when repetitive tasks can be simplified."
           />
           <div>
             <div className="flex flex-wrap gap-3">
@@ -338,7 +340,7 @@ function Home() {
             </div>
             <div className="mt-10 flex flex-wrap gap-4">
               <CTAButton to="/tech-stack" variant="ghost">
-                Explore the full stack
+                Explore my tools
               </CTAButton>
               <CTAButton to="/faq" variant="ghost">
                 Read the FAQ
@@ -347,7 +349,6 @@ function Home() {
           </div>
         </div>
       </section>
-
 
       <ClosingCTA />
     </>

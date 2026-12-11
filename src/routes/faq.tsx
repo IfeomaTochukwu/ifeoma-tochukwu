@@ -1,15 +1,30 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ChevronDown, MessagesSquare } from "lucide-react";
-import { ogImageUrl } from "@/lib/site-config";
 import { ClosingCTA, PageHero, Section } from "@/components/ui-bits";
 
 const faqs = [
   {
-    q: "How long does a project usually take?",
+    q: "What kind of support do you provide?",
+    a: "My primary services are executive and administrative virtual assistance, including inbox and calendar management, meeting support, documents, research and task coordination. Workflow automation is an additional skill I can use to simplify repetitive tasks.",
+  },
+  {
+    q: "Who do you work with?",
+    a: "My services are designed for international founders, CEOs, executives, entrepreneurs and business owners who want help managing daily responsibilities.",
+  },
+  {
+    q: "Can I work with you without needing automation?",
+    a: "Yes. Executive and administrative support is my primary offering. Automation is optional and only relevant when it fits the work you need help with.",
+  },
+  {
+    q: "How do we agree on the support I need?",
+    a: "We start with a discovery call to discuss your priorities, the responsibilities you want to delegate and your preferred way of working. We agree on the scope and communication before starting.",
+  },
+  {
+    q: "How long does an automation project usually take?",
     a: "A simple two-app workflow is usually delivered in 1 to 3 days. A multi-step workflow connecting several tools with AI steps and error handling takes 4 to 7 days. A larger operations build across several departments runs 2 to 4 weeks, delivered in stages so you see value early.",
   },
   {
-    q: "What do you need from me to get started?",
+    q: "What do you need for an automation project?",
     a: "A clear picture of the outcome you want, a quick walkthrough of how the process runs today, and access to the tools involved. If you are not sure what you need, just describe the problem in plain English and I will map the workflow for you before anything is built.",
   },
   {
@@ -45,7 +60,7 @@ const faqs = [
     a: "Automations run inside your own accounts and workspaces wherever possible, with access scoped to only what a workflow needs. I document every connection so you always know what talks to what.",
   },
   {
-    q: "What does it cost to work with you?",
+    q: "What does an automation project cost?",
     a: "Pricing depends on the scope and complexity of what you need automated. After our discovery call, I send a clear proposal with a fixed quote. Smaller single-workflow projects start lower than a full multi-department operations build.",
   },
   {
@@ -54,7 +69,6 @@ const faqs = [
   },
 ];
 
-
 export const Route = createFileRoute("/faq")({
   head: () => ({
     meta: [
@@ -62,16 +76,14 @@ export const Route = createFileRoute("/faq")({
       {
         name: "description",
         content:
-          "Answers to the most common questions about workflow automation, timelines, tooling, data safety and working with Ifeoma Ossai Tochukwu.",
+          "Answers about executive and administrative virtual assistance, international clients, getting started and optional workflow automation with Ifeoma Ossai Tochukwu.",
       },
       { property: "og:title", content: "FAQ | Ifeoma Ossai Tochukwu" },
       {
         property: "og:description",
         content:
-          "Answers to common questions about workflow automation, project timelines, tooling and data safety.",
+          "Questions about executive and administrative support, getting started and workflow automation as an additional service.",
       },
-      { property: "og:image", content: ogImageUrl },
-      { name: "twitter:image", content: ogImageUrl },
       { property: "og:url", content: "https://ifeoma-tochukwu.lovable.app/faq" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -102,8 +114,7 @@ function FaqPage() {
         eyebrow="Frequently asked questions"
         title={
           <>
-            The things founders usually{" "}
-            <span className="text-primary">ask first</span>
+            The things founders usually <span className="text-primary">ask first</span>
           </>
         }
         intro="Everything you need to know before we start working together. Still have a question? Send an enquiry and I'll get back to you within one business day."
@@ -118,9 +129,7 @@ function FaqPage() {
                   <span className="font-display">{f.q}</span>
                   <ChevronDown className="mt-1 size-5 shrink-0 text-primary transition-transform duration-300 group-open:rotate-180" />
                 </summary>
-                <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-                  {f.a}
-                </p>
+                <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{f.a}</p>
               </details>
             ))}
           </div>

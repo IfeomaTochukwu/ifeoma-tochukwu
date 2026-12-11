@@ -6,6 +6,7 @@ import {
   useRouter,
   HeadContent,
   Scripts,
+  type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
@@ -14,9 +15,6 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { ChatWidget } from "@/components/chat-widget";
-
-
-
 
 function NotFoundComponent() {
   return (
@@ -40,7 +38,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
   useEffect(() => {
@@ -83,18 +81,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Ifeoma Ossai Tochukwu | AI Automation Specialist" },
+      { title: "Ifeoma Ossai Tochukwu | Executive & Administrative Virtual Assistant" },
       {
         name: "description",
         content:
-          "AI automation specialist and workflow consultant helping founders and teams remove repetitive work with reliable, well-built systems.",
+          "Executive and administrative virtual assistant helping international founders, CEOs and business owners stay organised, with workflow automation as an additional skill.",
       },
       { name: "author", content: "Ifeoma Ossai Tochukwu" },
-      { property: "og:title", content: "Ifeoma Ossai Tochukwu | AI Automation Specialist" },
+      {
+        property: "og:title",
+        content: "Ifeoma Ossai Tochukwu | Executive & Administrative Virtual Assistant",
+      },
       {
         property: "og:description",
         content:
-          "Workflow automation for founders, agencies and operations teams. Fewer manual steps, cleaner data, calmer weeks.",
+          "Executive and administrative support for international founders, CEOs and business owners.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -123,7 +124,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               "@type": "Person",
               "@id": "https://ifeoma-tochukwu.lovable.app/#person",
               name: "Ifeoma Ossai Tochukwu",
-              jobTitle: "AI Automation Specialist and Workflow Consultant",
+              jobTitle: "Executive & Administrative Virtual Assistant",
               url: "https://ifeoma-tochukwu.lovable.app",
               email: "mailto:ifeomaossai01@gmail.com",
               telephone: "+2348101791759",
@@ -132,6 +133,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
                 "https://www.upwork.com/freelancers/~01874046ed11a95a09",
               ],
               knowsAbout: [
+                "Executive assistance",
+                "Administrative support",
+                "Inbox and calendar management",
+                "Research and task coordination",
                 "Workflow automation",
                 "AI automation",
                 "n8n",
@@ -145,7 +150,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               "@type": "WebSite",
               "@id": "https://ifeoma-tochukwu.lovable.app/#website",
               url: "https://ifeoma-tochukwu.lovable.app",
-              name: "Ifeoma Ossai Tochukwu | AI Automation Specialist",
+              name: "Ifeoma Ossai Tochukwu | Executive & Administrative Virtual Assistant",
               publisher: { "@id": "https://ifeoma-tochukwu.lovable.app/#person" },
             },
           ],
@@ -195,7 +200,9 @@ function RootComponent() {
     const track = () => {
       const gtag = (window as any).gtag;
       if (typeof gtag === "function") {
-        gtag("event", "page_view", { page_path: window.location.pathname + window.location.search });
+        gtag("event", "page_view", {
+          page_path: window.location.pathname + window.location.search,
+        });
       }
     };
     track();
@@ -211,10 +218,6 @@ function RootComponent() {
       </main>
       <SiteFooter />
       <ChatWidget />
-      
-
     </QueryClientProvider>
-
   );
 }
-

@@ -9,7 +9,7 @@ export const CHAT_EMPTY_REPLY_FALLBACK =
   "Sorry, I didn't quite catch that one. Could you rephrase it? If you'd like to talk with Ifeoma directly, you can fill the enquiry form at /contact or book a free discovery call at https://calendly.com/ifeomaossai01/free-ai-automation-discovery-call";
 
 export const CHAT_WELCOME_MESSAGE =
-  "Hi, I'm Zoe. How can I help you today? I can answer your questions and point you to your next step.";
+  "Hi, I'm Zoe, Ifeoma's assistant. Are you looking for executive or administrative support, or help with workflow automation?";
 
 export function getSessionId(): string {
   if (typeof window === "undefined") return "";
@@ -83,4 +83,3 @@ export async function sendChatMessage(payload: ChatRequest): Promise<string> {
   }
   return reply;
 }
-
