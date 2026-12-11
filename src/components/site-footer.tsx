@@ -1,11 +1,36 @@
 import { Link } from "@tanstack/react-router";
-import { contactChannels } from "@/lib/site-config";
+import { ArrowUpRight } from "lucide-react";
+import { adminPortfolioHref, contactChannels } from "@/lib/site-config";
 import { externalLinkProps } from "@/lib/external-links";
 
 export function SiteFooter() {
   return (
     <footer className="mt-32 border-t border-border bg-[image:var(--gradient-ink-deep)] text-secondary-foreground">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
+      <section
+        aria-labelledby="admin-support-heading"
+        className="border-b border-secondary-foreground/8"
+      >
+        <div className="shell grid gap-6 py-10 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
+          <div className="min-w-0">
+            <h2 id="admin-support-heading" className="text-xl md:text-2xl">
+              Looking for Executive or Administrative Support?
+            </h2>
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-secondary-foreground/60">
+              This website covers my automation work. My executive and administrative virtual
+              assistant services have their own portfolio.
+            </p>
+          </div>
+          <a
+            href={adminPortfolioHref}
+            {...externalLinkProps(adminPortfolioHref)}
+            className="inline-flex w-fit items-center gap-2 rounded-xl border border-secondary-foreground/30 px-6 py-3.5 font-display text-sm font-semibold text-secondary-foreground transition-all hover:-translate-y-0.5 hover:border-primary hover:text-primary"
+          >
+            View My Administrative Portfolio
+            <ArrowUpRight className="size-4" />
+          </a>
+        </div>
+      </section>
       <div className="shell grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <div className="flex items-center gap-3">
@@ -17,8 +42,8 @@ export function SiteFooter() {
             </p>
           </div>
           <p className="mt-6 max-w-sm text-sm leading-relaxed text-secondary-foreground/55">
-            Executive & Administrative Virtual Assistant. Reliable support for founders, executives
-            and business owners, with workflow automation as an additional skill.
+            AI & Workflow Automation Specialist. Practical automation for everyday business
+            operations, built on a background in executive and administrative support.
           </p>
         </div>
 

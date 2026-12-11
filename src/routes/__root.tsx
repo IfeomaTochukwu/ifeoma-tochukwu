@@ -16,7 +16,14 @@ import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { ChatWidget } from "@/components/chat-widget";
 import portraitAsset from "@/assets/portrait-ifeoma.jpg.asset.json";
-import { PERSON_ID, SITE_URL, WEBSITE_ID, verificationMeta } from "@/lib/seo";
+import {
+  PERSON_ID,
+  SITE_URL,
+  WEBSITE_ID,
+  jobTitles,
+  profileLinks,
+  verificationMeta,
+} from "@/lib/seo";
 
 function NotFoundComponent() {
   return (
@@ -83,21 +90,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Ifeoma Ossai Tochukwu | Executive & Administrative Virtual Assistant" },
+      { title: "Ifeoma Ossai Tochukwu | AI & Workflow Automation Portfolio" },
       {
         name: "description",
         content:
-          "Executive and Administrative Virtual Assistant based in Nigeria, providing remote email management, calendar management, executive support and workflow automation for international businesses.",
+          "Explore AI and workflow automation projects by Ifeoma Ossai Tochukwu, including business process automation, CRM integration, automated follow-ups and administrative workflows.",
       },
       { name: "author", content: "Ifeoma Ossai Tochukwu" },
       {
         property: "og:title",
-        content: "Ifeoma Ossai Tochukwu | Executive & Administrative Virtual Assistant",
+        content: "Ifeoma Ossai Tochukwu | AI & Workflow Automation Portfolio",
       },
       {
         property: "og:description",
         content:
-          "Remote executive and administrative support from Nigeria for international founders, CEOs and business owners.",
+          "Explore AI and workflow automation projects by Ifeoma Ossai Tochukwu, including business process automation, CRM integration, automated follow-ups and administrative workflows.",
       },
       { property: "og:site_name", content: "Ifeoma Ossai Tochukwu" },
       { property: "og:locale", content: "en_US" },
@@ -129,30 +136,26 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               "@type": "Person",
               "@id": PERSON_ID,
               name: "Ifeoma Ossai Tochukwu",
-              jobTitle: "Executive & Administrative Virtual Assistant",
+              jobTitle: jobTitles,
               description:
-                "Executive and Administrative Virtual Assistant based in Nigeria, supporting international founders, CEOs and business owners remotely.",
+                "AI and Workflow Automation Specialist based in Nigeria, with a background as an Executive and Administrative Virtual Assistant. She builds automation workflows for everyday business operations.",
               url: SITE_URL,
               image: `${SITE_URL}${portraitAsset.url}`,
               mainEntityOfPage: `${SITE_URL}/about`,
               email: "mailto:ifeomaossai01@gmail.com",
               telephone: "+2348101791759",
               address: { "@type": "PostalAddress", addressCountry: "NG" },
-              sameAs: [
-                "https://www.linkedin.com/in/ifeoma-ossai",
-                "https://www.upwork.com/freelancers/~01874046ed11a95a09",
-              ],
+              sameAs: profileLinks,
               knowsAbout: [
-                "Executive assistance",
-                "Administrative support",
-                "Email management",
-                "Calendar management",
-                "Appointment scheduling",
-                "Project coordination",
-                "Database management",
-                "CRM management",
-                "Business operations support",
+                "AI automation",
                 "Workflow automation",
+                "Business process automation",
+                "Administrative workflow automation",
+                "CRM and lead management automation",
+                "Email and follow-up automation",
+                "Appointment scheduling automation",
+                "AI agents",
+                "Executive and administrative support",
                 "n8n",
                 "Zapier",
                 "Make.com",
@@ -164,8 +167,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               "@id": WEBSITE_ID,
               url: SITE_URL,
               name: "Ifeoma Ossai Tochukwu",
-              description:
-                "Portfolio of Ifeoma Ossai Tochukwu, Executive and Administrative Virtual Assistant.",
+              description: "AI and workflow automation portfolio of Ifeoma Ossai Tochukwu.",
               inLanguage: "en",
               publisher: { "@id": PERSON_ID },
             },

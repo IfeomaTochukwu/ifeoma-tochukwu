@@ -7,15 +7,15 @@ The first stage of resume screening runs automatically, so recruiters start from
 
 ![n8n workflow for AI resume screening: form submission, upload resume to Google Drive, share resume link, create an Airtable record, Google Gemini message a model, code in JavaScript, update record and send a Gmail message](https://ifeoma-tochukwu.lovable.app/__l5e/assets-v1/7ace8537-ad0e-43cf-b319-291d25558e7d/resume-screening-workflow.jpg)
 
-## The challenge
+## The business problem
 
 During recruitment, reviewing hundreds of applications, comparing resumes and deciding who should move forward can take a lot of time.
 
-## What I built
+## The automation solution
 
 I built an AI-powered workflow that automates the first stage of resume screening. When a candidate applies, their details are saved in Airtable and their resume is stored in Google Drive. Google Gemini then reviews the resume against the hiring criteria, scores the candidate, highlights strengths and weaknesses, and recommends whether they should move to the interview stage. The evaluation is saved back to Airtable and the candidate automatically receives a confirmation email.
 
-## How the workflow runs
+## How the workflow works
 
 - A candidate submits the application form
 - The resume is uploaded to Google Drive
@@ -40,15 +40,15 @@ I built an AI-powered workflow that automates the first stage of resume screenin
 
 `n8n` · `Airtable` · `Google Drive` · `Google Gemini` · `Gmail`
 
-## Impact
+## How it runs
 
-| Result | What it means |
+| Detail | What it means |
 | --- | --- |
 | **8 steps** | Run automatically for every application received |
 | **Under 2 min** | To parse a resume, score it and file the evaluation |
 | **100%** | Of applicants get a confirmation email and a scored record |
 
-## Outcomes
+## Expected business benefits
 
 - Recruiters begin with a scored, structured shortlist
 - Application details, resumes and evaluations stay together

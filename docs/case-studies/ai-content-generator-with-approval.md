@@ -10,15 +10,15 @@ A scheduled AI workflow that researches a topic, writes a post in the brand's vo
 ![Google Sheet content calendar with scheduled topics, status and the generated post saved back into each row](images/x-content-sheet-queue.jpg)
 ![Published posts live on the social channel after approval](images/x-content-published-posts.jpg)
 
-## The challenge
+## The business problem
 
 Posting consistently takes more time than it looks. Picking a topic, researching it, writing something that actually sounds like the brand, and remembering to publish every day is a lot of small work repeated forever. Most AI tools solve the writing part but produce generic posts, and they publish without any human judgement.
 
-## What I built
+## The automation solution
 
 I built a workflow in n8n that runs every morning at 7. It picks the next topic from a Google Sheet, researches it with Tavily, and passes the research to an AI agent running on Google Gemini that has been taught the brand's writing style and tone. JavaScript cleans up the output and writes it back to the sheet. The finished post is sent to the owner on Telegram, and nothing goes live until they approve it. Only after approval does the workflow publish the post through OpenTweet.
 
-## How the workflow runs
+## How the workflow works
 
 - A schedule trigger fires every morning at 7
 - The next scheduled topic is read from Google Sheets
@@ -45,15 +45,15 @@ I built a workflow in n8n that runs every morning at 7. It picks the next topic 
 
 `n8n` · `Google Sheets` · `Tavily` · `Google Gemini` · `JavaScript` · `Telegram` · `OpenTweet`
 
-## Impact
+## How it runs
 
-| Result | What it means |
+| Detail | What it means |
 | --- | --- |
 | **7am daily** | Posts researched and drafted before the workday starts |
 | **1 tap** | From finished draft to published post |
 | **0** | Posts published without owner approval |
 
-## Outcomes
+## Expected business benefits
 
 - Daily posts are researched and drafted without starting from a blank page
 - The writing sounds like the brand instead of generic AI copy

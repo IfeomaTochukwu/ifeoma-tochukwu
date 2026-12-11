@@ -16,17 +16,20 @@ export const Route = createFileRoute("/tech-stack")({
       ...shareImageMeta(),
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { title: "Virtual Assistant Tools | Ifeoma Ossai Tochukwu" },
+      { title: "Automation Tools: n8n, Zapier, Make.com | Ifeoma Ossai Tochukwu" },
       {
         name: "description",
         content:
-          "The email, calendar, project management, CRM and workflow automation tools Ifeoma Ossai Tochukwu uses for executive and administrative support.",
+          "The automation tools Ifeoma Ossai Tochukwu builds with: n8n, Zapier, Make.com, GoHighLevel, Airtable, Google Workspace, AI tools, APIs and webhooks.",
       },
-      { property: "og:title", content: "Virtual Assistant Tools | Ifeoma Ossai Tochukwu" },
+      {
+        property: "og:title",
+        content: "Automation Tools: n8n, Zapier, Make.com | Ifeoma Ossai Tochukwu",
+      },
       {
         property: "og:description",
         content:
-          "Tools for organising daily work, coordinating tasks and simplifying repetitive administration.",
+          "Automation platforms, data tools, AI models, APIs and webhooks used in her workflow automation projects.",
       },
       { property: "og:url", content: "https://ifeoma-tochukwu.lovable.app/tech-stack" },
     ],
@@ -44,7 +47,7 @@ type Tool = {
   icon?: typeof Webhook;
 };
 
-const groups: { label: string; items: Tool[] }[] = [
+const groups: { label: string; intro?: string; items: Tool[] }[] = [
   {
     label: "Automation platforms",
     items: [
@@ -92,6 +95,7 @@ const groups: { label: string; items: Tool[] }[] = [
   },
   {
     label: "Project management",
+    intro: "Tools a workflow can create tasks in, update or read from.",
     items: [
       {
         name: "Asana",
@@ -123,6 +127,7 @@ const groups: { label: string; items: Tool[] }[] = [
   },
   {
     label: "CRM & customer tools",
+    intro: "Tools a workflow can connect to for leads, bookings, payments and messages.",
     items: [
       {
         name: "HubSpot",
@@ -172,11 +177,16 @@ const groups: { label: string; items: Tool[] }[] = [
     ],
   },
   {
-    label: "Intelligence & interfaces",
+    label: "AI tools, APIs and webhooks",
     items: [
       {
+        name: "Google Gemini",
+        note: "Summarising, scoring and drafting inside workflows",
+        slug: "googlegemini",
+      },
+      {
         name: "OpenAI",
-        note: "Summarising, classifying and drafting inside workflows",
+        note: "Classifying, answering and drafting inside workflows",
         logoUrl: openaiLogo.url,
       },
       {
@@ -219,15 +229,15 @@ function TechStack() {
         eyebrow="Tools"
         title={
           <>
-            The tools that keep work <span className="text-primary">organised</span>
+            The tools behind <span className="text-primary">my automation work</span>
           </>
         }
-        intro="Communication, scheduling and project management tools support my daily work. I also use automation platforms when a recurring administrative process can be simplified."
+        intro="I build with n8n, Zapier, Make.com and GoHighLevel, and connect them to Airtable, Google Workspace, AI tools, APIs and webhooks."
       />
 
-      {[...groups.slice(1, 4), ...groups.slice(0, 1), ...groups.slice(4)].map((g, i) => (
+      {[groups[0], groups[1], groups[4], groups[3], groups[2]].map((g, i) => (
         <Section key={g.label} className={i % 2 === 1 ? "bg-sand/50" : ""}>
-          <SectionHeading eyebrow={`0${i + 1}`} title={g.label} />
+          <SectionHeading eyebrow={`0${i + 1}`} title={g.label} intro={g.intro} />
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {g.items.map((t) => (
               <div key={t.name} className="card-premium reveal flex items-start gap-5 p-7">

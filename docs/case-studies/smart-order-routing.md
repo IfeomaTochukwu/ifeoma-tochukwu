@@ -7,15 +7,15 @@ High-value orders are instantly identified and routed to the sales team so valua
 
 ![n8n workflow for smart order routing: a Google Form submission is split into two paths based on order value, with lower-value orders written to Google Sheets and higher-value orders created in Airtable before triggering a Slack channel message](https://ifeoma-tochukwu.lovable.app/__l5e/assets-v1/a00c3069-ffb5-43a7-a2b6-92e5ca305c66/smart-order-routing-workflow.jpg)
 
-## The challenge
+## The business problem
 
 When every order receives the same level of attention, high-value opportunities can easily get lost among routine orders. Someone has to manually check each order, decide what needs attention, and alert the right team.
 
-## What I built
+## The automation solution
 
 I built a workflow that automatically evaluates every incoming order, separates high-value orders from routine ones, and alerts the sales team immediately when a high-value opportunity arrives.
 
-## How the workflow runs
+## How the workflow works
 
 - A new order is submitted through a Google Form
 - The workflow checks the submitted order value
@@ -38,15 +38,15 @@ I built a workflow that automatically evaluates every incoming order, separates 
 
 `n8n` · `Google Forms` · `Google Sheets` · `Airtable` · `Slack`
 
-## Impact
+## How it runs
 
-| Result | What it means |
+| Detail | What it means |
 | --- | --- |
 | **Under 30 sec** | From order submitted to routed, logged and alerted |
 | **2 paths** | Standard and high-value orders handled by separate logic |
 | **0** | Manual checks needed to spot a high-value order |
 
-## Outcomes
+## Expected business benefits
 
 - High-value opportunities are prioritised automatically
 - Manual order monitoring is reduced

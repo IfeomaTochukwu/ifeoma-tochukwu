@@ -16,20 +16,20 @@ export const Route = createFileRoute("/contact")({
       ...shareImageMeta(),
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { title: "Hire a Virtual Assistant in Nigeria | Ifeoma Ossai Tochukwu" },
+      { title: "Discuss an Automation Project | Ifeoma Ossai Tochukwu" },
       {
         name: "description",
         content:
-          "Contact Ifeoma Ossai Tochukwu, a remote executive assistant based in Nigeria. Send a message, email, WhatsApp or book a discovery call.",
+          "Contact Ifeoma Ossai Tochukwu about AI and workflow automation. Send a message, email, WhatsApp or book a discovery call.",
       },
       {
         property: "og:title",
-        content: "Hire a Virtual Assistant in Nigeria | Ifeoma Ossai Tochukwu",
+        content: "Discuss an Automation Project | Ifeoma Ossai Tochukwu",
       },
       {
         property: "og:description",
         content:
-          "Share the responsibilities you want to delegate and discuss practical support for your working day.",
+          "Share the task or process you would like to automate and get a reply within one business day.",
       },
       { property: "og:url", content: "https://ifeoma-tochukwu.lovable.app/contact" },
     ],
@@ -50,10 +50,10 @@ function Contact() {
         eyebrow="Contact"
         title={
           <>
-            Let's make your day <span className="text-primary">more manageable</span>
+            Let's talk about <span className="text-primary">what to automate</span>
           </>
         }
-        intro="Share a few details about the executive or administrative support you need, and I'll be in touch within one business day."
+        intro="Share a few details about the task or process you would like to automate, and I'll be in touch within one business day."
       />
 
       <Section>
@@ -146,14 +146,14 @@ function Contact() {
                     htmlFor="message"
                     className="text-xs uppercase tracking-[0.14em] text-muted-foreground"
                   >
-                    What would you like help with?
+                    What would you like to automate?
                   </label>
                   <textarea
                     id="message"
                     name="message"
                     required
                     rows={6}
-                    placeholder="Tell me which responsibilities you would like to delegate, your priorities and any relevant timing."
+                    placeholder="Tell me how the task is done today, which tools you use and any relevant timing."
                     className="resize-none rounded-xl border border-input bg-background px-4 py-3 text-sm outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-primary"
                   />
                 </div>

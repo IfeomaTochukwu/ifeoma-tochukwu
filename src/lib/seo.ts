@@ -5,6 +5,18 @@ export const SITE_URL = "https://ifeoma-tochukwu.lovable.app";
 export const PERSON_ID = `${SITE_URL}/#person`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 
+/** Profiles that belong to the same person, used as sameAs in structured data. */
+export const profileLinks = [
+  "https://www.linkedin.com/in/ifeoma-ossai",
+  "https://www.upwork.com/freelancers/~01874046ed11a95a09",
+  "https://gamma.app/docs/Ifeoma-Ossai-Tochukwu-Portfolio-1muksoyw3njjslz",
+];
+
+export const jobTitles = [
+  "AI & Workflow Automation Specialist",
+  "Executive & Administrative Virtual Assistant",
+];
+
 /**
  * Ownership codes for search tools. Paste only the code from the meta tag each
  * tool gives you (the value of content="..."). Empty codes add no tag.
@@ -28,7 +40,7 @@ export function verificationMeta() {
 /** 1200 x 630 share card, served from the published site so preview crawlers can fetch it. */
 export const shareImageUrl = `${SITE_URL}${shareImage.url}`;
 export const shareImageAlt =
-  "Ifeoma Ossai Tochukwu, Executive and Administrative Virtual Assistant. Executive Support, Administrative Support, Workflow Automation.";
+  "Ifeoma Ossai Tochukwu, AI and Workflow Automation. Practical Automation for Business Support.";
 
 /** Share image tags for a page's own head(); never add these to the root layout. */
 export function shareImageMeta() {

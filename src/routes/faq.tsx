@@ -5,43 +5,43 @@ import { ClosingCTA, PageHero, Section } from "@/components/ui-bits";
 
 const profileFaqs = [
   {
-    q: "What services does Ifeoma Ossai Tochukwu provide?",
-    a: "Ifeoma Ossai Tochukwu is an Executive and Administrative Virtual Assistant. Her services cover executive support (calendar management, meeting coordination, appointment scheduling, travel planning and executive task management), administrative support (email and inbox management, document preparation, data entry, file organization and internet research) and business and operations support (task and project coordination, lead generation, database and CRM management, client onboarding and follow-up management). Workflow automation is an additional skill.",
+    q: "What does Ifeoma Ossai Tochukwu do?",
+    a: "Ifeoma Ossai Tochukwu is an AI and Workflow Automation Specialist and an Executive and Administrative Virtual Assistant. On this website she presents her automation work: workflows that reduce repetitive tasks, manage information, improve follow-ups and simplify daily operations.",
   },
   {
-    q: "Who does she work with?",
-    a: "She works with international founders, CEOs, executives, entrepreneurs and business owners who want help managing their daily responsibilities.",
+    q: "What automation services does she offer?",
+    a: "Business process automation, administrative workflow automation, CRM and lead management automation, email and follow-up automation, appointment scheduling automation, AI agents and assistants, and data management and workflow integration.",
   },
   {
-    q: "Does she support international clients remotely?",
-    a: "Yes. Ifeoma is based in Nigeria and supports international clients remotely. You can reach her by email, WhatsApp, LinkedIn, Upwork or a scheduled discovery call.",
+    q: "Which automation tools does she use?",
+    a: "She builds with n8n, Zapier, Make.com and GoHighLevel, and connects them to tools such as Airtable, Google Workspace, Slack, AI models, APIs and webhooks. The full list is on the Tools page.",
   },
   {
-    q: "Can she manage executive emails and calendars?",
-    a: "Yes. Email and inbox management, calendar management, meeting coordination and appointment scheduling are core parts of her executive and administrative support.",
+    q: "What kinds of automation projects has she built?",
+    a: "Her portfolio includes an AI customer support and consultation booking agent, an AI content generator with human approval, lead capture and enquiry management, resume screening, appointment booking, payment follow-up and smart order routing. Each project is labelled as a demonstration project or client work.",
   },
   {
-    q: "What project management tools does she use?",
-    a: "She works with Asana, ClickUp, Trello, Notion, Monday.com and Jira for tasks and projects, alongside Airtable, Google Workspace and Slack. The full list is on the Tools page.",
+    q: "How does her administrative background help with automation?",
+    a: "She has done the daily work that automation replaces, such as inbox and calendar management, data entry and client follow-ups. That helps her understand a business process and identify the steps worth automating.",
   },
   {
-    q: "Can she automate repetitive administrative tasks?",
-    a: "Yes. Ifeoma uses n8n, Zapier, Make.com and GoHighLevel to automate repetitive administrative work such as reminders, follow-ups and moving information between tools. Automation is optional and offered alongside her support services.",
+    q: "Does she also offer executive and administrative support?",
+    a: "Yes. Executive and administrative virtual assistance is her primary career. That work is presented in a separate portfolio at https://gamma.app/docs/Ifeoma-Ossai-Tochukwu-Portfolio-1muksoyw3njjslz",
+  },
+  {
+    q: "Does she work with international clients remotely?",
+    a: "Yes. Ifeoma is based in Nigeria and works with clients remotely. You can reach her by email, WhatsApp, LinkedIn, Upwork or a scheduled discovery call.",
   },
   {
     q: "How can a business owner hire her?",
-    a: "Book a free discovery call, send a message through the contact form, email ifeomaossai01@gmail.com or hire her through her Upwork profile. The discovery call covers your priorities and the responsibilities you want to delegate before any work starts.",
+    a: "Book a free discovery call, send a message through the contact form, email ifeomaossai01@gmail.com or hire her through her Upwork profile. The discovery call covers the process you want to automate and the tools you use before any work starts.",
   },
 ];
 
 const workingFaqs = [
   {
-    q: "Can I work with you without needing automation?",
-    a: "Yes. Executive and administrative support is my primary offering. Automation is optional and only relevant when it fits the work you need help with.",
-  },
-  {
-    q: "How do we agree on the support I need?",
-    a: "We start with a discovery call to discuss your priorities, the responsibilities you want to delegate and your preferred way of working. We agree on the scope and communication before starting.",
+    q: "How do we get started?",
+    a: "We start with a discovery call to go through the process you want to automate and the tools you use. We agree on the scope, timing and handover before I build anything.",
   },
   {
     q: "How long does an automation project usually take?",
@@ -94,8 +94,12 @@ const workingFaqs = [
 ];
 
 const faqGroups = [
-  { id: "about-ifeoma", heading: "About Ifeoma and her services", items: profileFaqs },
-  { id: "working-together", heading: "Working together and automation", items: workingFaqs },
+  { id: "about-ifeoma", heading: "About Ifeoma and her automation services", items: profileFaqs },
+  {
+    id: "working-together",
+    heading: "Working together on an automation project",
+    items: workingFaqs,
+  },
 ];
 
 const faqs = [...profileFaqs, ...workingFaqs];
@@ -114,17 +118,17 @@ export const Route = createFileRoute("/faq")({
   head: () => ({
     meta: [
       ...shareImageMeta(),
-      { title: "Virtual Assistant FAQ | Ifeoma Ossai Tochukwu" },
+      { title: "Workflow Automation FAQ | Ifeoma Ossai Tochukwu" },
       {
         name: "description",
         content:
-          "Answers about the services Ifeoma Ossai Tochukwu provides, who she works with, remote support for international clients, tools and how to hire her.",
+          "Answers about the automation services Ifeoma Ossai Tochukwu offers, the tools she uses, timelines, costs, data safety and how to hire her.",
       },
-      { property: "og:title", content: "Virtual Assistant FAQ | Ifeoma Ossai Tochukwu" },
+      { property: "og:title", content: "Workflow Automation FAQ | Ifeoma Ossai Tochukwu" },
       {
         property: "og:description",
         content:
-          "Questions about executive and administrative support, getting started and workflow automation as an additional service.",
+          "Questions about AI and workflow automation projects, tools, timelines, support after delivery and getting started.",
       },
       { property: "og:url", content: "https://ifeoma-tochukwu.lovable.app/faq" },
       { property: "og:type", content: "website" },
@@ -156,7 +160,7 @@ function FaqPage() {
         eyebrow="Frequently asked questions"
         title={
           <>
-            The things founders usually <span className="text-primary">ask first</span>
+            Questions about <span className="text-primary">workflow automation</span>
           </>
         }
         intro="Everything you need to know before we start working together. Still have a question? Send an enquiry and I'll get back to you within one business day."

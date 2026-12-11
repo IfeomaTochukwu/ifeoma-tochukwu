@@ -1,13 +1,14 @@
-# Ifeoma Ossai Tochukwu | Executive & Administrative Virtual Assistant
+# Ifeoma Ossai Tochukwu | AI & Workflow Automation Portfolio
 
-I provide executive and administrative support for international founders, CEOs,
-executives, entrepreneurs and business owners, helping them manage daily responsibilities
-and stay organised. Workflow automation is an additional skill, demonstrated in the
-existing case studies below.
+I build automation workflows that help businesses reduce repetitive tasks, manage
+information, improve follow-ups and simplify daily operations. I am also an Executive and
+Administrative Virtual Assistant, and that background helps me understand a business
+process before I automate it.
 
 **Live portfolio:** https://ifeoma-tochukwu.lovable.app
 **Hire me on Upwork:** https://www.upwork.com/freelancers/~01874046ed11a95a09
 **LinkedIn:** https://www.linkedin.com/in/ifeoma-ossai
+**Executive and administrative support portfolio:** https://gamma.app/docs/Ifeoma-Ossai-Tochukwu-Portfolio-1muksoyw3njjslz
 
 
 ---
@@ -24,15 +25,18 @@ existing case studies below.
 | [Automated Payment Follow-Up System](docs/case-studies/payment-follow-up.md) | Demonstration project | Service business | n8n, Airtable, Gmail |
 | [Smart Order Routing & Sales Alerts](docs/case-studies/smart-order-routing.md) | Demonstration project | Sales & operations team | n8n, Google Forms, Google Sheets, Airtable |
 
-Each case study documents the business problem, the workflow design, the tools connected,
-the automation logic and the measured impact, with the actual workflow canvas included.
+Each case study documents the business problem, the automation solution, how the workflow
+works, the tools used and the expected business benefits, with the workflow canvas included.
+For demonstration projects, the benefits describe what the workflow is designed to deliver,
+not measured client results.
 
 ---
 
 ## What I work with
 
-**Primary services:** executive support, administrative support, business and operations support
-**Additional skill:** workflow automation
+**Services:** business process automation, administrative workflow automation, CRM and lead
+management automation, email and follow-up automation, appointment scheduling automation,
+AI agents and assistants, data management and workflow integration
 
 **Automation platforms:** n8n, Zapier, Make.com, GoHighLevel
 **AI:** conversational agents, document and resume analysis, summarisation, priority scoring

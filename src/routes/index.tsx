@@ -1,10 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { discoveryCallHref } from "@/lib/site-config";
-import { serviceCategories } from "@/data/services";
+import { automationServices } from "@/data/services";
 import { externalLinkProps } from "@/lib/external-links";
 import { Button } from "@/components/ui/button";
 import {
   ArrowUpRight,
+  Bot,
+  CalendarClock,
   Compass,
   Handshake,
   Layers,
@@ -23,33 +25,24 @@ import { WorkflowImage } from "@/components/workflow-lightbox";
 
 import { shareImageMeta } from "@/lib/seo";
 
-import ogPreview from "@/assets/og-preview.mp4.asset.json";
-
-const ogVideoUrl = `https://ifeoma-tochukwu.lovable.app${ogPreview.url}`;
-
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       ...shareImageMeta(),
-      { property: "og:video", content: ogVideoUrl },
-      { property: "og:video:secure_url", content: ogVideoUrl },
-      { property: "og:video:type", content: "video/mp4" },
-      { property: "og:video:width", content: "1200" },
-      { property: "og:video:height", content: "630" },
-      { title: "Ifeoma Ossai Tochukwu | Executive & Administrative Virtual Assistant" },
+      { title: "Ifeoma Ossai Tochukwu | AI & Workflow Automation Portfolio" },
       {
         name: "description",
         content:
-          "Executive and Administrative Virtual Assistant based in Nigeria, providing remote email management, calendar management, executive support and workflow automation for international businesses.",
+          "Explore AI and workflow automation projects by Ifeoma Ossai Tochukwu, including business process automation, CRM integration, automated follow-ups and administrative workflows.",
       },
       {
         property: "og:title",
-        content: "Ifeoma Ossai Tochukwu | Executive & Administrative Virtual Assistant",
+        content: "Ifeoma Ossai Tochukwu | AI & Workflow Automation Portfolio",
       },
       {
         property: "og:description",
         content:
-          "Executive and Administrative Virtual Assistant based in Nigeria, providing remote email management, calendar management, executive support and workflow automation for international businesses.",
+          "Explore AI and workflow automation projects by Ifeoma Ossai Tochukwu, including business process automation, CRM integration, automated follow-ups and administrative workflows.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -91,50 +84,51 @@ const projects: {
 ];
 
 const serviceIcons = {
-  executive: Layers,
-  administrative: MailCheck,
-  operations: Plug,
-  automation: Workflow,
+  "business-process": Workflow,
+  administrative: Layers,
+  "crm-leads": LineChart,
+  "email-follow-up": MailCheck,
+  scheduling: CalendarClock,
+  "ai-agents": Bot,
+  "data-integration": Plug,
 } as const;
 
 const reasons = [
   {
     icon: Compass,
-    title: "Support shaped around your priorities",
-    body: "I take time to understand your responsibilities, preferred tools and working style before we agree on the support you need.",
+    title: "I start with how the work is done",
+    body: "My background is in executive and administrative support, so I look at the process and the people involved before choosing a tool.",
   },
   {
     icon: ShieldCheck,
-    title: "Careful, dependable follow-through",
-    body: "I keep track of details, follow-ups and deadlines, and communicate clearly when something needs your attention.",
+    title: "Tested before handover",
+    body: "I test each workflow with realistic data and add alerts, so a problem is noticed instead of failing quietly.",
   },
   {
     icon: Handshake,
-    title: "Clear communication and organisation",
-    body: "Tasks, notes and records stay organised so you and your team can find the information you need.",
+    title: "Clear documentation",
+    body: "You receive a written guide and a short walkthrough, so your team can run and adjust the workflow.",
   },
   {
     icon: LineChart,
-    title: "More focus for your business",
-    body: "We agree on priorities and expectations so your support stays focused on the responsibilities you want to delegate.",
+    title: "Built around the tools you have",
+    body: "Most of my work connects tools you already use, such as Google Workspace, Airtable and your CRM.",
   },
 ];
 
 const stack = [
-  "Google Workspace",
-  "Calendly",
-  "Notion",
-  "Trello",
-  "Make.com",
   "n8n",
   "Zapier",
+  "Make.com",
   "GoHighLevel",
   "Airtable",
+  "Google Workspace",
+  "Google Gemini",
   "OpenAI",
   "Slack",
   "Webhooks",
   "REST APIs",
-  "JSON",
+  "JavaScript",
 ];
 
 function Home() {
@@ -143,7 +137,7 @@ function Home() {
       <section className="relative isolate overflow-hidden bg-secondary text-secondary-foreground">
         <img
           src={portraitImg.url}
-          alt="Ifeoma Ossai Tochukwu, Executive and Administrative Virtual Assistant"
+          alt="Ifeoma Ossai Tochukwu, AI and Workflow Automation Specialist"
           fetchPriority="high"
           className="pointer-events-none absolute inset-0 -z-10 size-full object-cover object-top opacity-20 lg:object-contain lg:object-right lg:opacity-100"
         />
@@ -154,40 +148,39 @@ function Home() {
               Ifeoma Ossai Tochukwu
             </p>
             <p className="mt-3 font-display text-sm font-semibold text-primary-bright md:text-base">
-              Executive &amp; Administrative Virtual Assistant
+              AI &amp; Workflow Automation Specialist
             </p>
             <h1 className="mt-6 text-[2rem] leading-[1.12] md:text-[2.9rem] lg:text-[3.25rem]">
-              Reliable Support for{" "}
-              <span className="text-primary-bright">Busy Founders &amp; Executives</span>
+              Practical Automation for{" "}
+              <span className="text-primary-bright">Everyday Business Operations</span>
             </h1>
             <p className="mt-6 max-w-xl text-base leading-[1.7] text-secondary-foreground/80">
-              I help founders, CEOs and business owners manage their daily responsibilities, stay
-              organized and focus on growing their businesses. I also use workflow automation to
-              reduce repetitive administrative tasks.
+              I build automation workflows that help businesses reduce repetitive tasks, manage
+              information, improve follow-ups and simplify daily operations.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Button
                 asChild
                 className="h-auto whitespace-normal px-6 py-3.5 font-display font-semibold"
               >
-                <a href={discoveryCallHref} {...externalLinkProps(discoveryCallHref)}>
-                  Book a Discovery Call <ArrowUpRight className="size-4" />
-                </a>
+                <Link to="/portfolio">
+                  Explore My Automation Projects <ArrowUpRight className="size-4" />
+                </Link>
               </Button>
               <Button
                 asChild
                 variant="outline"
                 className="h-auto whitespace-normal border-secondary-foreground/30 bg-transparent px-6 py-3.5 text-secondary-foreground hover:bg-secondary-foreground/10 hover:text-secondary-foreground"
               >
-                <Link to="/portfolio">
-                  Explore My Portfolio <ArrowUpRight className="size-4" />
-                </Link>
+                <a href={discoveryCallHref} {...externalLinkProps(discoveryCallHref)}>
+                  Book a Discovery Call <ArrowUpRight className="size-4" />
+                </a>
               </Button>
             </div>
             <div className="mt-10 flex flex-wrap gap-x-6 gap-y-2 border-t border-secondary-foreground/15 pt-5 text-sm text-secondary-foreground/70">
-              <span>Executive support</span>
-              <span>Administrative assistance</span>
-              <span>Workflow automation</span>
+              <span>Business process automation</span>
+              <span>CRM and follow-ups</span>
+              <span>AI agents and assistants</span>
             </div>
           </div>
         </div>
@@ -199,11 +192,10 @@ function Home() {
           eyebrow="Featured automation projects"
           title={
             <>
-              Practical projects that support{" "}
-              <span className="text-primary">better operations</span>
+              Workflows built for <span className="text-primary">real business tasks</span>
             </>
           }
-          intro="Alongside executive and administrative support, I build workflows that simplify enquiries, scheduling and other recurring tasks. These are demonstration projects that show this additional skill."
+          intro="Each project explains the business problem, the workflow I built and the tools involved. The two below are demonstration projects."
         />
         <div className="mt-6 flex justify-center">
           <Link
@@ -229,7 +221,10 @@ function Home() {
                 </div>
               </WorkflowImage>
               <div className="p-7 sm:p-9 lg:p-10">
-                <p className="text-xs uppercase tracking-[0.14em] text-primary">{p.result}</p>
+                <p className="text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                  Demonstration project
+                </p>
+                <p className="mt-3 text-xs uppercase tracking-[0.14em] text-primary">{p.result}</p>
                 <h3 className="mt-3 text-2xl sm:text-3xl">{p.name}</h3>
                 <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted-foreground sm:text-base">
                   {p.summary}
@@ -250,30 +245,21 @@ function Home() {
             eyebrow="My services"
             title={
               <>
-                Reliable support, built around{" "}
-                <span className="text-primary">how your business actually runs</span>
+                Automation services for <span className="text-primary">daily operations</span>
               </>
             }
-            intro="Practical assistance for international founders, CEOs, executives, entrepreneurs and business owners, with automation available where it helps."
+            intro="Seven areas where I can help, each one supported by a project in my portfolio."
           />
-          <div className="mt-12 grid gap-6 sm:grid-cols-2">
-            {serviceCategories.map((s) => {
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {automationServices.map((s) => {
               const Icon = serviceIcons[s.id];
               return (
-                <div key={s.id} className="card-premium reveal p-9">
+                <div key={s.id} className="card-premium reveal p-8">
                   <div className="flex size-12 items-center justify-center rounded-xl bg-primary/8">
                     <Icon className="size-6 text-primary" strokeWidth={1.4} />
                   </div>
-                  <h3 className="mt-7 text-2xl">{s.title}</h3>
+                  <h3 className="mt-6 text-xl">{s.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{s.summary}</p>
-                  <ul className="mt-5 grid gap-2 text-sm text-muted-foreground sm:grid-cols-2">
-                    {s.items.map((item) => (
-                      <li key={item} className="flex gap-2">
-                        <span className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
                 </div>
               );
             })}
@@ -295,15 +281,15 @@ function Home() {
               eyebrow="Why work with me"
               title={
                 <>
-                  Thoughtful support, <span className="text-primary">clearly explained</span>
+                  Automation that fits <span className="text-primary">how you work</span>
                 </>
               }
-              intro="Good support starts with trust, attention to detail and an understanding of how you prefer to work."
+              intro="I am an Executive and Administrative Virtual Assistant with additional expertise in automation, so I know the daily tasks these workflows replace."
             />
             <div className="card-premium reveal mt-12 overflow-hidden rounded-[1.5rem] border border-border p-0 shadow-[var(--shadow-soft)]">
               <img
                 src={portraitImg.url}
-                alt="Portrait of Ifeoma Ossai Tochukwu, Executive and Administrative Virtual Assistant"
+                alt="Portrait of Ifeoma Ossai Tochukwu, AI and Workflow Automation Specialist"
                 loading="lazy"
                 className="aspect-[4/5] w-full object-cover"
               />
@@ -330,10 +316,10 @@ function Home() {
             eyebrow="Tools I use"
             title={
               <>
-                Everyday tools, <span className="text-primary">working together</span>
+                Automation tools, <span className="text-primary">working together</span>
               </>
             }
-            intro="I work with communication, scheduling, project management and workspace tools, alongside automation platforms when repetitive tasks can be simplified."
+            intro="I build with n8n, Zapier, Make.com and GoHighLevel, and connect them to Airtable, Google Workspace, AI tools, APIs and webhooks."
           />
           <div>
             <div className="flex flex-wrap gap-3">

@@ -7,15 +7,15 @@ One client action: submitting a booking. Now every administrative step that used
 
 ![Automation canvas for the coaching appointment booking workflow: Airtable new record, Airtable create and update record, filter, Google Calendar detailed event, Airtable update, text formatter, Gmail confirmation email and Slack channel notification](https://ifeoma-tochukwu.lovable.app/__l5e/assets-v1/c2326af3-1321-4e88-bd29-1e99a33c2ca2/appointment-booking-workflow.jpg)
 
-## The challenge
+## The business problem
 
 Coaches can spend a surprising amount of time on the small administrative tasks that follow a booking. Confirming the appointment, creating a meeting link, sending emails, updating records, sending the calendar invitation and remembering reminders each look minor on their own, but together they take up real hours. The goal was a system that handles those steps automatically once a client books a coaching session.
 
-## What I built
+## The automation solution
 
 I built an automated booking workflow that connects the booking form with Airtable, Google Calendar, Google Meet, Gmail and Slack. Once a client submits the form, the workflow takes care of the administrative steps while keeping both the client and the coach informed.
 
-## How the workflow runs
+## How the workflow works
 
 - A client submits the booking form
 - Booking details are saved in Airtable so appointments live in one place
@@ -43,15 +43,15 @@ I built an automated booking workflow that connects the booking form with Airtab
 
 `n8n` · `Airtable` · `Google Calendar` · `Google Meet` · `Gmail` · `Slack`
 
-## Impact
+## How it runs
 
-| Result | What it means |
+| Detail | What it means |
 | --- | --- |
 | **9 steps** | Run automatically for every booking request |
 | **1 action** | The client submits the form, everything after that is automated |
 | **0** | Calendar invites, reminders or meeting links created by hand |
 
-## Outcomes
+## Expected business benefits
 
 - Repetitive administrative work after each booking is removed
 - Appointment records stay organised and confirmations go out faster

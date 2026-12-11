@@ -1,11 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { MessageCircle, X, ArrowUp } from "lucide-react";
 
-import {
-  CHAT_WELCOME_MESSAGE,
-  getSessionId,
-  sendChatMessage,
-} from "@/lib/chat-config";
+import { CHAT_WELCOME_MESSAGE, getSessionId, sendChatMessage } from "@/lib/chat-config";
 
 type ChatMessage = {
   id: string;
@@ -83,7 +79,9 @@ export function ChatWidget() {
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
         className={`fixed bottom-5 right-5 z-[60] flex size-14 items-center justify-center rounded-full bg-secondary text-secondary-foreground shadow-[var(--shadow-lift)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary md:bottom-8 md:right-8 ${
-          open ? "scale-90 opacity-0 pointer-events-none md:scale-100 md:opacity-100 md:pointer-events-auto" : ""
+          open
+            ? "scale-90 opacity-0 pointer-events-none md:scale-100 md:opacity-100 md:pointer-events-auto"
+            : ""
         }`}
       >
         {open ? <X className="size-5" /> : <MessageCircle className="size-5" />}

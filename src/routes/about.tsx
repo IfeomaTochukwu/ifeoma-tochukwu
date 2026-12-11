@@ -2,8 +2,15 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ClosingCTA, PageHero, Section } from "@/components/ui-bits";
 import portraitAsset from "@/assets/portrait-ifeoma.jpg.asset.json";
 import { ArrowUpRight } from "lucide-react";
-import { discoveryCallHref } from "@/lib/site-config";
-import { PERSON_ID, SITE_URL, WEBSITE_ID, shareImageMeta } from "@/lib/seo";
+import { adminPortfolioHref, discoveryCallHref } from "@/lib/site-config";
+import {
+  PERSON_ID,
+  SITE_URL,
+  WEBSITE_ID,
+  jobTitles,
+  profileLinks,
+  shareImageMeta,
+} from "@/lib/seo";
 import { externalLinkProps } from "@/lib/external-links";
 
 export const Route = createFileRoute("/about")({
@@ -12,17 +19,17 @@ export const Route = createFileRoute("/about")({
       ...shareImageMeta(),
       { property: "og:type", content: "profile" },
       { name: "twitter:card", content: "summary_large_image" },
-      { title: "About Ifeoma Ossai Tochukwu | Remote Executive Assistant" },
+      { title: "About Ifeoma Ossai Tochukwu | AI & Workflow Automation" },
       {
         name: "description",
         content:
-          "Meet Ifeoma Ossai Tochukwu, an Executive and Administrative Virtual Assistant based in Nigeria, supporting international founders, CEOs and business owners remotely.",
+          "Meet Ifeoma Ossai Tochukwu, an Executive and Administrative Virtual Assistant based in Nigeria with additional expertise in AI and workflow automation.",
       },
-      { property: "og:title", content: "About Ifeoma Ossai Tochukwu | Remote Executive Assistant" },
+      { property: "og:title", content: "About Ifeoma Ossai Tochukwu | AI & Workflow Automation" },
       {
         property: "og:description",
         content:
-          "Remote executive and administrative support from Nigeria, with workflow automation as an additional skill.",
+          "How a background in executive and administrative support shapes the automation workflows Ifeoma Ossai Tochukwu builds.",
       },
       { property: "og:url", content: "https://ifeoma-tochukwu.lovable.app/about" },
     ],
@@ -41,13 +48,10 @@ export const Route = createFileRoute("/about")({
             "@type": "Person",
             "@id": PERSON_ID,
             name: "Ifeoma Ossai Tochukwu",
-            jobTitle: "Executive & Administrative Virtual Assistant",
+            jobTitle: jobTitles,
             image: `${SITE_URL}${portraitAsset.url}`,
             address: { "@type": "PostalAddress", addressCountry: "NG" },
-            sameAs: [
-              "https://www.linkedin.com/in/ifeoma-ossai",
-              "https://www.upwork.com/freelancers/~01874046ed11a95a09",
-            ],
+            sameAs: profileLinks,
           },
         }),
       },
@@ -59,16 +63,16 @@ export const Route = createFileRoute("/about")({
 
 const values = [
   {
-    title: "Clarity and organisation",
-    body: "I keep priorities, documents and next steps clear so you spend less time searching for information and more time making decisions.",
+    title: "Process first, tools second",
+    body: "I map how the task is done today before building anything, so the workflow fits the way your team already works.",
   },
   {
-    title: "Thoughtful communication",
-    body: "I clarify expectations, share useful updates and ask questions when needed, so you know where things stand.",
+    title: "Simple, clear communication",
+    body: "I explain what a workflow does in plain English, share progress and ask questions when something is unclear.",
   },
   {
     title: "Care with your information",
-    body: "I work carefully with business information and follow your preferences for access, documentation and confidentiality.",
+    body: "Workflows run inside your own accounts where possible, and I only ask for the access a workflow needs.",
   },
 ];
 
@@ -79,43 +83,53 @@ function About() {
         eyebrow="About"
         title={
           <>
-            Reliable support for the people{" "}
-            <span className="text-primary">leading the business</span>
+            Automation built by someone who{" "}
+            <span className="text-primary">knows the admin work</span>
           </>
         }
-        intro="I'm Ifeoma Ossai Tochukwu, an Executive and Administrative Virtual Assistant based in Nigeria. I support international founders, CEOs and business owners remotely."
+        intro="I'm Ifeoma Ossai Tochukwu, an Executive and Administrative Virtual Assistant with additional expertise in AI and workflow automation. I am based in Nigeria and work with clients remotely."
       />
 
       <Section>
         <div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr]">
           <div>
             <h2 className="text-[1.75rem] leading-[1.15] md:text-[2.25rem]">
-              Support that brings <span className="text-primary">clarity to your day</span>
+              From doing the tasks to <span className="text-primary">automating them</span>
             </h2>
             <div className="mt-8 space-y-6 text-base leading-relaxed text-muted-foreground">
               <p>
-                Running a business comes with a long list of small tasks. Emails need replies,
-                meetings need scheduling, documents need organising and someone has to follow up. I
-                take care of those details so you can give your time to the work only you can do.
+                My work started with executive and administrative support: managing inboxes and
+                calendars, booking meetings, updating records, preparing documents and following up
+                with clients.
               </p>
               <p>
-                My main work is executive and administrative support. That includes calendar and
-                inbox management, meeting coordination, travel planning, document preparation, data
-                entry, research and keeping tasks on track.
+                Doing that work every day showed me where time goes. The same details get copied
+                from a form into a spreadsheet. The same reminder gets written again each week. A
+                follow-up is missed because everyone is busy.
               </p>
               <p>
-                I also help with day-to-day operations, such as lead generation, database and CRM
-                updates, client onboarding and follow-ups.
+                That is why I learned automation. I now build workflows that handle those repeated
+                steps, using n8n, Zapier, Make.com and GoHighLevel, connected to tools such as
+                Airtable, Google Workspace and AI models.
               </p>
               <p>
-                I work remotely from Nigeria with clients in different time zones. Before we start,
-                I learn how you like to work, what you want to hand over and how you prefer to
-                communicate. From there, I keep things organised and keep you updated.
+                My administrative background helps me understand a business process before I
+                automate it. I ask how the task is done today, who is involved and what should
+                happen when something goes wrong. Then I build a workflow that is simple to follow
+                and easy to hand over.
               </p>
               <p>
-                Workflow automation is an additional skill. When a task repeats often, I can set it
-                up to run on its own using n8n, Zapier, Make.com or GoHighLevel. You can see
-                examples in my portfolio.
+                This website is my automation portfolio. You can see the projects I have built,
+                including lead capture, appointment booking, payment follow-ups and AI assistants.
+                My executive and administrative support work has{" "}
+                <a
+                  href={adminPortfolioHref}
+                  {...externalLinkProps(adminPortfolioHref)}
+                  className="font-semibold text-primary underline-offset-4 hover:underline"
+                >
+                  its own portfolio
+                </a>
+                .
               </p>
             </div>
           </div>
@@ -124,7 +138,7 @@ function About() {
             <div className="overflow-hidden rounded-3xl border border-border bg-card aspect-[3/4]">
               <img
                 src={portraitAsset.url}
-                alt="Ifeoma Ossai Tochukwu, Executive and Administrative Virtual Assistant"
+                alt="Ifeoma Ossai Tochukwu, AI and Workflow Automation Specialist"
                 loading="lazy"
                 className="h-full w-full object-cover"
               />
@@ -132,9 +146,8 @@ function About() {
             <div className="card-premium p-7">
               <p className="eyebrow">Based in Nigeria, working remotely</p>
               <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-                Available for executive and administrative support for founders, CEOs and business
-                owners in different time zones. Workflow automation is available as an additional
-                service.
+                Available for automation projects with businesses in different time zones, from a
+                single workflow to a connected system.
               </p>
               <a
                 href={discoveryCallHref}
@@ -167,11 +180,11 @@ function About() {
       <ClosingCTA
         title={
           <>
-            If your week feels heavier than it should,{" "}
+            If the same tasks keep filling your week,{" "}
             <span className="text-primary">let's talk</span>.
           </>
         }
-        body="Tell me what your week looks like and which responsibilities you would like to delegate. Let's find the right support for you."
+        body="Tell me which tasks repeat most often and which tools you use. We can work out what is worth automating."
       />
     </>
   );

@@ -1,12 +1,16 @@
 export const discoveryCallHref =
   "https://calendly.com/ifeomaossai01/free-ai-automation-discovery-call";
 
+/** Separate portfolio for executive and administrative support work. */
+export const adminPortfolioHref =
+  "https://gamma.app/docs/Ifeoma-Ossai-Tochukwu-Portfolio-1muksoyw3njjslz";
+
 export const phoneNumber = "+2348101791759";
 export const whatsappNumber = "2348101791759";
 
 /** Pre-filled first message so every new WhatsApp lead starts the chat the same way. */
 export const whatsappGreeting =
-  "Hi Ifeoma, I found your website and I'd like to discuss executive and administrative support for my business.";
+  "Hi Ifeoma, I found your website and I'd like to discuss workflow automation for my business.";
 
 export const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
   whatsappGreeting,

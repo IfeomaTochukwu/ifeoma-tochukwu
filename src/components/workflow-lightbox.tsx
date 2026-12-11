@@ -62,11 +62,7 @@ export function WorkflowImage({
             className="max-h-[90vh] w-full max-w-6xl overflow-auto rounded-2xl bg-white p-2 md:p-4"
             onClick={(e) => e.stopPropagation()}
           >
-            <img
-              src={src}
-              alt={alt}
-              className="w-full rounded-xl object-contain"
-            />
+            <img src={src} alt={alt} className="w-full rounded-xl object-contain" />
             {caption && (
               <p className="mt-3 text-center text-xs uppercase tracking-[0.12em] text-muted-foreground">
                 {caption}

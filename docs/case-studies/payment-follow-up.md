@@ -7,15 +7,15 @@ Unpaid invoices are checked every morning and reminded automatically, so nobody 
 
 ![n8n workflow for automated payment follow-up: schedule trigger, Airtable search records, filter for unpaid customers, and Gmail send a message](https://ifeoma-tochukwu.lovable.app/__l5e/assets-v1/03bdcffa-4d8e-4a48-8c35-55cc6983785c/payment-followup-workflow.jpg)
 
-## The challenge
+## The business problem
 
 Following up on outstanding payments can become a repetitive task for businesses that manage multiple customers or clients. Someone has to remember to check the records and work out who still needs to be contacted.
 
-## What I built
+## The automation solution
 
 I built a workflow that automates the follow-up process so unpaid payments don't have to be checked manually every day. Every morning at 8:00 AM it runs, checks Airtable for customers whose payment status is marked as “Unpaid”, and sends a friendly payment reminder email where one is needed.
 
-## How the workflow runs
+## How the workflow works
 
 - A schedule trigger runs the workflow every morning at 8:00 AM
 - Airtable records are searched for customer payment statuses
@@ -35,15 +35,15 @@ I built a workflow that automates the follow-up process so unpaid payments don't
 
 `n8n` · `Airtable` · `Gmail`
 
-## Impact
+## How it runs
 
-| Result | What it means |
+| Detail | What it means |
 | --- | --- |
 | **Daily 8:00 AM** | Scheduled run, 365 days a year, with no one starting it |
 | **0** | Invoice records checked or chased by hand |
 | **100%** | Of overdue invoices get a reminder on the same schedule |
 
-## Outcomes
+## Expected business benefits
 
 - Automated payment follow-ups with less repetitive administrative work
 - Consistent customer communication on outstanding payments

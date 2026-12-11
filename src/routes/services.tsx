@@ -1,7 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowUpRight, Building2, Inbox, Route as RouteIcon, Workflow } from "lucide-react";
+import {
+  ArrowUpRight,
+  Bot,
+  CalendarClock,
+  Layers,
+  LineChart,
+  MailCheck,
+  Plug,
+  Workflow,
+} from "lucide-react";
 import { Link } from "@tanstack/react-router";
-import { serviceCategories, technicalSkills } from "@/data/services";
+import { automationServices, technicalSkills } from "@/data/services";
 import { discoveryCallHref } from "@/lib/site-config";
 import { externalLinkProps } from "@/lib/external-links";
 import { ClosingCTA, PageHero, Section, SectionHeading } from "@/components/ui-bits";
@@ -14,20 +23,20 @@ export const Route = createFileRoute("/services")({
       ...shareImageMeta(),
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { title: "Executive Virtual Assistant Services | Ifeoma Ossai Tochukwu" },
+      { title: "AI & Workflow Automation Services | Ifeoma Ossai Tochukwu" },
       {
         name: "description",
         content:
-          "Email management, calendar management, appointment scheduling, project coordination, database management and workflow automation for founders and CEOs.",
+          "Business process automation, CRM and lead management, email follow-ups, appointment scheduling, AI agents and workflow integration by Ifeoma Ossai Tochukwu.",
       },
       {
         property: "og:title",
-        content: "Executive Virtual Assistant Services | Ifeoma Ossai Tochukwu",
+        content: "AI & Workflow Automation Services | Ifeoma Ossai Tochukwu",
       },
       {
         property: "og:description",
         content:
-          "Practical executive and administrative support for international founders, CEOs and business owners, with workflow automation as an additional skill.",
+          "Seven automation services for everyday business operations, each supported by a project in the portfolio.",
       },
       { property: "og:url", content: "https://ifeoma-tochukwu.lovable.app/services" },
     ],
@@ -37,24 +46,20 @@ export const Route = createFileRoute("/services")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "Service",
-          serviceType: "Executive and administrative virtual assistance",
+          serviceType: "AI and workflow automation",
           provider: { "@id": PERSON_ID },
           hasOfferCatalog: {
             "@type": "OfferCatalog",
-            name: "Virtual assistant services",
-            itemListElement: serviceCategories.map((c) => ({
-              "@type": "OfferCatalog",
-              name: c.title,
-              itemListElement: c.items.map((item) => ({
-                "@type": "Offer",
-                itemOffered: { "@type": "Service", name: item },
-              })),
+            name: "Automation services",
+            itemListElement: automationServices.map((s) => ({
+              "@type": "Offer",
+              itemOffered: { "@type": "Service", name: s.title, description: s.summary },
             })),
           },
           areaServed: "Worldwide",
           url: "https://ifeoma-tochukwu.lovable.app/services",
           description:
-            "Executive support, administrative support, business and operations support and workflow automation.",
+            "Business process automation, administrative workflow automation, CRM and lead management automation, email and follow-up automation, appointment scheduling automation, AI agents and assistants, and data management and workflow integration.",
         }),
       },
     ],
@@ -63,28 +68,31 @@ export const Route = createFileRoute("/services")({
   component: Services,
 });
 
-const categoryIcons = {
-  executive: Building2,
-  administrative: Inbox,
-  operations: RouteIcon,
-  automation: Workflow,
+const serviceIcons = {
+  "business-process": Workflow,
+  administrative: Layers,
+  "crm-leads": LineChart,
+  "email-follow-up": MailCheck,
+  scheduling: CalendarClock,
+  "ai-agents": Bot,
+  "data-integration": Plug,
 } as const;
 
 const engagements = [
   {
-    name: "Ongoing support",
-    fit: "Regular executive & administrative assistance",
-    body: "Support for recurring responsibilities, with priorities, communication and availability agreed around your needs.",
+    name: "A single workflow",
+    fit: "One task or process",
+    body: "One repetitive task automated from start to finish, such as a booking confirmation, a reminder or a form that fills in your records.",
   },
   {
-    name: "Focused administrative project",
-    fit: "A defined task or short-term need",
-    body: "Help organising records, preparing documents, researching a topic or coordinating a specific piece of work.",
+    name: "A connected system",
+    fit: "Several steps and tools",
+    body: "A multi-step workflow that links several tools, for example lead capture, CRM updates, emails and team alerts working together.",
   },
   {
-    name: "Workflow automation",
-    fit: "An additional skill for repetitive tasks",
-    body: "A scoped automation project to simplify a recurring process. We agree on the tools, timing and handover before work begins.",
+    name: "An AI agent or assistant",
+    fit: "Enquiries, drafts and summaries",
+    body: "An assistant that answers common questions, drafts content or summarises information, with a person approving the important steps.",
   },
 ];
 
@@ -92,22 +100,22 @@ const process = [
   {
     step: "01",
     title: "Understand",
-    body: "We discuss your responsibilities, priorities and the tasks you want to delegate.",
+    body: "We go through how the process works today and which steps are worth automating.",
   },
   {
     step: "02",
-    title: "Agree",
-    body: "We clarify the scope, preferred tools, communication and expectations.",
+    title: "Design",
+    body: "I plan the trigger, the logic, your business rules and what happens when something fails.",
   },
   {
     step: "03",
-    title: "Support",
-    body: "I work through the agreed priorities, keep information organised and share progress updates.",
+    title: "Build and test",
+    body: "I connect the tools, add any custom logic and test the workflow with realistic data.",
   },
   {
     step: "04",
-    title: "Review",
-    body: "We check what is working and adjust the support as your needs change.",
+    title: "Hand over",
+    body: "You receive the working workflow, a written guide and a short walkthrough.",
   },
 ];
 
@@ -115,27 +123,27 @@ function Services() {
   return (
     <>
       <PageHero
-        eyebrow="What I do"
+        eyebrow="Automation services"
         title={
           <>
-            Executive &amp; administrative support for{" "}
-            <span className="text-primary">your working day</span>
+            AI &amp; workflow automation for{" "}
+            <span className="text-primary">everyday business tasks</span>
           </>
         }
-        intro="I help with your calendar, inbox, documents, tasks and follow-ups so you can focus on leading your business. Workflow automation is an additional skill for tasks that repeat often."
+        intro="I build workflows that take repetitive steps off your team, keep your records up to date and make sure follow-ups happen. Each service below is supported by a project in my portfolio."
       />
 
       <Section>
         <SectionHeading
           eyebrow="My services"
-          title="Four ways I can support you"
-          intro="Choose the support you need now. We can adjust it as your business and priorities change."
+          title="Seven ways automation can help"
+          intro="Start with the task that takes the most time. We can add more once the first workflow is running well."
         />
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
-          {serviceCategories.map((category, index) => {
-            const Icon = categoryIcons[category.id];
+        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {automationServices.map((service, index) => {
+            const Icon = serviceIcons[service.id];
             return (
-              <article key={category.id} className="card-premium reveal flex flex-col p-8 md:p-9">
+              <article key={service.id} className="card-premium reveal flex flex-col p-8">
                 <div className="flex items-center gap-4">
                   <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary/8">
                     <Icon className="size-6 text-primary" strokeWidth={1.4} />
@@ -144,18 +152,26 @@ function Services() {
                     {String(index + 1).padStart(2, "0")}
                   </span>
                 </div>
-                <h3 className="mt-6 text-2xl leading-snug">{category.title}</h3>
+                <h3 className="mt-6 text-xl leading-snug">{service.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                  {category.summary}
+                  {service.summary}
                 </p>
                 <ul className="mt-6 space-y-3 border-t border-border pt-6 text-sm">
-                  {category.items.map((item) => (
+                  {service.items.map((item) => (
                     <li key={item} className="flex gap-3">
                       <span className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" />
                       {item}
                     </li>
                   ))}
                 </ul>
+                <Link
+                  to="/portfolio"
+                  hash={service.project.id}
+                  className="mt-6 inline-flex items-center gap-2 pt-2 font-display text-sm font-semibold text-primary"
+                >
+                  See project: {service.project.label}
+                  <ArrowUpRight className="size-4 shrink-0" />
+                </Link>
               </article>
             );
           })}
@@ -163,10 +179,9 @@ function Services() {
 
         <div className="card-premium reveal mt-6 grid gap-6 p-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:p-9">
           <div className="min-w-0">
-            <p className="eyebrow">Additional technical skills</p>
+            <p className="eyebrow">Automation platforms</p>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground">
-              I use these tools when a repetitive administrative task can be set up to run on its
-              own.
+              I choose the platform that suits your process and the tools you already use.
             </p>
             <div className="mt-5 flex flex-wrap gap-2">
               {technicalSkills.map((skill) => (
@@ -213,7 +228,7 @@ function Services() {
                 Three shapes of <span className="text-primary">engagement</span>
               </>
             }
-            intro="We agree on the responsibilities, priorities and expectations before work begins."
+            intro="We agree on the scope, the tools and the handover before work begins."
           />
           <div className="mt-14 grid gap-6 md:grid-cols-3">
             {engagements.map((e) => (
@@ -254,10 +269,10 @@ function Services() {
       <ClosingCTA
         title={
           <>
-            Not sure <span className="text-primary">which of these you need</span>?
+            Not sure <span className="text-primary">what to automate first</span>?
           </>
         }
-        body="Describe the problem in your own words. I'll tell you which service fits, or whether something simpler would solve it."
+        body="Describe the task in your own words. I will tell you whether automation is a good fit, or whether something simpler would solve it."
       />
     </>
   );

@@ -113,8 +113,8 @@ export function PageHero({
 }
 
 export function ClosingCTA({
-  title = "Make room for the work that matters most.",
-  body = "Tell me where you need support, from managing your inbox and calendar to keeping daily tasks on track. Let's discuss how I can help you stay organised.",
+  title = "Have a repetitive task you would like to automate?",
+  body = "Tell me how the process works today and which steps take the most time. We can discuss whether automation is a good fit and what it would involve.",
 }: {
   title?: ReactNode;
   body?: string;

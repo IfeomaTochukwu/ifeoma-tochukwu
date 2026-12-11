@@ -8,15 +8,15 @@ Every enquiry is captured, logged, summarized and prioritized automatically, so 
 ![n8n workflow canvas: enquiry received via webhook, saved to Google Sheets, added to Airtable, confirmation and notification emails sent, Gemini summarises and prioritises, and urgent enquiries trigger an alert email](https://ifeoma-tochukwu.lovable.app/__l5e/assets-v1/597a2f07-7409-4989-9627-a049ec97aaf6/enquiry-management-workflow.jpg)
 ![n8n workflow canvas: website enquiry received, lead saved to Google Sheets, CRM record created, confirmation and notification emails sent, Gemini message a model, JavaScript code step, record updated, and urgent enquiries branch to an alert email](https://ifeoma-tochukwu.lovable.app/__l5e/assets-v1/771aa7f1-fa94-4ca8-b87d-726a44fcf4dd/lead-capture-workflow.png)
 
-## The challenge
+## The business problem
 
 When enquiries start coming in regularly, keeping up with every message, updating records, and identifying urgent requests can quickly become difficult to manage manually. Important requests can get lost between forms, inboxes and spreadsheets.
 
-## What I built
+## The automation solution
 
 I built an automated workflow that processes each enquiry from the moment it is submitted. The enquiry is saved to Google Sheets, the contact is added to Airtable, confirmation and notification emails are sent, and Google Gemini summarizes the request and scores its priority. Urgent enquiries trigger an automatic alert so they can be handled quickly.
 
-## How the workflow runs
+## How the workflow works
 
 - An enquiry is submitted through a webhook
 - The enquiry is saved to Google Sheets as a running log
@@ -43,15 +43,15 @@ I built an automated workflow that processes each enquiry from the moment it is 
 
 `n8n` · `Google Sheets` · `Airtable` · `Gmail` · `Google Gemini` · `JavaScript`
 
-## Impact
+## How it runs
 
-| Result | What it means |
+| Detail | What it means |
 | --- | --- |
 | **10 steps** | Run automatically for every enquiry submitted |
 | **Under 1 min** | From submission to logged, summarised and acknowledged |
 | **100%** | Of enquiries captured in both Sheets and the Airtable CRM |
 
-## Outcomes
+## Expected business benefits
 
 - Enquiries are logged and acknowledged without manual data entry
 - Urgent requests are surfaced quickly instead of being buried in inboxes
