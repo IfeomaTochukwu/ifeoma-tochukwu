@@ -75,7 +75,9 @@ export const workSamples: WorkSample[] = [];
  * Label for each automation case study, keyed by its id in case-studies.ts.
  * Anything not listed here is shown as a demonstration project.
  */
-export const caseStudyKinds: Record<string, ProjectKind> = {};
+export const caseStudyKinds: Record<string, ProjectKind> = {
+  "ai-content-generator-with-approval": "client",
+};
 
 export function caseStudyKind(id: string): ProjectKind {
   return caseStudyKinds[id] ?? "demonstration";

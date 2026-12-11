@@ -17,7 +17,7 @@ existing case studies below.
 | Project | Type | Scenario | Core tools |
 | --- | --- | --- | --- |
 | [AI customer support & consultation booking agent](docs/case-studies/luxenest-customer-support-consultation-agent.md) | Demonstration project | LuxeNest Interiors | n8n, Google Gemini, Google Calendar, Google Sheets |
-| [AI content generator with human approval](docs/case-studies/ai-content-generator-with-approval.md) | Demonstration project | B2B founder / content-led brand | n8n, Google Sheets, Tavily, Google Gemini |
+| [AI content generator with human approval](docs/case-studies/ai-content-generator-with-approval.md) | Client work | B2B founder / content-led brand | n8n, Google Sheets, Tavily, Google Gemini |
 | [Lead Capture & Enquiry Management](docs/case-studies/lead-capture-enquiry-management.md) | Demonstration project | B2B services company | n8n, Google Sheets, Airtable, Gmail |
 | [AI resume screening & candidate evaluation](docs/case-studies/resume-screening.md) | Demonstration project | Recruitment team | n8n, Airtable, Google Drive, Google Gemini |
 | [Appointment booking & client scheduling automation](docs/case-studies/appointment-booking.md) | Demonstration project | Coaching business | n8n, Airtable, Google Calendar, Google Meet |
